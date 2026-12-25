@@ -40,7 +40,7 @@ class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMes
             bar.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -76),
             bar.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
             plus.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -21),
-            plus.centerYAnchor.constraint(equalTo: bar.centerYAnchor),
+            plus.centerYAnchor.constraint(equalTo: bar.topAnchor, constant: 31),
             plus.widthAnchor.constraint(equalToConstant: 62),
             plus.heightAnchor.constraint(equalToConstant: 62)
         ])
