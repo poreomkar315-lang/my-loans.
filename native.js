@@ -58,7 +58,8 @@ async function schedule(){
   }
   if(typeOf(l)==='week')for(let i=0;i<12;i++){const d=new Date(now);d.setDate(d.getDate()+(7-d.getDay())%7+i*7);emi(l,d,who)}
   const from=l.taken||l.start;
-  if(comp(l)&&l.rate&&from)for(let i=1,n=elapsed(from);i<=12;i++)add(at(due(from,n+i),9),'Interest added today',who+': open My Loans to see the new balance');
+  const s=l.per==='year'?12:1;
+  if(comp(l)&&l.rate&&from)for(let i=1,n=Math.floor(elapsed(from)/s);i<=(s===12?2:12);i++)add(at(due(from,(n+i)*s),9),'Interest added today',who+': open My Loans to see the new balance');
  }
  const old=await N.getPending();
  if(old.notifications.length)await N.cancel({notifications:old.notifications.map(x=>({id:x.id}))});

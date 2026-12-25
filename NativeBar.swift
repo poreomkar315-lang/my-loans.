@@ -6,7 +6,7 @@ import Capacitor
 class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMessageHandler {
     private let bar = UITabBar()
     private let plus = UIButton(type: .system)
-    private let orange = UIColor(red: 0.85, green: 0.36, blue: 0.05, alpha: 1)
+    private let accent = UIColor(red: 0.42, green: 0.28, blue: 0.94, alpha: 1)
 
     override func capacitorDidLoad() {
         guard #available(iOS 26.0, *), let web = webView else { return }
@@ -18,13 +18,13 @@ class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMes
         let tabs = [("Dashboard", "square.grid.2x2.fill"), ("History", "clock.fill"), ("Profile", "person.crop.circle.fill")]
         bar.items = tabs.enumerated().map { UITabBarItem(title: $1.0, image: UIImage(systemName: $1.1), tag: $0) }
         bar.selectedItem = bar.items?.first
-        bar.tintColor = orange
+        bar.tintColor = accent
         bar.delegate = self
 
         var style = UIButton.Configuration.prominentGlass()
         style.image = UIImage(systemName: "plus", withConfiguration: UIImage.SymbolConfiguration(pointSize: 24, weight: .semibold))
         style.cornerStyle = .capsule
-        style.baseBackgroundColor = orange
+        style.baseBackgroundColor = accent
         style.baseForegroundColor = .white
         plus.configuration = style
         plus.accessibilityLabel = "Add new loan"
@@ -61,6 +61,12 @@ class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMes
         let theme: UIUserInterfaceStyle = (state["dark"] as? Bool ?? false) ? .dark : .light
         bar.isHidden = hidden
         plus.isHidden = hidden
+        // "#rrggbb" from the page's chosen colour theme
+        if let hex = state["accent"] as? String, hex.count == 7, let value = Int(hex.dropFirst(), radix: 16) {
+            let color = UIColor(red: CGFloat((value >> 16) & 255) / 255, green: CGFloat((value >> 8) & 255) / 255, blue: CGFloat(value & 255) / 255, alpha: 1)
+            bar.tintColor = color
+            plus.configuration?.baseBackgroundColor = color
+        }
         bar.overrideUserInterfaceStyle = theme
         plus.overrideUserInterfaceStyle = theme
         if let tab = state["tab"] as? Int, let items = bar.items, items.indices.contains(tab) {
