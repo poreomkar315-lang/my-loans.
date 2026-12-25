@@ -1,0 +1,8 @@
+{
+  "appId": "com.omkar.myloans",
+  "appName": "My Loans",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {}
+  }
+}
