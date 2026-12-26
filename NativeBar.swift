@@ -38,7 +38,9 @@ class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMes
         NSLayoutConstraint.activate([
             bar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             bar.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -76),
-            bar.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            // same height off the screen edge as the system apps
+            bar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            bar.heightAnchor.constraint(equalToConstant: 83),
             plus.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -21),
             plus.centerYAnchor.constraint(equalTo: bar.topAnchor, constant: 31),
             plus.widthAnchor.constraint(equalToConstant: 62),
