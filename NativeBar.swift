@@ -65,7 +65,7 @@ class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMes
         if let hex = state["accent"] as? String, hex.count == 7, let value = Int(hex.dropFirst(), radix: 16) {
             let color = UIColor(red: CGFloat((value >> 16) & 255) / 255, green: CGFloat((value >> 8) & 255) / 255, blue: CGFloat(value & 255) / 255, alpha: 1)
             bar.tintColor = color
-            plus.configuration?.baseBackgroundColor = color
+            if #available(iOS 15.0, *) { plus.configuration?.baseBackgroundColor = color }
         }
         // tab names in the chosen language
         if let titles = state["titles"] as? [String], let items = bar.items, titles.count == items.count {
