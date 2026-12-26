@@ -67,6 +67,10 @@ class MainViewController: CAPBridgeViewController, UITabBarDelegate, WKScriptMes
             bar.tintColor = color
             plus.configuration?.baseBackgroundColor = color
         }
+        // tab names in the chosen language
+        if let titles = state["titles"] as? [String], let items = bar.items, titles.count == items.count {
+            for (index, item) in items.enumerated() { item.title = titles[index] }
+        }
         bar.overrideUserInterfaceStyle = theme
         plus.overrideUserInterfaceStyle = theme
         if let tab = state["tab"] as? Int, let items = bar.items, items.indices.contains(tab) {

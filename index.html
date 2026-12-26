@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>My Loans</title>
+<title>PayWise</title>
 <meta name="claude:search" content="Loan and EMI tracker. Add loans, mark EMIs paid and watch the balance go down. Phone-friendly loan passbook.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=optional">
 <style>
 /* layout: orange hero (ekun baki + pragati), loan cards, add form */
 :root{--bg:#f5f2ff;--card:#fdfcff;--fg:#2a2140;--mute:#706891;--line:#e5def8;--acc:#6a48f0;--hot:#8b6cff;--soft:#ebe4ff;--on:#fff;--bad:#a92f18;--disp:'Baloo 2',system-ui,sans-serif;color-scheme:light}
@@ -258,18 +258,69 @@ html.dark body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g
 :root[data-list="grid"] #who button.who{flex-direction:column;align-items:flex-start;height:100%;padding:16px;border-radius:24px}
 :root[data-list="grid"] #who .arr{display:none}:root[data-list="grid"] #who b{font-size:1.3rem}
 .pals{display:flex;gap:12px;flex-wrap:wrap}
+.pick{flex:none;width:46px;height:46px;border-radius:50%;position:relative;overflow:hidden;cursor:pointer;border:3px solid var(--card);background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}.pick.on{box-shadow:0 0 0 3px var(--fg)}.pick::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 1.5rem var(--disp);text-shadow:0 1px 3px #0009;pointer-events:none}
 .pals button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:3px solid var(--card);background:var(--sw)}
 .pals button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--fg)}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:16px;padding:4px}
 .opts button{background:transparent;padding:8px 4px;border-radius:12px}.opts button[aria-pressed="true"]{background:var(--acc);color:#fff}
+
+/* solid style: one flat colour everywhere */
+:root[data-fill="solid"] body,html.dark[data-fill="solid"] body{background:var(--bg)}
+:root[data-fill="solid"] body::after{display:none}
+:root[data-fill="solid"] .fab.float,:root[data-fill="solid"] .av,:root[data-fill="solid"] #who .grp .av,:root[data-fill="solid"] .lockic,:root[data-fill="solid"] .who5,:root[data-fill="solid"] #pstats .wide,:root[data-fill="solid"] .sh{background:var(--acc)}
+:root[data-fill="solid"] #who .grp:nth-child(3n+2) .av{background:#d63d6c}:root[data-fill="solid"] #who .grp:nth-child(3n) .av{background:#c96a10}
+:root[data-fill="solid"] header .track i{background:var(--hot)}:root[data-fill="solid"][data-hero="color"] header{background:var(--acc)}:root[data-fill="solid"][data-hero="color"] header .track i{background:#fff}
+:root[data-fill="solid"] #lock{background:var(--bg)}
+:root[data-fill="solid"] [data-v="pastel"]{--sw:#8b6cff}:root[data-fill="solid"] .pals [data-v="pastel"]{background:#8b6cff}:root[data-fill="solid"] .pals [data-v="orange"]{background:#d9620f}:root[data-fill="solid"] .pals [data-v="emerald"]{background:#0b7a55}:root[data-fill="solid"] .pals [data-v="ocean"]{background:#1667d9}:root[data-fill="solid"] .pals [data-v="gold"]{background:#a67c14}
+
+/* skeleton while the data loads */
+#lock.boot{display:block;padding:0}#lock.boot form{display:none}#lock:not(.boot) #skel{display:none}
+#skel{width:100%;box-sizing:border-box;max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px;display:grid;gap:16px}
+.sk{display:block;border-radius:18px;background:linear-gradient(100deg,var(--soft) 40%,var(--card) 50%,var(--soft) 60%) 0 0/300% 100%;animation:shine 1.3s linear infinite}
+.sk.t{width:45%;height:34px}.sk.hero{height:210px;border-radius:26px}.sk.bar{height:46px}.sk.h{width:55%;height:26px}.sk.row_{height:62px}
+.sk.nav_{position:fixed;left:16px;right:16px;max-width:440px;margin:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));height:62px;border-radius:99px}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.empty{display:grid;justify-items:center;text-align:center;gap:6px;padding:22px 16px;border:1.5px dashed var(--line);border-radius:18px;grid-column:1/-1}
+.empty .ei{font-size:2rem;line-height:1.2}.empty b{font-size:1.05rem}.empty p{max-width:32ch}.empty button{flex:none;margin-top:6px}
+/* nothing jumps when a message appears */
+html{scrollbar-gutter:stable}#ferr,#pmsg,#pymsg{min-height:1.5em}#pdfmsg:empty{display:none}#preview{min-height:3em}#ovimg{min-height:240px;object-fit:contain}
+main{overflow-x:clip}main>*,#dash>*,#dcol>*,#person>*,#prof>*{min-width:0}
+#dcol{display:grid;gap:16px;align-content:start}#noloans:empty{display:none}
+/* tablet and laptop */
+@media (min-width:760px){
+ main{max-width:960px}#skel{max-width:960px}
+ #dash{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:20px!important}#dash>.top{grid-column:1/-1}
+ #prof{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
+ #person{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#person>.phead,#person>.row,#person>#pdfmsg,#pstats{grid-column:1/-1}#pbody{grid-column:1;grid-row:span 2}#person>.card{grid-column:2}
+ #hlist,#ulist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px!important}
+}
+
+/* salary */
+.meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);border-radius:9px}
+#salary b.left{font:800 1.5rem var(--disp)}#salary button{flex:none}
+/* charts */
+:root{--c1:#2a78d6;--c2:#eb6834}:root.dark{--c1:#3987e5;--c2:#d95926}
+#charts{display:grid;gap:10px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}.leg span{display:flex;align-items:center;gap:6px}.leg i{width:12px;height:12px;border-radius:3px}
+i.pri_{background:var(--c1)}i.int{background:var(--c2)}
+.plot{display:flex;gap:6px}.yax{display:flex;flex-direction:column;justify-content:space-between;height:150px;font-size:.7rem;color:var(--mute);text-align:right;min-width:30px;line-height:1}
+.cols{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;min-width:0}
+button.col{display:grid;gap:4px;padding:0 0 4px;background:transparent;border-radius:10px;justify-items:center;min-width:0}button.col.on{background:var(--soft)}
+.col .stack{height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;width:100%;align-items:center;border-bottom:1px solid var(--line)}
+.col .stack i{display:block;width:min(24px,70%);flex:none}.col .stack i:first-child{border-radius:4px 4px 0 0}.col small{font-size:.72rem;font-weight:600}
+/* receipts */
+button.rcb{display:block;flex:none;width:max-content;margin-top:4px;padding:4px 10px;font-size:.8rem;border-radius:99px}
+#rcimg{width:100%;max-height:50vh;object-fit:contain;border-radius:14px}
+label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14px;padding:10px 16px;background:var(--acc);color:#fff;cursor:pointer;display:block}
 </style>
 </head>
 <body>
 <script src="native.js"></script>
 
-<div id="lock"><form id="lf" novalidate>
+<div id="lock" class="boot"><div id="skel" role="status" aria-label="Loading your loans"><i class="sk t"></i><i class="sk hero"></i><i class="sk bar"></i><i class="sk h"></i><i class="sk row_"></i><i class="sk row_"></i><i class="sk row_"></i><p class="mute" id="slow" hidden>Still loading. Check your internet connection.</p><i class="sk nav_"></i></div><form id="lf" novalidate>
 <div class="lockic" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></div>
-<h2 id="lt">My Loans</h2><p class="mute" id="lh" role="status">Opening…</p>
+<h2 id="lt">PayWise</h2><p class="mute" id="lh" role="status">Opening…</p>
 <div id="pinL" hidden><span class="mute">4-digit PIN</span><div id="dots" role="img" aria-label="0 of 4 digits entered"><i></i><i></i><i></i><i></i></div><input id="pin" type="password" maxlength="4" autocomplete="off" hidden></div>
 <label id="wordL" hidden><span id="wt">Secret word (needed if you forget the PIN)</span><input id="word" maxlength="30" autocomplete="off"></label>
 <div id="pad" hidden><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button><button type="button" data-n="6">6</button><button type="button" data-n="7">7</button><button type="button" data-n="8">8</button><button type="button" data-n="9">9</button><span></span><button type="button" data-n="0">0</button><button type="button" data-n="del" aria-label="Delete digit">⌫</button></div>
@@ -279,17 +330,20 @@ html.dark body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g
 <div id="ptr" aria-hidden="true"><span>↻</span></div>
 <main inert>
 <div id="dash" style="display:grid;gap:16px">
-<div class="top"><h2>My Loans</h2><button type="button" id="talert" aria-label="Notifications"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5c0 5-2 7-2.5 7.8-.3.6.1 1.2.8 1.2h16.4c.7 0 1.1-.6.8-1.2-.5-.8-2.5-2.8-2.5-7.8A6.5 6.5 0 0 0 12 2zM9.3 19a2.8 2.8 0 0 0 5.4 0z"/></svg></span><b id="badge" hidden></b></button></div>
+<div class="top"><h2>PayWise</h2><button type="button" id="talert" aria-label="Notifications"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5c0 5-2 7-2.5 7.8-.3.6.1 1.2.8 1.2h16.4c.7 0 1.1-.6.8-1.2-.5-.8-2.5-2.8-2.5-7.8A6.5 6.5 0 0 0 12 2zM9.3 19a2.8 2.8 0 0 0 5.4 0z"/></svg></span><b id="badge" hidden></b></button></div>
 <header><p id="hello" hidden></p><h1>Total loan balance</h1><div class="big" id="total" role="button" tabindex="0" aria-label="Show or hide total balance">₹••••</div><p style="font-size:.85rem">Tap the amount to see it</p><div class="track"><i id="bar"></i></div><p id="pct"></p><p class="due" id="sum"></p></header>
 
+<div id="dcol"><div id="noloans"></div>
+<section class="card" id="salary" hidden></section>
 <input type="search" id="q" class="srch" placeholder="🔍 Search loans (name, purpose)" aria-label="Search loans" hidden>
-<p class="mute" id="qnone" role="status" hidden>No loan found with that name.</p>
+<div class="empty" id="qnone" role="status" hidden><span class="ei" aria-hidden="true">🔍</span><b>No loan found</b><p class="mute">Check the spelling, or search by the lender's name.</p><button type="button" data-clear="q">Clear search</button></div>
 <section id="whoBox" style="display:grid;gap:10px" hidden><h2>Borrowed from</h2><p class="mute">Tap a name to see all details.</p><div id="who" style="display:grid;gap:8px"></div></section>
 <h2 id="lhead" style="display:none"></h2>
 <div id="list" style="display:grid;gap:14px"></div>
-</div>
-<section class="card" id="hist" aria-labelledby="ht" hidden><h2 id="ht">Payment history</h2><div class="row"><button type="button" id="hshare" hidden>Share history ↗</button></div><input type="search" id="hq" class="srch" placeholder="🔍 Search history (name, date)" aria-label="Search history" hidden><p class="mute" id="hnone" role="status" hidden>Nothing found.</p><div id="hlist" style="display:grid;gap:8px"></div></section>
-<section class="card" id="alert" aria-labelledby="alh" hidden><div class="phead"><button type="button" id="aback" aria-label="Back">‹ Back</button><h2 id="alh">Notifications</h2></div><p class="mute" id="unone">No notifications yet. Due EMIs and added interest will show here.</p><div id="ulist" style="display:grid;gap:8px"></div></section>
+</div></div>
+<section class="card" id="hist" aria-labelledby="ht" hidden><h2 id="ht">Payment history</h2><div id="charts" hidden></div>
+<div class="row"><button type="button" id="hshare" hidden>Share history ↗</button></div><input type="search" id="hq" class="srch" placeholder="🔍 Search history (name, date)" aria-label="Search history" hidden><div class="empty" id="hnone" role="status" hidden><span class="ei" aria-hidden="true">🔍</span><b>Nothing found</b><p class="mute">Try a name or a date.</p><button type="button" data-clear="hq">Clear search</button></div><div id="hlist" style="display:grid;gap:8px"></div></section>
+<section class="card" id="alert" aria-labelledby="alh" hidden><div class="phead"><button type="button" id="aback" aria-label="Back">‹ Back</button><h2 id="alh">Notifications</h2></div><div class="empty" id="unone"><span class="ei" aria-hidden="true">🔔</span><b>Nothing due right now</b><p class="mute">EMIs due within 7 days and new interest will show here. Set the EMI day on a loan to get its reminder.</p></div><div id="ulist" style="display:grid;gap:8px"></div></section>
 <div id="prof" style="display:grid;gap:16px" hidden>
 <section class="card who5"><div id="ava" aria-hidden="true">🙂</div><h2 id="pshow">Your profile</h2>
 <div class="stats"><div><b id="s1">0</b><span>Active loans</span></div><div><b id="s2">0</b><span>Paid / closed</span></div><div><b id="s3">0</b><span>Payments</span></div></div></section>
@@ -297,15 +351,17 @@ html.dark body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g
 <details class="grp" name="st"><summary><span class="ic" aria-hidden="true">👤</span><span class="tx">My details<small>Name and income</small></span></summary><div class="gb">
 <form id="pf">
 <label>Your name<input id="pname" maxlength="30" placeholder="e.g. Sagar"></label>
-<label>Monthly income (₹, optional)<input id="income" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Monthly salary / income (₹, optional)<input id="income" type="number" inputmode="decimal" min="0" step="any"></label>
 <p class="mute" id="ratio"></p>
 <div class="row"><button class="pri" id="psave">Save</button></div>
 <p id="pmsg" role="status" class="mute"></p></form>
 </div></details>
-<details class="grp" name="st" id="look"><summary><span class="ic" aria-hidden="true">🎨</span><span class="tx">Look<small>Theme, colors, layout</small></span></summary><div class="gb">
+<details class="grp" name="st" id="look"><summary><span class="ic" aria-hidden="true">🎨</span><span class="tx">Look<small>Theme, colors, language</small></span></summary><div class="gb">
 <label class="set"><span class="ic" aria-hidden="true">🌙</span><span class="tx">Dark theme<small>Easier on the eyes at night</small></span><input id="sdark" type="checkbox" role="switch"></label>
 <label class="set"><span class="ic" aria-hidden="true">✨</span><span class="tx">Animation<small>Turn motion on or off</small></span><input id="sanim" type="checkbox" role="switch" checked></label>
-<span class="mute">Color</span><div class="pals" role="group" aria-label="Color theme"><button type="button" data-k="pal" data-v="pastel" aria-label="Soft Pastel" title="Soft Pastel" style="--sw:linear-gradient(135deg,#8b6cff,#ff7a9c)"></button><button type="button" data-k="pal" data-v="orange" aria-label="Orange" title="Orange" style="--sw:linear-gradient(135deg,#f47b20,#c2500a)"></button><button type="button" data-k="pal" data-v="emerald" aria-label="Emerald" title="Emerald" style="--sw:linear-gradient(135deg,#2fbf87,#07503a)"></button><button type="button" data-k="pal" data-v="ocean" aria-label="Ocean Blue" title="Ocean Blue" style="--sw:linear-gradient(135deg,#35c3d9,#0f4fb0)"></button><button type="button" data-k="pal" data-v="gold" aria-label="Black Gold" title="Black Gold" style="--sw:linear-gradient(135deg,#d9ae45,#181612)"></button></div>
+<span class="mute">Language / भाषा</span><div class="opts" role="group" aria-label="Language"><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="mr">मराठी</button></div>
+<span class="mute">Color</span><div class="pals" role="group" aria-label="Color theme"><button type="button" data-k="pal" data-v="pastel" aria-label="Soft Pastel" title="Soft Pastel" style="--sw:linear-gradient(135deg,#8b6cff,#ff7a9c)"></button><button type="button" data-k="pal" data-v="orange" aria-label="Orange" title="Orange" style="--sw:linear-gradient(135deg,#f47b20,#c2500a)"></button><button type="button" data-k="pal" data-v="emerald" aria-label="Emerald" title="Emerald" style="--sw:linear-gradient(135deg,#2fbf87,#07503a)"></button><button type="button" data-k="pal" data-v="ocean" aria-label="Ocean Blue" title="Ocean Blue" style="--sw:linear-gradient(135deg,#35c3d9,#0f4fb0)"></button><button type="button" data-k="pal" data-v="gold" aria-label="Black Gold" title="Black Gold" style="--sw:linear-gradient(135deg,#d9ae45,#181612)"></button><button type="button" data-c="#e8467c" aria-label="Pink" title="Pink" style="--sw:#e8467c"></button><button type="button" data-c="#d93636" aria-label="Red" title="Red" style="--sw:#d93636"></button><button type="button" data-c="#9b3fd4" aria-label="Purple" title="Purple" style="--sw:#9b3fd4"></button><button type="button" data-c="#4453d6" aria-label="Indigo" title="Indigo" style="--sw:#4453d6"></button><button type="button" data-c="#0d9488" aria-label="Teal" title="Teal" style="--sw:#0d9488"></button><button type="button" data-c="#8a5a3b" aria-label="Brown" title="Brown" style="--sw:#8a5a3b"></button><button type="button" data-c="#64748b" aria-label="Grey" title="Grey" style="--sw:#64748b"></button><label class="pick" title="Any color"><input id="pcolor" type="color" value="#e8467c" aria-label="Pick any color"></label></div>
+<span class="mute">Style</span><div class="opts" role="group" aria-label="Style"><button type="button" data-k="fill" data-v="solid">Solid</button><button type="button" data-k="fill" data-v="grad">Gradient</button></div>
 <span class="mute">Top card</span><div class="opts" role="group" aria-label="Top card"><button type="button" data-k="hero" data-v="glass">Glass</button><button type="button" data-k="hero" data-v="color">Color</button><button type="button" data-k="hero" data-v="plain">Simple</button></div>
 <span class="mute">Lender list</span><div class="opts" role="group" aria-label="Lender list"><button type="button" data-k="list" data-v="cards">Cards</button><button type="button" data-k="list" data-v="group">Grouped</button><button type="button" data-k="list" data-v="grid">Tiles</button></div>
 <label class="rng"><span class="row"><span>Intensity</span><b id="gval">60%</b></span><input id="sglass" type="range" min="0" max="100" step="5" value="60"><span class="row mute"><span>Solid</span><span>Glassy</span></span></label>
@@ -346,7 +402,7 @@ html.dark body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g
 <label>Purpose (optional)<input id="name" maxlength="40" placeholder="e.g. Car"></label>
 <div class="seg" role="group" aria-label="Type"><button type="button" data-t="month">Monthly</button><button type="button" data-t="week">Weekly</button><button type="button" data-t="free">No EMI</button></div>
 <select id="type" hidden><option value="month">Monthly</option><option value="week">Weekly</option><option value="free">No EMI</option></select>
-<div class="two"><label id="emiL">EMI (₹)<input id="emi" type="number" inputmode="decimal" min="1" step="any"></label><label id="dayL">EMI day<input id="day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31"></label></div>
+<div class="two"><label id="emiL">EMI (₹)<input id="emi" type="number" inputmode="decimal" min="1" step="any"></label><label id="dayL">EMI day<input id="day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31"></label><label id="wdayL" hidden>EMI day of week<select id="wday"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0" selected>Sunday</option></select></label></div>
 <span class="mute">Interest is charged</span><div class="seg two_" role="group" aria-label="Interest is charged"><button type="button" data-p="month">Every month</button><button type="button" data-p="year">Every year</button></div>
 <label><span id="rateT">Interest rate (% per month)</span><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="leave empty if unknown"></label>
 <div class="box" id="doneBox"><label>EMIs already paid<input id="dn" type="number" inputmode="numeric" min="0" max="600" step="1" placeholder="0 if none, e.g. 3"></label>
@@ -372,7 +428,12 @@ html.dark body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g
 <img id="ovimg" alt="Image to share">
 <button type="button" class="pri" id="ovsave">Save / share image</button>
 <p id="ovmsg" role="status" class="mute"></p></div></dialog>
-<p id="msg" role="status">Loading loans…</p>
+<dialog id="rcd" aria-labelledby="rct"><div class="cbox"><div class="row"><h2 id="rct">Receipt</h2><button type="button" id="rcclose" aria-label="Close">✕</button></div>
+<p class="mute" id="rcfor"></p><img id="rcimg" alt="Receipt photo" hidden>
+<label class="pri fileb"><span id="rcpick">Choose photo</span><input id="rcfile" type="file" accept="image/*" class="vh"></label>
+<button type="button" id="rcsave" hidden>Save / share photo</button><button type="button" class="del" id="rcdel" hidden>Remove photo</button>
+<p id="rcmsg" role="status" class="mute"></p></div></dialog>
+<p id="msg" role="status"></p>
 <dialog id="pay" aria-labelledby="pyt"><form class="cbox" id="pyf"><div class="row"><h2 id="pyt">Add payment</h2><button type="button" id="pyclose" aria-label="Close">✕</button></div>
 <p class="mute" id="pyl"></p>
 <label>Payment type<select id="pykind"><option value="emi">Regular EMI</option><option value="extra">Extra / part payment</option></select></label>
@@ -398,13 +459,16 @@ const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const HIDE='₹••••';let totalOpen=false;
 function flip(e){
  const t=e.target.closest('#total');if(!t)return;e.preventDefault();
- totalOpen=!totalOpen;t.textContent=totalOpen?rs(shown):HIDE;
+ totalOpen=!totalOpen;t.textContent=totalOpen?rs(shown):HIDE;salary();
 }
 const month=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const week=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
 const typeOf=l=>l.type==='add'?'free':l.type||(l.emi?'month':'free');
 const comp=l=>l.comp??l.type==='add';
+// weekly EMIs fall on the chosen weekday (0 is Sunday, used when none was picked)
+const WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const nextWday=(l,from)=>{const d=new Date(from);d.setDate(d.getDate()+((l.wday||0)-d.getDay()+7)%7);return d};
 const hasEmi=l=>typeOf(l)==='month'||typeOf(l)==='week';
 const isDone=l=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(typeOf(l)==='week'?p.week===week():p.month===month()));
 const intOf=l=>comp(l)?0:Math.round(l.balance*(l.rate||0)/(typeOf(l)==='week'?5200:1200));
@@ -454,20 +518,30 @@ function accrue(){
 }
 let loans=[],db,path,editing=null,confirming=null,menu=null,popping=false,openName=null,busy=false;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function blank(icon,title,text,label,fn){const d=el('div','empty'),i=el('span','ei',icon);i.setAttribute('aria-hidden','true');d.append(i,el('b','',title),el('p','mute',text));if(label)d.append(btn(label,'pri',fn));return d}
 function btn(x,c,fn){const b=el('button',c,x);b.type='button';b.onclick=fn;b.disabled=busy;return b}
 async function write(fn){if(busy)return;busy=true;render();$('msg').textContent='';
- try{await fn();return true}catch(e){$('msg').textContent='Could not save. Please try again.';return false}finally{busy=false;render();if(missed){missed=false;setTimeout(accrue)}}}
-const put=(id,d)=>write(()=>db.doc(path+'/'+id).set(d));
+ try{await pend;await fn();return true}catch(e){$('msg').textContent='Could not save. Please try again.';return false}finally{busy=false;render();if(missed){missed=false;setTimeout(accrue)}}}
+// show the change at once, save behind it, and take it back if saving fails
+let pend=Promise.resolve();
+function apply(id,d){if(id==='settings')prefs=d||{};else{loans=loans.filter(x=>x.id!==id);if(d)loans=[...loans,{id,...d}].sort((a,b)=>a.created-b.created)}}
+function put(id,d){
+ const was=id==='settings'?prefs:loans.find(x=>x.id===id);let before;if(was){const {id:_,...r}=was;before=r}
+ $('msg').textContent='';apply(id,d);render();
+ const job=pend.then(()=>d?db.doc(path+'/'+id).set(d):db.doc(path+'/'+id).delete());
+ pend=job.catch(()=>{});
+ return job.then(()=>{if(id!=='settings'){const kept=new Set((d?.paid||[]).map(p=>p.photo));dropPhotos((before?.paid||[]).filter(p=>p.photo&&!kept.has(p.photo)))}return true},()=>{apply(id,before);applied.clear();render();$('msg').textContent='Could not save, so the change was undone. Please try again.';return false});
+}
 function pay(l){
  const interest=intOf(l);
  if(l.emi<=interest){$('msg').textContent=(l.lender||l.name)+': EMI is less than the interest. Check the EMI or interest rate.';return}
  const principal=Math.min(l.balance,l.emi-interest);
  const {id,...d}=l;
- put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest}].slice(-600)}).then(ok=>ok&&party());
+ put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest}].slice(-600)});party();
 }
 function payAmt(l,v){
  const principal=Math.min(l.balance,+v);if(!(principal>0)){$('msg').textContent='Enter the amount you paid.';return}
- const {id,...d}=l;put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest:0}].slice(-600)}).then(ok=>ok&&party());
+ const {id,...d}=l;put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest:0}].slice(-600)});party();
 }
 function undo(l){const {id,...d}=l,p=[...l.paid],last=p.splice(p.map(x=>!x.kind).lastIndexOf(true),1)[0];put(id,{...d,balance:l.balance+(last.nobal?0:last.principal),paid:p})}
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -503,12 +577,12 @@ function months(l){
 }
 function person(g){
  if(!g){openName=null;if(!$('person').hidden)tab('dash');return}
- const all=g.flatMap(([l])=>(l.paid||[]).map(p=>({...p,loan:l.name}))).sort((a,b)=>(b.at||0)-(a.at||0));
+ const all=g.flatMap(([l])=>(l.paid||[]).map(p=>({...p,loan:l.name,ref:p,loan_:l}))).sort((a,b)=>(b.at||0)-(a.at||0));
  const pays=all.filter(p=>!p.kind),add=(list,f)=>list.reduce((n,p)=>n+f(p),0);
  const rows=g.flatMap(([l])=>months(l)).sort((a,b)=>b.at-a.at),counted=new Set(rows.flatMap(r=>r.used||[]));
  const interest=add(rows,r=>r.interest)+g.reduce((n,[l])=>n+(l.paid||[]).reduce((a,p)=>a+(!p.kind&&!counted.has(p)?p.interest:0),0),0);
  $('pint').replaceChildren(...rows.slice(0,36).map(r=>{const d=el('div','who'),t=el('span','',day_(r.at));t.append(el('div','mute',[r.loan,r.note].filter(Boolean).join(' · ')));d.append(t,el('b','',rs(r.interest)));return d}));
- if(!rows.length)$('pint').append(el('p','mute',g.some(([l])=>l.rate||comp(l))?'No full month or year yet, or the loan date is missing (⋮ → Edit).':'Interest rate is missing (⋮ → Edit).'));
+ if(!rows.length){const has=g.some(([l])=>l.rate||comp(l)),open_=g.map(x=>x[0]).find(l=>!l.closed);$('pint').append(blank('📈',has?'No interest yet':'No interest rate',has?'It appears after a full month or year from the loan date.':'Add the rate to see how much interest you pay.',open_&&'Edit loan',()=>edit(open_)))}
  if($('pname_').textContent!==openName)$('pdfmsg').textContent='';
  $('pname_').textContent=openName;
  const tile=(k,v,c)=>{const d=el('div',c);d.append(el('span','',k),el('b','',v));return d};
@@ -521,8 +595,9 @@ function person(g){
  $('pbody').replaceChildren(...g.map(x=>x[1]));
  $('plog').replaceChildren(...all.map(p=>{const [y,m]=p.month.split('-'),d=el('div','who'),t=el('span','',p.kind?'Interest added':p.extra?'Extra payment':'Payment');
   t.append(el('div','mute',[p.at?day_(p.at):m+'/'+y,p.loan,!p.kind&&p.interest&&'interest '+rs(p.interest)].filter(Boolean).join(' · ')));
+  if(!p.kind)t.append(receiptBtn(p.loan_,p.ref));
   d.append(t,el('b','',(p.kind?'+':'')+rs(p.principal+p.interest)));return d}));
- if(!all.length)$('plog').append(el('p','mute','No payments recorded yet.'));
+ if(!all.length){const open_=g.map(x=>x[0]).find(l=>!l.closed&&l.balance>0);$('plog').append(blank('💸','No payments yet','Record an EMI or a part payment to start the list.',open_&&'Add payment',()=>openPay(open_)))}
 }
 // months (or weeks) until the balance reaches zero at the current EMI
 function payoff(l){
@@ -532,14 +607,15 @@ function payoff(l){
  while(bal>0&&n<2600){const i=yr?(n%(wk?52:12)===(wk?51:11)?charge(bal,l):0):Math.round(bal*r);if(!yr&&l.emi<=i)return {never:true};interest+=i;bal-=l.emi-i;n++}
  if(bal>0)return {never:true};
  const d=new Date(),k=n-(isDone(l)?0:1);if(wk)d.setDate(d.getDate()+k*7);else{d.setDate(1);d.setMonth(d.getMonth()+k)}
- return {when:d.toLocaleDateString('en-IN',{month:'short',year:'numeric'}),interest};
+ return {when:d.toLocaleDateString(dloc(),{month:'short',year:'numeric'}),interest};
 }
 // overdue this month, or due within 7 days
 function upcoming(){
  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),rows=[];
  for(const l of loans){
   if(l.balance<=0||!hasEmi(l))continue;let d;
-  if(typeOf(l)==='week'){if(isDone(l))continue;d=new Date(today);d.setDate(d.getDate()+(7-d.getDay())%7)}
+  if(typeOf(l)==='week'){if(isDone(l))continue;d=new Date(today);d.setDate(d.getDate()-(d.getDay()+6)%7+((l.wday||0)+6)%7);
+   const added=new Date(l.created||0);added.setHours(0,0,0,0);const taken=l.taken?new Date(l.taken+'T00:00'):0;if(d<=taken||(d<today&&d<added))d.setDate(d.getDate()+7)}
   else{if(!l.day)continue;
    const on=m=>new Date(today.getFullYear(),m,Math.min(l.day,new Date(today.getFullYear(),m+1,0).getDate()));
    const added=new Date(l.created||0);added.setHours(0,0,0,0);
@@ -553,8 +629,8 @@ function upcoming(){
  const count=rows.length+added.length;$('badge').hidden=!count;$('badge').textContent=count;
  $('unone').hidden=!!(count+soon.length);
  $('ulist').replaceChildren(...rows.map(({l,d,days})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');
-  const when=typeOf(l)==='week'?'This week':days<0?'Overdue by '+(-days)+(days===-1?' day':' days'):days===0?'Due today':days===1?'Due tomorrow':'Due in '+days+' days';
-  t.append(el('div',days<0?'over':'mute',when+(typeOf(l)==='week'?'':' · '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}))));
+  const when=days<0?'Overdue by '+(-days)+(days===-1?' day':' days'):days===0?'Due today':days===1?'Due tomorrow':'Due in '+days+' days';
+  t.append(el('div',days<0?'over':'mute',when+(' · '+d.toLocaleDateString(dloc(),{day:'numeric',month:'short'}))));
   e.append(t,el('b',days<0?'over':'',rs(Math.min(l.emi,l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}),...soon.map(({l,d})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Next interest · '+day_(d)));e.append(t,el('b','','+'+rs(charge(l.balance,l))));return e}));
 }
 let payId=null;
@@ -575,20 +651,91 @@ $('pyf').onsubmit=async e=>{e.preventDefault();const l=loans.find(x=>x.id===payI
  if(sub&&principal>l.balance)return say('This is more than the balance of '+rs(l.balance)+'.');
  const d=new Date(date+'T12:00'),wk=new Date(d);wk.setDate(wk.getDate()-(wk.getDay()+6)%7);
  const {id,...rest}=l,entry={month:d.getFullYear()+'-'+(d.getMonth()+1),week:ymd(wk),at:d.getTime(),principal,interest,...(extra?{extra:true}:{}),...(sub?{}:{nobal:true})};
- if(await put(id,{...rest,balance:sub?l.balance-principal:l.balance,paid:[...(l.paid||[]),entry].slice(-600)})){$('pay').close();if(sub)party()}else say('Could not save. Please try again.');
+ $('pay').close();if(sub)party();
+ if(!await put(id,{...rest,balance:sub?l.balance-principal:l.balance,paid:[...(l.paid||[]),entry].slice(-600)})){$('pay').showModal();say('Could not save. Please try again.')}
 };
+// what comes in against what the EMIs take each month
+const emiMonth=()=>loans.filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+l.emi*(typeOf(l)==='week'?52/12:1),0);
+function salary(){
+ const box=$('salary'),pay=+prefs.income||0,emi=Math.round(emiMonth());box.hidden=!loans.length;if(!loans.length)return;
+ if(!pay){box.replaceChildren(el('h2','','Salary and EMIs'),el('p','mute','Add your monthly salary to see how much is left after EMIs.'),btn('Add salary','pri',()=>{tab('prof');const d=$('income').closest('details');d.open=true;d.scrollIntoView();$('income').focus()}));return}
+ const m=v=>totalOpen?rs(v):HIDE,left=pay-emi,pc=Math.round(emi/pay*100);
+ const line=(k,v,c)=>{const d=el('div','row');d.append(el('span','',k),el('b',c||'',v));return d};
+ const bar=el('div','meter'),fill=el('i');fill.style.width=Math.min(100,pc)+'%';bar.append(fill);bar.setAttribute('role','img');bar.setAttribute('aria-label',pc+'% of salary goes to EMIs');
+ box.replaceChildren(el('h2','','Salary and EMIs'),line('Monthly salary',m(pay)),line('EMIs per month','− '+m(emi)),line(left<0?'Short by':'Left after EMIs',m(Math.abs(left)),'left'+(left<0?' over':'')),bar,el('p','mute',pc+'% of your salary goes to EMIs.'+(totalOpen?'':' Tap the total balance to see the amounts.')));
+}
+// last six months: what was repaid, and what interest cost
+let chartSel=5;
+const short=v=>v>=1e7?+(v/1e7).toFixed(1)+'Cr':v>=1e5?+(v/1e5).toFixed(1)+'L':v>=1e3?+(v/1e3).toFixed(1)+'k':String(Math.round(v));
+function charts(){
+ const box=$('charts'),all=loans.flatMap(l=>l.paid||[]),now=new Date();
+ const months=[...Array(6)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+i,1),key=d.getFullYear()+'-'+(d.getMonth()+1),mine=all.filter(p=>p.month===key);
+  const sum=f=>mine.reduce((n,p)=>n+f(p),0);
+  return {d,principal:sum(p=>p.kind?0:p.principal),paid:sum(p=>p.kind?0:p.interest),added:sum(p=>p.kind?p.interest:0)}});
+ const top=Math.max(...months.map(m=>m.principal+m.paid+m.added));box.hidden=!top;if(!top)return;
+ const unit=10**Math.floor(Math.log10(top)),max=[1,2,2.5,5,10].map(x=>x*unit).find(x=>x>=top);
+ const cols=el('div','cols');
+ months.forEach((m,i)=>{const b=el('button','col'+(i===chartSel?' on':'')),stack=el('span','stack'),name=m.d.toLocaleDateString(dloc(),{month:'short'});b.type='button';
+  for(const [v,c] of [[m.paid+m.added,'int'],[m.principal,'pri_']])if(v){const x=el('i',c);x.style.height=(v/max*100)+'%';stack.append(x)}
+  b.append(stack,el('small','',name));b.setAttribute('aria-pressed',i===chartSel);b.setAttribute('aria-label',name+': principal '+rs(m.principal)+', interest '+rs(m.paid+m.added));
+  b.title=b.getAttribute('aria-label');b.onclick=()=>{chartSel=i;charts()};cols.append(b)});
+ const y=el('div','yax');y.append(el('span','',short(max)),el('span','',short(max/2)),el('span','','0'));
+ const plot=el('div','plot');plot.append(y,cols);
+ const leg=el('div','leg');for(const [c,t] of [['pri_','Principal repaid'],['int','Interest']]){const k=el('span');k.append(el('i',c),t);leg.append(k)}
+ const m=months[chartSel],d=el('div','tiles');
+ for(const [k,v] of [['Principal repaid',m.principal],['Interest paid in EMI',m.paid],['Interest added',m.added]]){const t=el('div');t.append(el('span','',k),el('b','',rs(v)));d.append(t)}
+ box.replaceChildren(el('h3','','Last 6 months'),leg,plot,el('p','mute',m.d.toLocaleDateString(dloc(),{month:'long',year:'numeric'})),d);
+}
+// receipt photos: one small picture per payment, kept apart from the loan itself
+const rdoc=r=>db.doc(path+'/lists/receipts/'+r);
+let rc=null;
+function findPay(){const l=loans.find(x=>x.id===rc.id),p=l?.paid||[];const i=p.findIndex(x=>x.at===rc.at&&x.principal===rc.principal&&x.month===rc.month&&!x.kind&&(x.photo||'')===rc.photo);return {l,i}}
+function showPhoto(data){$('rcimg').hidden=!data;if(data)$('rcimg').src=data;else $('rcimg').removeAttribute('src');$('rcsave').hidden=$('rcdel').hidden=!rc.photo;$('rcpick').textContent=rc.photo?'Replace photo':'Choose photo'}
+async function openReceipt(l,p){
+ rc={id:l.id,at:p.at,principal:p.principal,month:p.month,photo:p.photo||''};$('rcfor').textContent=[l.lender||l.name,p.at&&day_(p.at),rs(p.principal+p.interest)].filter(Boolean).join(' · ');$('rcmsg').textContent='';showPhoto('');$('rcd').showModal();
+ if(!rc.photo)return;const want=rc.photo;$('rcmsg').textContent='Loading photo…';
+ try{const d=await rdoc(want).get(),data=d.exists&&d.data().data;if(rc.photo!==want)return;showPhoto(data||'');$('rcmsg').textContent=data?'':'The photo could not be found. Choose it again.'}catch{$('rcmsg').textContent='Could not load the photo. Close and try again.'}
+}
+const receiptBtn=(l,p)=>btn(p.photo?'📎 View receipt':'📎 Add receipt','rcb',()=>openReceipt(l,p));
+// shrink so it fits one record
+async function shrink(file){
+ const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();
+  for(let side=1200,q=.75;side>=300;side=Math.round(side*.8),q=Math.max(.5,q-.05)){
+   const k=Math.min(1,side/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);const out=c.toDataURL('image/jpeg',q);if(out.length<180000)return out}
+  throw 0}finally{URL.revokeObjectURL(url)}
+}
+async function setPhoto(data){
+ const {l,i}=findPay();if(i<0){$('rcmsg').textContent='This payment has changed. Close and open it again.';return}
+ const old=rc.photo,next=data?'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6):'';
+ $('rcmsg').textContent='Saving…';
+ try{if(data)await rdoc(next).set({data})}catch{$('rcmsg').textContent='Could not save the photo. Please try again.';return}
+ const {id,...d}=l,paid=d.paid.map((x,n)=>{if(n!==i)return x;const {photo,...rest}=x;return next?{...rest,photo:next}:rest});
+ rc.photo=next;showPhoto(data||'');
+ if(await put(id,{...d,paid})){$('rcmsg').textContent=data?'Photo saved ✓':'Photo removed.';if(old)rdoc(old).delete().catch(()=>{})}
+ else{rc.photo=old;showPhoto('');$('rcmsg').textContent='Could not save. Please try again.';if(next)rdoc(next).delete().catch(()=>{})}
+}
+$('rcfile').onchange=async()=>{const f=$('rcfile').files[0];$('rcfile').value='';if(!f)return;try{await setPhoto(await shrink(f))}catch{$('rcmsg').textContent='This file could not be read as a photo.'}};
+$('rcdel').onclick=()=>setPhoto('');
+$('rcsave').onclick=async()=>{if(!dl){$('rcmsg').textContent='Saving is not available here.';return}
+ try{const raw=atob($('rcimg').src.split(',')[1]),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
+  await dl.save({filename:'paywise-receipt-'+ymd(new Date(rc.at||Date.now()))+'.jpg',data:new Blob([u],{type:'image/jpeg'})})}catch{$('rcmsg').textContent='Photo was not saved. Please try again.'}};
+$('rcclose').onclick=()=>$('rcd').close();
+const dropPhotos=list=>{for(const p of list||[])if(p.photo)rdoc(p.photo).delete().catch(()=>{})};
 function render(){
  const active=loans.filter(l=>l.balance>0);
  count(loans.reduce((s,l)=>s+l.balance,0));
  const orig=loans.reduce((s,l)=>s+l.original,0),done_=orig?Math.round((orig-loans.reduce((s,l)=>s+l.balance,0))/orig*100):0,pct=Math.max(0,done_);
  $('bar').style.width=pct+'%';$('pct').textContent=pct+'% repaid';
  const sumOf=t=>{const q=active.filter(l=>typeOf(l)===t&&!isDone(l));return rs(q.reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l)),0))+' ('+q.length+' EMI)'};
+ $('sum').hidden=!loans.length;$('noloans').replaceChildren(...(loans.length?[]:[blank('🧾','No loans yet','Add a loan to see your balance, EMIs and due dates.','Add your first loan',()=>$('add').click())]));
  $('sum').textContent=loans.length?'Due this month: '+sumOf('month')+(active.some(l=>typeOf(l)==='week')?' · Due this week: '+sumOf('week'):''):'No loans yet. Tap + at the bottom right to add your first one.';
  $('list').replaceChildren(...loans.map(l=>{
   const c=el('section','card'),paid=l.paid||[],done=isDone(l),last=paid.filter(p=>!p.kind).pop(),t=typeOf(l),emi=hasEmi(l);
   c.dataset.q=[l.lender,l.name,l.taken].filter(Boolean).join(' ');
   c.className='card loan'+(l.balance<=0?' fin':'');
-  const nice=v=>new Date(v+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const nice=v=>new Date(v+'T00:00').toLocaleDateString(dloc(),{day:'numeric',month:'short',year:'numeric'});
   const who=l.lender||l.name||'Loan',h=el('div','lh'),av=el('span','av',who.trim().charAt(0).toUpperCase()),tx=el('div','ttl');av.setAttribute('aria-hidden','true');
   tx.append(el('h3','',who));const sub=[l.lender&&l.name,l.taken&&'📅 '+nice(l.taken)].filter(Boolean).join(' · ');if(sub)tx.append(el('p','mute',sub));
   h.append(av,tx,el('span','chip st'+(done&&emi||l.balance<=0?' ok':''),l.closed?'Closed':l.balance<=0?'Paid off':done&&emi?'Paid ✓':'Due'));
@@ -599,10 +746,11 @@ function render(){
   const info=el('div','tiles'),tile=(k,v)=>{const d=el('div');d.append(el('span','',k),el('b','',v));info.append(d)};
   if(emi)tile(t==='week'?'Weekly EMI':'Monthly EMI',rs(l.emi));else tile('Type','No EMI');
   if(t==='month'&&l.day)tile('EMI day',l.day);
+  if(t==='week')tile('EMI day',WDAYS[l.wday||0]);
   if(l.rate)tile('Interest / '+per(l),rateNum(l)+'%');
   c.append(h,money,pr,pl,info);
   if(comp(l))c.append(el('p','mute','↻ Interest is added every '+per(l)));
-  if(last)c.append(el('p','mute','Last payment: principal '+rs(last.principal)+', interest '+rs(last.interest)));
+  if(last)c.append(el('p','mute','Last payment: principal '+rs(last.principal)+', interest '+rs(last.interest)),receiptBtn(l,last));
   if(l.rate&&!comp(l)&&l.balance>0){c.append(el('p','over','Interest is not being added to this balance.'),btn('Add interest to balance','',()=>addInterest(l)))}
   const eta=payoff(l);if(eta)c.append(el('p',eta.never?'over':'mute',eta.never?'⚠️ This EMI does not cover the interest, so the loan will not finish.':'🏁 Finishes around '+eta.when+(eta.interest?' · about '+rs(eta.interest)+' more interest':'')));
   const r=el('div','row');
@@ -620,7 +768,7 @@ function render(){
    if(!l.closed)m.append(btn('Edit','',()=>{menu=null;render();edit(l)}));
    if(l.closed)m.append(btn('Reopen loan','',()=>{menu=null;const {closed,closedBal,...rest}=d;put(id,{...rest,balance:closedBal})}));
    else if(l.balance>0)m.append(btn('Close loan','',()=>{menu=null;put(id,{...d,closed:true,closedBal:l.balance,balance:0})}));
-   m.append(confirming===id?btn('Delete for sure? Tap again','del',()=>{confirming=menu=null;if(editing===id)reset();write(()=>db.doc(path+'/'+id).delete())}):btn('Delete','del',()=>{confirming=id;render()}));
+   m.append(confirming===id?btn('Delete for sure? Tap again','del',()=>{confirming=menu=null;if(editing===id)reset();put(id)}):btn('Delete','del',()=>{confirming=id;render()}));
    h.after(m)}
   return c}));
  // one row per name; its loan cards sit inside and show when the name is tapped
@@ -636,10 +784,10 @@ function render(){
   return wrap}));
  person(groups.get(openName));
  $('list').replaceChildren();
- $('whoBox').hidden=$('lhead').hidden=$('q').hidden=!loans.length;find_('q','who','qnone');$('lhead').textContent='My loans ('+loans.length+')';history_();applyPrefs();upcoming();
+ $('whoBox').hidden=$('lhead').hidden=$('q').hidden=!loans.length;find_('q','who','qnone');$('lhead').textContent='My loans ('+loans.length+')';history_();applyPrefs();upcoming();salary();
  $('save').disabled=busy||!db;$('add').disabled=!db;
 }
-function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken'])$(k).value=l[k]||'';$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
+function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken'])$(k).value=l[k]||'';$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);$('wday').value=l.wday||0;perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
 // open the form with monthly interest switched on, counted from the date borrowed
 function addInterest(l){edit(l);$('comp').checked=true;$('start').value=l.taken||ymd(new Date());fields()}
 function reset(){perSel='month';editing=null;compSet=startSet=false;$('f').reset();$('ft').textContent='Add new loan';$('ferr').textContent='';$('start').value=$('taken').value=ymd(new Date());fields()}
@@ -662,18 +810,21 @@ function preview(){
 function fields(){const t=$('type').value,e=t==='month'||t==='week';
  $('emiL').hidden=!e;$('emi').required=e;$('dayL').hidden=t!=='month';document.querySelectorAll('.seg [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
  document.querySelectorAll('.seg [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===perSel));
+ $('dayL').hidden=t!=='month';$('wdayL').hidden=t!=='week';
  $('rateT').textContent='Interest rate (% per '+perSel+')';$('compT').textContent='Add interest every '+perSel;
  $('doneBox').hidden=!!editing||!e;const N=doneCount();$('subL').hidden=!N;$('amtT').textContent=N&&$('dnsub').checked?'Loan amount':'Current balance';
  const c=$('comp').checked;$('startL').hidden=true;$('rate').required=$('taken').required=c;preview()}
+const DEPTH={dash:0,person:.5,alert:.5,hist:1,prof:2};let page='dash';
+function slide(n){const d=Math.sign(DEPTH[n]-DEPTH[page]);page=n;if(d&&!still)$(n).animate([{opacity:0,transform:'translateX('+d*32+'px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function tab(n){for(const [v,t] of [['dash','tdash'],['hist','thist'],['alert'],['prof','tprof'],['person']]){$(v).hidden=v!==n;if(t)$(t).toggleAttribute('aria-current',v===n||(v==='dash'&&(n==='person'||n==='alert')))}
- $('cbtn').hidden=n==='prof'||n==='alert';if(n==='prof')fillProfile();scrollTo(0,0);enter($(n));$('msg').textContent='';moveTo({dash:0,hist:1,alert:0,prof:2,person:0}[n])}
+ $('cbtn').hidden=n==='prof'||n==='alert';if(n==='prof')fillProfile();scrollTo(0,0);slide(n);$('msg').textContent='';moveTo({dash:0,hist:1,alert:0,prof:2,person:0}[n])}
 function fillProfile(){$('pname').value=prefs.name||'';$('income').value=prefs.income||'';$('pmsg').textContent=''}
 function applyPrefs(){
  still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);
  $('sanim').checked=prefs.anim!==false;
  setGlass(prefs.glass??60);
  $('hello').hidden=!prefs.name;$('hello').textContent='Hello, '+(prefs.name||'');
- const emi=loans.filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+l.emi*(typeOf(l)==='week'?52/12:1),0);
+ const emi=emiMonth();
  $('ratio').textContent=prefs.income?'About '+Math.round(emi/prefs.income*100)+'% of your income goes to EMIs each month.':'';
  $('ava').textContent=(prefs.name||'').trim().charAt(0).toUpperCase()||'🙂';$('pshow').textContent=prefs.name||'Your profile';
  const open_=loans.filter(l=>l.balance>0).length;$('s1').textContent=open_;$('s2').textContent=loans.length-open_;$('s3').textContent=loans.reduce((n,l)=>n+(l.paid||[]).filter(p=>!p.kind).length,0);
@@ -681,23 +832,127 @@ function applyPrefs(){
  $('repin').hidden=!lockOn();
  $('sglass').disabled=$('psave').disabled=$('sdark').disabled=$('sanim').disabled=busy||!db;
 }
-const LOOK={pal:['pastel','orange','emerald','ocean','gold'],hero:['glass','color','plain'],list:['cards','group','grid']};
-function applyLook(){const root=document.documentElement;
+const LOOK={pal:['pastel','orange','emerald','ocean','gold','custom'],hero:['glass','color','plain'],list:['cards','group','grid'],fill:['solid','grad'],lang:['en','mr']};
+// any colour: the whole theme is worked out from one hex value
+const HEX=/^#[0-9a-f]{6}$/i;
+function themeFrom(hex){
+ const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo,l=(hi+lo)/2;
+ const h=!d?0:60*(hi===r?((g-b)/d+6)%6:hi===g?(b-r)/d+2:(r-g)/d+4),s=d?d/(1-Math.abs(2*l-1))*100:0;
+ const rgb=(h,s,l)=>{h=(h+360)%360;s/=100;l/=100;const a=s*Math.min(l,1-l);return [0,8,4].map(n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))})};
+ const c=(h,s,l)=>'#'+rgb(h,s,l).map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
+ // darken until white text is readable on it
+ const deep=(h,s,l,min=4.6)=>{const lum=l=>rgb(h,s,l).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);while(l>5&&1.05/(lum(l)+.05)<min)l--;return c(h,s,l)};
+ const L=Math.round(l*100),m=v=>Math.min(s,v),acc=deep(h,s,Math.min(L,55)),hot=c(h,s,Math.max(45,Math.min(68,L+8)));
+ const h1=deep(h,s,Math.min(L,45),6),h2=acc,h3=deep(h+25,s,62,3);
+ const vars=o=>Object.entries(o).map(([k,v])=>'--'+k+':'+v).join(';');
+ return ':root[data-pal="custom"]{'+vars({bg:c(h,m(60),97),card:c(h,m(60),99.4),fg:c(h,m(35),13),mute:c(h,m(14),42),line:c(h,m(45),90),soft:c(h,m(70),93.5),acc,hot,g1:c(h,m(75),93.5),g2:c(h+30,m(75),95),g3:c(h+60,m(70),95),h1,h2,h3})+'}'
+  +':root.dark[data-pal="custom"]{'+vars({bg:c(h,m(30),6.5),card:c(h,m(28),11.5),fg:c(h,m(40),94),mute:c(h,m(18),66),line:c(h,m(26),21),soft:c(h,m(30),17),acc,hot,g1:c(h,m(30),6.5),g2:c(h+20,m(35),9),g3:c(h+40,m(30),8),h1,h2,h3})+'}';
+}
+function paintColor(hex){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex);document.documentElement.dataset.color=hex}
+// ----- Marathi: the screens are written in English and translated as they appear -----
+const MR={
+'PayWise':'PayWise','Loading your loans':'तुमची कर्जे लोड होत आहेत','Still loading. Check your internet connection.':'अजून लोड होत आहे. इंटरनेट तपासा.','Opening…':'उघडत आहे…',
+'4-digit PIN':'४ अंकी PIN','Secret word (needed if you forget the PIN)':'गुप्त शब्द (PIN विसरल्यास लागेल)','Your secret word':'तुमचा गुप्त शब्द','New 4-digit PIN':'नवीन ४ अंकी PIN','Delete digit':'अंक पुसा','Backspace':'पुसा','Unlock':'अनलॉक','Unlock with Face ID':'Face ID ने उघडा','Forgot PIN?':'PIN विसरलात?','Cancel':'रद्द करा','Set lock':'लॉक लावा','Change PIN':'PIN बदला',
+'Set a PIN to protect the app.':'App सुरक्षित ठेवण्यासाठी PIN ठेवा.','Enter your secret word and a new PIN.':'गुप्त शब्द आणि नवीन PIN टाका.','Enter your PIN.':'तुमचा PIN टाका.','PIN must be 4 digits.':'PIN ४ अंकी हवा.','Wait a moment and try again.':'थोडं थांबून परत प्रयत्न करा.','Too many wrong tries. Wait 30 seconds.':'खूप वेळा चुकलं. ३० सेकंद थांबा.','Wrong PIN.':'PIN चुकीचा आहे.','Enter a secret word.':'गुप्त शब्द टाका.','Secret word does not match.':'गुप्त शब्द जुळत नाही.',
+'Notifications':'सूचना','Total loan balance':'एकूण कर्ज बाकी','Show or hide total balance':'एकूण बाकी दाखवा किंवा लपवा','Tap the amount to see it':'पाहण्यासाठी रकमेवर क्लिक करा','🔍 Search loans (name, purpose)':'🔍 कर्ज शोधा (नाव, कारण)','Search loans':'कर्ज शोधा','No loan found':'कर्ज सापडलं नाही',"Check the spelling, or search by the lender's name.":'स्पेलिंग तपासा किंवा देणाऱ्याच्या नावाने शोधा.','Clear search':'शोध पुसा',
+'Borrowed from':'कोणाकडून घेतलं','Tap a name to see all details.':'सगळी माहिती पाहण्यासाठी नावावर क्लिक करा.','Payment history':'पेमेंट इतिहास','Share history ↗':'इतिहास शेअर करा ↗','🔍 Search history (name, date)':'🔍 इतिहास शोधा (नाव, तारीख)','Search history':'इतिहास शोधा','Nothing found':'काही सापडलं नाही','Try a name or a date.':'नाव किंवा तारीख टाकून बघा.',
+'Back':'मागे','‹ Back':'‹ मागे','Nothing due right now':'सध्या काही देय नाही','EMIs due within 7 days and new interest will show here. Set the EMI day on a loan to get its reminder.':'७ दिवसांत येणारे EMI आणि नवीन व्याज इथे दिसेल. आठवण येण्यासाठी कर्जात EMI ची तारीख भरा.',
+'Your profile':'तुमचं प्रोफाइल','Active loans':'चालू कर्जे','Paid / closed':'फेडलेली / बंद','Payments':'पेमेंट','Settings':'सेटिंग्ज','My details':'माझी माहिती','Name and income':'नाव आणि पगार','Your name':'तुमचं नाव','e.g. Sagar':'उदा. सागर','Monthly salary / income (₹, optional)':'महिन्याचा पगार / उत्पन्न (₹, ऐच्छिक)','Save':'सेव्ह करा','Saved ✓':'सेव्ह झालं ✓',
+'Look':'दिसणं','Theme, colors, layout':'थीम, रंग, मांडणी','Theme, colors, language':'थीम, रंग, भाषा','Dark theme':'डार्क थीम','Easier on the eyes at night':'रात्री डोळ्यांना आराम','Animation':'ॲनिमेशन','Turn motion on or off':'हालचाल चालू किंवा बंद','Color':'रंग','Color theme':'रंग थीम','Soft Pastel':'सॉफ्ट पेस्टल','Orange':'नारंगी','Emerald':'हिरवा','Ocean Blue':'निळा','Black Gold':'काळा सोनेरी','Pink':'गुलाबी','Red':'लाल','Purple':'जांभळा','Indigo':'गडद निळा','Teal':'मोरपंखी','Brown':'तपकिरी','Grey':'राखाडी','Any color':'कोणताही रंग','Pick any color':'कोणताही रंग निवडा',
+'Style':'स्टाईल','Solid':'एकरंगी','Gradient':'ग्रेडियंट','Top card':'वरचं कार्ड','Glass':'काच','Simple':'साधं','Lender list':'नावांची यादी','Cards':'कार्ड','Grouped':'एकत्र','Tiles':'चौकोन','Intensity':'तीव्रता','Glassy':'काचेसारखं',
+'Security':'सुरक्षा','App lock and PIN':'App लॉक आणि PIN','App lock':'App लॉक',"App won't open without the PIN":'PIN शिवाय app उघडणार नाही','New PIN and secret word':'नवीन PIN आणि गुप्त शब्द',
+'Reminders and share':'आठवण आणि शेअर','Calendar, overview image':'कॅलेंडर, सारांश इमेज','Add reminders to calendar':'कॅलेंडरमध्ये आठवण जोडा','EMI a day before, interest on its date':'EMI आदल्या दिवशी, व्याज त्या तारखेला','Create overview image':'सारांश इमेज बनवा','One picture of all loans':'सगळ्या कर्जांचा एक फोटो',
+'Backup':'बॅकअप','Save or restore your data':'डेटा सेव्ह करा किंवा परत आणा','Create backup file':'बॅकअप फाईल बनवा','Save it to Google Drive':'Google Drive मध्ये ठेवा','Restore backup':'बॅकअप परत आणा','Choose an old backup file':'जुनी बॅकअप फाईल निवडा','Restore':'परत आणा',
+'📄 PDF statement':'📄 PDF स्टेटमेंट','Interest history':'व्याजाचा इतिहास','All entries':'सगळ्या नोंदी','Add new loan':'नवीन कर्ज जोडा','Close':'बंद करा','Current balance':'सध्याची बाकी','Loan amount':'कर्जाची रक्कम','e.g. SBI bank, Ramesh':'उदा. SBI बँक, रमेश','Date borrowed 📅':'घेतल्याची तारीख 📅','Date borrowed':'घेतल्याची तारीख','Purpose (optional)':'कारण (ऐच्छिक)','e.g. Car':'उदा. गाडी','Type':'प्रकार','Monthly':'महिन्याचा','Weekly':'आठवड्याचा','No EMI':'EMI नाही','EMI (₹)':'EMI (₹)','EMI day':'EMI ची तारीख','EMI day of week':'EMI चा वार',
+'Monday':'सोमवार','Tuesday':'मंगळवार','Wednesday':'बुधवार','Thursday':'गुरुवार','Friday':'शुक्रवार','Saturday':'शनिवार','Sunday':'रविवार',
+'Interest is charged':'व्याज कधी लागतं','Every month':'दर महिन्याला','Every year':'दर वर्षी','Interest rate (% per month)':'व्याज दर (% दर महिना)','Interest rate (% per year)':'व्याज दर (% दर वर्ष)','leave empty if unknown':'माहीत नसेल तर रिकामं ठेवा','EMIs already paid':'आधीच भरलेले EMI','0 if none, e.g. 3':'नसतील तर 0, उदा. 3','Subtract them from the amount above':'ते वरच्या रकमेतून वजा करा','Add interest every month':'दर महिन्याला व्याज जोडा','Add interest every year':'दर वर्षी व्याज जोडा','Starting from date':'या तारखेपासून','Save loan':'कर्ज सेव्ह करा','Edit loan':'कर्ज बदला',
+'Calculator':'कॅल्क्युलेटर','Cannot divide':'भाग जात नाही','Share':'शेअर','Share ↗':'शेअर ↗','Text to share':'शेअर करायचा मजकूर','🖼️ Create image':'🖼️ इमेज बनवा','Copy':'कॉपी','Copied ✓':'कॉपी झालं ✓','Text selected. Now tap Copy.':'मजकूर निवडला. आता Copy दाबा.','Send on WhatsApp':'WhatsApp वर पाठवा','Image':'इमेज','Image to share':'शेअर करायची इमेज','Save / share image':'इमेज सेव्ह / शेअर करा',
+'Receipt':'पावती','Receipt photo':'पावतीचा फोटो','Choose photo':'फोटो निवडा','Replace photo':'फोटो बदला','Save / share photo':'फोटो सेव्ह / शेअर करा','Remove photo':'फोटो काढा','📎 View receipt':'📎 पावती बघा','📎 Add receipt':'📎 पावती जोडा','Loading photo…':'फोटो लोड होत आहे…','The photo could not be found. Choose it again.':'फोटो सापडला नाही. परत निवडा.','Could not load the photo. Close and try again.':'फोटो लोड झाला नाही. बंद करून परत बघा.','This payment has changed. Close and open it again.':'ही नोंद बदलली आहे. बंद करून परत उघडा.','Saving…':'सेव्ह होत आहे…','Could not save the photo. Please try again.':'फोटो सेव्ह झाला नाही. परत प्रयत्न करा.','Photo saved ✓':'फोटो सेव्ह झाला ✓','Photo removed.':'फोटो काढला.','This file could not be read as a photo.':'ही फाईल फोटो म्हणून वाचता आली नाही.','Saving is not available here.':'इथे सेव्ह करता येत नाही.','Photo was not saved. Please try again.':'फोटो सेव्ह झाला नाही. परत प्रयत्न करा.',
+'Add payment':'पेमेंट जोडा','Add payment ＋':'पेमेंट जोडा ＋','Payment type':'पेमेंट प्रकार','Regular EMI':'नियमित EMI','Extra / part payment':'जास्तीचं / काही रक्कम','Amount (₹)':'रक्कम (₹)','Interest in this amount (₹)':'यातलं व्याज (₹)','Date paid':'भरल्याची तारीख','Subtract from current balance':'सध्याच्या बाकीतून वजा करा','Turn this off for old payments already counted in the balance you entered.':'टाकलेल्या बाकीत आधीच धरलेल्या जुन्या पेमेंटसाठी हे बंद करा.','Save payment':'पेमेंट सेव्ह करा','Record payment':'पेमेंट नोंदवा','Amount paid (₹)':'भरलेली रक्कम (₹)','Amount paid':'भरलेली रक्कम',
+'Dashboard':'होम','History':'इतिहास','Profile':'प्रोफाइल',
+'Could not save. Please try again.':'सेव्ह झालं नाही. परत प्रयत्न करा.','Could not save, so the change was undone. Please try again.':'सेव्ह झालं नाही, म्हणून बदल मागे घेतला. परत प्रयत्न करा.','EMI is less than the interest. Check the EMI or interest rate.':'EMI व्याजापेक्षा कमी आहे. EMI किंवा व्याज दर तपासा.','Enter the amount you paid.':'भरलेली रक्कम टाका.','Pick today or an earlier date.':'आजची किंवा आधीची तारीख निवडा.','Interest cannot be more than the amount.':'व्याज रकमेपेक्षा जास्त असू शकत नाही.',
+'added to balance':'बाकीत जोडलं','paid through EMI':'EMI मधून भरलं','estimate, not added to balance':'अंदाज, बाकीत जोडलं नाही','No interest yet':'अजून व्याज नाही','No interest rate':'व्याज दर नाही','It appears after a full month or year from the loan date.':'कर्जाच्या तारखेपासून पूर्ण महिना किंवा वर्ष झाल्यावर दिसेल.','Add the rate to see how much interest you pay.':'किती व्याज जातं ते पाहण्यासाठी दर टाका.',
+'Balance':'बाकी','Interest so far':'आतापर्यंतचं व्याज','EMIs / payments made':'भरलेले EMI / पेमेंट','Total paid':'एकूण भरलं','Principal in that':'त्यातली मुद्दल','Interest added':'व्याज जोडलं','interest added':'व्याज जोडलं','Extra payment':'जास्तीचं पेमेंट','Payment':'पेमेंट','No payments yet':'अजून पेमेंट नाही','Record an EMI or a part payment to start the list.':'यादी सुरू करण्यासाठी EMI किंवा काही रक्कम नोंदवा.','Loan':'कर्ज',
+'Due today':'आज देय','Due tomorrow':'उद्या देय','Next interest':'पुढचं व्याज','Salary and EMIs':'पगार आणि EMI','Add your monthly salary to see how much is left after EMIs.':'EMI नंतर किती उरतं ते पाहण्यासाठी पगार टाका.','Add salary':'पगार टाका','Monthly salary':'महिन्याचा पगार','EMIs per month':'महिन्याचे EMI','Short by':'कमी पडतात','Left after EMIs':'EMI नंतर उरतात',
+'Principal repaid':'फेडलेली मुद्दल','Interest':'व्याज','Interest paid in EMI':'EMI मधलं व्याज','Last 6 months':'मागचे ६ महिने',
+'No loans yet':'अजून कर्ज नाही','Add a loan to see your balance, EMIs and due dates.':'बाकी, EMI आणि तारखा पाहण्यासाठी कर्ज जोडा.','Add your first loan':'पहिलं कर्ज जोडा','No loans yet. Tap + at the bottom right to add your first one.':'अजून कर्ज नाही. पहिलं जोडण्यासाठी खालचं + दाबा.',
+'Closed':'बंद','Paid off':'फेडलं','Paid ✓':'भरलं ✓','Due':'देय','Amount repaid':'फेडलेली रक्कम','Weekly EMI':'आठवड्याचा EMI','Monthly EMI':'महिन्याचा EMI','Interest is not being added to this balance.':'या बाकीत व्याज जोडलं जात नाही.','Add interest to balance':'बाकीत व्याज जोडा','⚠️ This EMI does not cover the interest, so the loan will not finish.':'⚠️ हा EMI व्याजालाही पुरत नाही, म्हणून कर्ज संपणार नाही.','Loan closed ✓':'कर्ज बंद ✓','Loan closed':'कर्ज बंद','Loan fully paid':'कर्ज पूर्ण फेडलं','Mark EMI paid':'EMI भरला','Undo':'परत घ्या','More options':'आणखी पर्याय','Undo last payment':'शेवटचं पेमेंट रद्द करा','Edit':'बदला','Reopen loan':'कर्ज परत सुरू करा','Close loan':'कर्ज बंद करा','Delete for sure? Tap again':'नक्की काढायचं? परत दाबा','Delete':'काढून टाका',
+'Interest already added stays in the balance. If it was wrong, correct the current balance yourself.':'आधी जोडलेलं व्याज बाकीत राहील. ते चुकीचं असेल तर सध्याची बाकी स्वतः दुरुस्त करा.',
+'Mark an EMI as paid and it will be listed here.':'EMI भरला म्हणून नोंदवला की इथे दिसेल.','Go to my loans':'माझ्या कर्जांकडे जा','No history yet':'अजून इतिहास नाही','Add a loan first. Its payments will be listed here.':'आधी कर्ज जोडा. त्याची पेमेंट इथे दिसतील.','Add a loan':'कर्ज जोडा',
+'Downloads are not available here. Open the page in the Claude app.':'इथे डाउनलोड होत नाही. Claude app मध्ये उघडा.','Could not read the receipt photos. Please try again.':'पावतीचे फोटो वाचता आले नाहीत. परत प्रयत्न करा.','File ready. Save it to Google Drive.':'फाईल तयार. Google Drive मध्ये ठेवा.','Backup was not saved. Please try again.':'बॅकअप सेव्ह झाला नाही. परत प्रयत्न करा.','This is not a PayWise backup file.':'ही PayWise ची बॅकअप फाईल नाही.','Restored ✓':'परत आणलं ✓','Restore did not finish. Please try again.':'परत आणणं पूर्ण झालं नाही. परत प्रयत्न करा.','Cannot save here. Press and hold the picture, or take a screenshot.':'इथे सेव्ह होत नाही. फोटो दाबून धरा किंवा स्क्रीनशॉट घ्या.','Image ready ✓':'इमेज तयार ✓','Not saved. Press and hold the picture, or take a screenshot.':'सेव्ह झालं नाही. फोटो दाबून धरा किंवा स्क्रीनशॉट घ्या.','PDF was not saved. Please try again.':'PDF सेव्ह झाली नाही. परत प्रयत्न करा.','No dates to remind yet. Add an EMI day or turn on monthly interest.':'आठवणीसाठी तारीख नाही. EMI ची तारीख भरा किंवा महिन्याचं व्याज चालू करा.','File ready. Open it and choose Add All to Calendar.':'फाईल तयार. उघडून Add All to Calendar निवडा.','Reminder file was not saved. Please try again.':'आठवणीची फाईल सेव्ह झाली नाही. परत प्रयत्न करा.','Data store unavailable. Sign in to Claude and reopen the page.':'डेटा उघडत नाही. Claude मध्ये साइन इन करून परत उघडा.',
+'Loan statement':'कर्ज स्टेटमेंट','Interest recorded':'नोंदलेलं व्याज','Loans':'कर्जे','Entries':'नोंदी','Date':'तारीख','Details':'तपशील','Amount':'रक्कम','No entries recorded yet.':'अजून नोंद नाही.','Based on entries recorded in PayWise.':'PayWise मधल्या नोंदींवरून.','Original amount':'मूळ रक्कम','Latest 30 entries':'शेवटच्या ३० नोंदी','EMI due tomorrow':'उद्या EMI आहे','EMI due today':'आज EMI आहे','Interest added today':'आज व्याज जोडलं'
+};
+const U=w=>w==='year'?'वर्ष':w==='week'?'आठवडा':'महिना';
+const MRX=[
+[/^Due this month: (.*)$/,(m,a)=>'या महिन्यात देय: '+tr(a)],[/^Due this week: (.*)$/,(m,a)=>'या आठवड्यात देय: '+tr(a)],
+[/^(\d+)% repaid$/,'$1% फेडलं'],[/^Due in (\d+) days?$/,'$1 दिवसांत देय'],[/^Overdue by (\d+) days?$/,'$1 दिवस उशीर'],
+[/^(\d+)% of (?:your )?salary goes to EMIs\.?( Tap the total balance to see the amounts\.)?$/,(m,a,b)=>'पगाराचा '+a+'% भाग EMI मध्ये जातो.'+(b?' रकमा पाहण्यासाठी एकूण बाकीवर क्लिक करा.':'')],
+[/^Original (.*)$/,'मूळ $1'],[/^Last payment: principal (.*), interest (.*)$/,'शेवटचं पेमेंट: मुद्दल $1, व्याज $2'],
+[/^↻ Interest is added every (month|year)$/,(m,a)=>'↻ दर '+U(a)+' व्याज जोडलं जातं'],
+[/^🏁 Finishes around (.*?)(?: · about (.*) more interest)?$/,(m,a,b)=>'🏁 साधारण '+a+' ला संपेल'+(b?' · आणखी साधारण '+b+' व्याज':'')],
+[/^(\d+) loans?$/,(m,n)=>n+(n==='1'?' कर्ज':' कर्जे')],[/^\+ (\d+) more loans$/,'+ आणखी $1 कर्जे'],
+[/^Interest \/ (month|year)$/,(m,a)=>'व्याज / '+U(a)],[/^Interest (.*%) per (month|year)$/,(m,a,b)=>'व्याज '+a+' दर '+U(b)],[/^([\d.]+%) per (month|year)$/,(m,a,b)=>a+' दर '+U(b)],[/^Interest (₹.*)$/,'व्याज $1'],[/^interest (₹.*)$/,'व्याज $1'],
+[/^(\d+) times$/,'$1 वेळा'],[/^Hello, (.*)$/,'नमस्कार, $1'],[/^About (\d+)% of your income goes to EMIs each month\.$/,'दर महिन्याला तुमच्या उत्पन्नाचा साधारण $1% भाग EMI मध्ये जातो.'],
+[/^(\d+) EMI paid\. Balance will be (.*?)( \(with past interest\))?\.$/,(m,n,v,p)=>n+' EMI भरलेले. बाकी '+v+' राहील'+(p?' (मागच्या व्याजासह)':'')+'.'],
+[/^(\d+) (month|year)\(s\) have passed, so (.*) interest will be added now\. Enter the balance without that interest\.$/,(m,n,u,v)=>n+' '+(u==='year'?'वर्षं':'महिने')+' झाले आहेत, म्हणून '+v+' व्याज आता जोडलं जाईल. त्या व्याजाशिवायची बाकी टाका.'],
+[/^Interest is added each time a full (month|year) passes after the date borrowed\.$/,(m,a)=>'घेतल्याच्या तारखेपासून प्रत्येक पूर्ण '+(a==='year'?'वर्षाला':'महिन्याला')+' व्याज जोडलं जातं.'],
+[/^(\d+) of 4 digits entered$/,'४ पैकी $1 अंक टाकले'],[/^My loans \((.*)\)$/,'माझी कर्जे ($1)'],[/^(\d+) loans found\. Restoring will overwrite those loans with the file\.$/,'$1 कर्जे सापडली. परत आणल्यास त्या कर्जांवर फाईलमधली माहिती येईल.'],
+[/^This (month|week)'s EMI paid ✓$/,(m,a)=>(a==='week'?'या आठवड्याचा':'या महिन्याचा')+' EMI भरला ✓'],[/^This is more than the balance of (.*)\.$/,'ही $1 या बाकीपेक्षा जास्त आहे.'],
+[/^(.*) \((\d+) EMIs?\)$/,'$1 ($2 EMI)'],[/^(\d+) active loans$/,'$1 चालू कर्जे'],[/^(.*): open PayWise to see the new balance$/,'$1: नवीन बाकी पाहण्यासाठी app उघडा'],
+[/^Borrowed: (.*)$/,'घेतलं: $1'],[/^Balance: (.*)$/,'बाकी: $1'],[/^Original amount: (.*)$/,'मूळ रक्कम: $1'],[/^Weekly EMI:? (.*)$/,'आठवड्याचा EMI $1'],[/^Monthly EMI:? (.*)$/,'महिन्याचा EMI $1'],
+[/^Date: (.*)$/,'तारीख: $1'],[/^Page (.*)$/,'पान $1']
+];
+function tr(s){
+ if(prefs.lang!=='mr'||!s)return s;
+ const [,a,b,c]=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!b)return s;
+ let out=MR[b];
+ if(out===undefined)for(const [re,to] of MRX)if(re.test(b)){out=b.replace(re,to);break}
+ if(out===undefined&&b.includes(' · '))out=b.split(' · ').map(tr).join(' · ');
+ return out===undefined?s:a+out+c;
+}
+const dloc=()=>prefs.lang==='mr'?'mr-IN-u-nu-latn':'en-IN';
+// every text and label remembers its English, so switching back is exact
+const trMemo=new WeakMap();
+function trSet(node,key,now,write){
+ let m=trMemo.get(node);if(!m)trMemo.set(node,m={});
+ const was=m[key],en=was&&was[1]===now?was[0]:now,out=tr(en);m[key]=[en,out];if(out!==now)write(out);
+}
+function trTree(root){
+ if(root.nodeType===3){if(!/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.parentNode?.nodeName))trSet(root,'t',root.nodeValue,v=>root.nodeValue=v);return}
+ if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName))return;
+ for(const k of ['placeholder','aria-label','title'])if(root.hasAttribute(k))trSet(root,k,root.getAttribute(k),v=>root.setAttribute(k,v));
+ root.childNodes.forEach(trTree);
+}
+let trOn='en';
+new MutationObserver(list=>{if(trOn!=='mr')return;for(const r of list){if(r.type==='childList')r.addedNodes.forEach(trTree);else if(r.type==='characterData')trTree(r.target);else{const e=r.target,k=r.attributeName;if(e.hasAttribute(k))trSet(e,k,e.getAttribute(k),v=>e.setAttribute(k,v))}}})
+ .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+function language(){
+ const want=prefs.lang==='mr'?'mr':'en';document.documentElement.lang=want;document.documentElement.dataset.lang=want;
+ if(want===trOn)return;trOn=want;trTree(document.body);
+ // dates are formatted when drawn, so draw again
+ setTimeout(render);
+}
+function applyLook(){language();const root=document.documentElement;
+ const custom=HEX.test(prefs.color||'')?prefs.color.toLowerCase():'';if(custom){paintColor(custom);$('pcolor').value=custom}
  for(const k in LOOK){const v=LOOK[k].includes(prefs[k])?prefs[k]:LOOK[k][0];root.dataset[k]=v;
-  for(const b of document.querySelectorAll('#look [data-k="'+k+'"]'))b.setAttribute('aria-pressed',b.dataset.v===v)}}
+  for(const b of document.querySelectorAll('#look [data-k="'+k+'"]'))b.setAttribute('aria-pressed',b.dataset.v===v)}
+ let preset=false;for(const b of document.querySelectorAll('#look [data-c]')){const on=root.dataset.pal==='custom'&&b.dataset.c===custom;preset||=on;b.setAttribute('aria-pressed',on)}
+ document.querySelector('.pick').classList.toggle('on',root.dataset.pal==='custom'&&!preset)}
 const tone=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function setGlass(v){document.documentElement.style.setProperty('--g',v/100);
  const f='blur('+(1+v/100*7)+'px) saturate('+Math.round(100+v*1.4)+'%)';for(const e of document.querySelectorAll('.glass,#talert,#cbtn')){e.style.backdropFilter=f;e.style.webkitBackdropFilter=f}$('sglass').value=v;$('gval').textContent=v+'%'}
 const savePrefs=c=>put('settings',{...prefs,...c});
 function history_(){
  $('hshare').hidden=$('hq').hidden=!loans.some(l=>(l.paid||[]).length);
- const all=loans.flatMap(l=>(l.paid||[]).map(p=>({...p,who:[l.lender,l.name].filter(Boolean).join(' · ')}))).sort((a,b)=>(b.at||0)-(a.at||0));
+ const all=loans.flatMap(l=>(l.paid||[]).map(p=>({...p,ref:p,loan_:l,who:[l.lender,l.name].filter(Boolean).join(' · ')}))).sort((a,b)=>(b.at||0)-(a.at||0));
  $('hlist').replaceChildren(...all.map(p=>{const d=el('div','who'),t=el('span','',p.who);
   const [y,m]=p.month.split('-');if(p.kind)t.append(el('div','mute','Interest added'));if(p.extra)t.append(el('div','mute','Extra payment'));
-  t.append(el('div','mute',(p.at?new Date(p.at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):m+'/'+y)+(p.interest&&!p.kind?' · interest '+rs(p.interest):'')));
+  t.append(el('div','mute',(p.at?new Date(p.at).toLocaleDateString(dloc(),{day:'numeric',month:'short',year:'numeric'}):m+'/'+y)+(p.interest&&!p.kind?' · interest '+rs(p.interest):'')));
+  if(!p.kind)t.append(receiptBtn(p.loan_,p.ref));
   d.append(t,el('b','',(p.kind?'+':'')+rs(p.principal+p.interest)));return d}));
+ charts();
  find_('hq','hlist','hnone');
- if(!all.length)$('hlist').append(el('p','mute','No entries yet. Paid EMIs will show here.'));
+ if(!all.length)$('hlist').append(loans.length?blank('🕘','No payments yet','Mark an EMI as paid and it will be listed here.','Go to my loans',()=>tab('dash')):blank('🕘','No history yet','Add a loan first. Its payments will be listed here.','Add a loan',()=>$('add').click()));
 }
 const nav=document.querySelector('.glass'),lens=$('lens'),tabs=['tdash','thist','tprof'].map($);
 let goal=0,held=false,loop=0,until=0,last=0,w=0,step=0;
@@ -738,7 +993,7 @@ let unlocked=false,mode='',wrong=0,waitTill=0,ready=false;
 const lockOn=()=>!prefs.lockOff;
 async function hash(salt,v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function showLock(m){
- const open=m==='open';$('lock').hidden=open;
+ const open=m==='open';$('lock').classList.remove('boot');$('lock').hidden=open;
  for(const e of [document.querySelector('main'),document.querySelector('.glass'),$('add'),$('cbtn')])e.inert=!open;
  if(open){mode=m;return}
  if(mode===m)return;mode=m;$('lf').reset();
@@ -803,12 +1058,14 @@ function press(k){
 document.querySelectorAll('.keys button').forEach(b=>b.onclick=()=>press(b.dataset.k));
 $('cbtn').onclick=()=>$('calc').showModal();
 $('cclose').onclick=()=>$('calc').close();
-let dl=null,pending=[],pendingProfile=null;
+let dl=null,pending=[],pendingProfile=null,pendingPhotos=[];
 (async()=>{try{dl=await window.claude?.use('downloads')}catch{}
  if(dl)$('bsave').disabled=false;else $('bmsg').textContent='Downloads are not available here. Open the page in the Claude app.'})();
 $('bsave').onclick=async()=>{const say=t=>$('bmsg').textContent=t;if(!ready||!dl)return;
- const data=JSON.stringify({app:'maze-karj',at:new Date().toISOString(),profile:{name:prefs.name||'',income:prefs.income||0,pal:prefs.pal,hero:prefs.hero,list:prefs.list},loans},null,1);
- try{await dl.save({filename:'maze-karj-backup-'+ymd(new Date())+'.json',data});say('File ready. Save it to Google Drive.')}catch{say('Backup was not saved. Please try again.')}
+ const receipts={};
+ try{for(const l of loans)for(const p of l.paid||[])if(p.photo){const d=await rdoc(p.photo).get();if(d.exists)receipts[p.photo]=d.data().data}}catch{return say('Could not read the receipt photos. Please try again.')}
+ const data=JSON.stringify({app:'maze-karj',receipts,at:new Date().toISOString(),profile:{name:prefs.name||'',income:prefs.income||0,pal:prefs.pal,color:prefs.color,hero:prefs.hero,fill:prefs.fill,lang:prefs.lang,list:prefs.list},loans},null,1);
+ try{await dl.save({filename:'paywise-backup-'+ymd(new Date())+'.json',data});say('File ready. Save it to Google Drive.')}catch{say('Backup was not saved. Please try again.')}
 };
 // only well-formed loans are taken from a file
 function clean(x){
@@ -816,24 +1073,25 @@ function clean(x){
  if(!x||!/^l[a-z0-9]{1,20}$/.test(x.id)||!(+x.original>0))return null;
  const d={lender:t(x.lender),name:t(x.name),taken:t(x.taken),balance:Math.max(0,n(x.balance)),original:n(x.original),emi:Math.max(0,n(x.emi)),rate:Math.max(0,n(x.rate)),day:n(x.day),created:n(x.created),
   type:['month','week','free','add'].includes(x.type)?x.type:x.emi>0?'month':'free',
-  paid:(Array.isArray(x.paid)?x.paid:[]).slice(-600).map(p=>({month:t(p.month),week:t(p.week),at:n(p.at),principal:n(p.principal),interest:n(p.interest),...(p.kind?{kind:'int'}:{}),...(p.extra?{extra:true}:{}),...(p.nobal?{nobal:true}:{})}))};
+  paid:(Array.isArray(x.paid)?x.paid:[]).slice(-600).map(p=>({month:t(p.month),week:t(p.week),at:n(p.at),principal:n(p.principal),interest:n(p.interest),...(p.kind?{kind:'int'}:{}),...(p.extra?{extra:true}:{}),...(p.nobal?{nobal:true}:{}),...(/^r[a-z0-9]{4,30}$/.test(p.photo)?{photo:p.photo}:{})}))};
  if(x.comp!==undefined)d.comp=!!x.comp;
  if(x.per==='year')d.per='year';
+ if(Number.isInteger(x.wday)&&x.wday>=0&&x.wday<=6)d.wday=x.wday;
  if(x.start){d.start=t(x.start);d.n=n(x.n)}
  if(x.closed){d.closed=true;d.closedBal=n(x.closedBal)}
  return [x.id,d];
 }
 $('bfile').onchange=async()=>{pending=[];pendingProfile=null;$('brest').hidden=true;const f=$('bfile').files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());if(j.app!=='maze-karj')throw 0;pending=j.loans.map(clean).filter(Boolean);const p=j.profile||{};const look=Object.fromEntries(Object.keys(LOOK).filter(k=>LOOK[k].includes(p[k])).map(k=>[k,p[k]]));if(p.name||+p.income>0||Object.keys(look).length)pendingProfile={name:String(p.name||'').slice(0,30),income:Math.max(0,+p.income||0),...look}}catch{}
- $('bmsg').textContent=pending.length?pending.length+' loans found. Restoring will overwrite those loans with the file.':'This is not a My Loans backup file.';
+ try{const j=JSON.parse(await f.text());if(j.app!=='maze-karj')throw 0;pending=j.loans.map(clean).filter(Boolean);pendingPhotos=Object.entries(j.receipts||{}).filter(([k,v])=>/^r[a-z0-9]{4,30}$/.test(k)&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<200000);const p=j.profile||{};const look=Object.fromEntries(Object.keys(LOOK).filter(k=>LOOK[k].includes(p[k])).map(k=>[k,p[k]]));if(HEX.test(p.color||''))look.color=p.color;if(p.name||+p.income>0||Object.keys(look).length)pendingProfile={name:String(p.name||'').slice(0,30),income:Math.max(0,+p.income||0),...look}}catch{}
+ $('bmsg').textContent=pending.length?pending.length+' loans found. Restoring will overwrite those loans with the file.':'This is not a PayWise backup file.';
  $('brest').hidden=!pending.length;
 };
 $('brest').onclick=async()=>{if(!db||!pending.length)return;
- const ok=await write(async()=>{for(const [id,d] of pending)await db.doc(path+'/'+id).set(d);if(pendingProfile)await db.doc(path+'/settings').set({...prefs,...pendingProfile})});
+ const ok=await write(async()=>{for(const [r,data] of pendingPhotos)await rdoc(r).set({data});for(const [id,d] of pending)await db.doc(path+'/'+id).set(d);if(pendingProfile)await db.doc(path+'/settings').set({...prefs,...pendingProfile})});
  $('bmsg').textContent=ok?'Restored ✓':'Restore did not finish. Please try again.';
  if(ok){pending=[];$('brest').hidden=true;$('bfile').value=''}
 };
-const day_=v=>new Date(v).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const day_=v=>new Date(v).toLocaleDateString(dloc(),{day:'numeric',month:'short',year:'numeric'});
 const title=l=>[l.lender,l.name].filter(Boolean).join(' · ');
 const entry=p=>{const [y,m]=p.month.split('-');return (p.at?day_(p.at):m+'/'+y)+' - '+(p.kind?'interest added +':'paid ')+rs(p.principal+p.interest)};
 let card=null,ovName='overview';
@@ -841,7 +1099,7 @@ function share(text,data){card=data;$('shtext').value=text;$('shwa').href='https
 function draw_(c){
  const cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=1080;cv.height=380+c.rows.length*130+(c.note?70:0);
  const box=(a,b,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
- const text=(t,a,b,size,color,weight=600,align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(t,a,b,max)};
+ const text=(t,a,b,size,color,weight=600,align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(tr(t),a,b,max)};
  box(0,0,cv.width,cv.height,0,'#f5f2ff');box(60,50,960,260,44,tone('--h1'));
  text(c.title,110,135,50,'#fff',800,'left',860);if(c.big)text(c.big,110,235,88,'#fff',800,'left',860);text(c.sub,110,c.big?285:210,32,'#e8e0ff',400,'left',860);
  let y=340;
@@ -872,10 +1130,10 @@ function overview(){
  const list=loans.filter(l=>l.balance>0),shown_=list.slice(0,12),cv=document.createElement('canvas'),x=cv.getContext('2d');
  cv.width=1080;cv.height=700+shown_.length*150+(list.length>12?70:0);
  const box=(a,b,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
- const text=(t,a,b,size,color,weight=600,align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(t,a,b,max)};
+ const text=(t,a,b,size,color,weight=600,align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(tr(t),a,b,max)};
  const total=loans.reduce((n,l)=>n+l.balance,0),orig=loans.reduce((n,l)=>n+l.original,0),pc=orig?Math.max(0,Math.round((orig-total)/orig*100)):0;
  box(0,0,cv.width,cv.height,0,'#f5f2ff');
- text('My Loans',60,100,56,'#2a2140',800);text(day_(Date.now())+(prefs.name?' · '+prefs.name:''),60,155,34,'#706891',400);
+ text('PayWise',60,100,56,'#2a2140',800);text(day_(Date.now())+(prefs.name?' · '+prefs.name:''),60,155,34,'#706891',400);
  box(60,200,960,330,44,tone('--h1'));
  text('Total loan balance',110,275,38,'#fff');text(rs(total),110,385,100,'#fff',800,'left',860);
  box(110,425,860,22,11,'#a996f5');if(pc)box(110,425,Math.max(22,860*pc/100),22,11,'#e8e0ff');
@@ -897,12 +1155,13 @@ $('ov').onclick=()=>showImage(overview,'overview');
 $('shimg').onclick=()=>{const c=card;$('share').close();showImage(()=>draw_(c),c.title==='Payment history'?'history':'loan')};
 $('ovclose').onclick=()=>$('ovd').close();
 $('ovsave').onclick=async()=>{const say=t=>$('ovmsg').textContent=t;if(!dl||!ovBlob)return say('Cannot save here. Press and hold the picture, or take a screenshot.');
- try{await dl.save({filename:'maze-karj-'+ovName+'-'+ymd(new Date())+'.png',data:ovBlob});say('Image ready ✓')}catch{say('Not saved. Press and hold the picture, or take a screenshot.')}};
+ try{await dl.save({filename:'paywise-'+ovName+'-'+ymd(new Date())+'.png',data:ovBlob});say('Image ready ✓')}catch{say('Not saved. Press and hold the picture, or take a screenshot.')}};
 // hide rows that do not match; the boxes sit outside the lists so typing keeps focus
 function find_(box,list,none){const q=$(box).value.trim().toLowerCase();let n=0;
  for(const e of $(list).children){const hit=!q||(e.dataset.q||e.textContent).toLowerCase().includes(q);e.hidden=!hit;if(hit)n++}
- $(none).hidden=!q||n>0}
+ $(none).hidden=!q||n>0;if(list==='who')$('whoBox').hidden=!loans.length||(!!q&&!n)}
 $('q').oninput=()=>find_('q','who','qnone');
+document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.clear);i.value='';i.oninput();i.focus()});
 $('hq').oninput=()=>find_('hq','hlist','hnone');
 $('msg').onclick=()=>$('msg').textContent='';
 $('back').onclick=()=>{openName=null;menu=confirming=null;tab('dash');render()};
@@ -911,7 +1170,7 @@ function statementPages(name){
  const mine=loans.filter(l=>(l.lender||l.name||'Loan').trim().toLowerCase()===name.toLowerCase());
  const all=mine.flatMap(l=>(l.paid||[]).map(p=>({...p,loan:l.name}))).sort((a,b)=>(a.at||0)-(b.at||0));
  const add=(a,f)=>a.reduce((n,v)=>n+f(v),0),W=1240,H=1754,pages=[];let x,y;
- const text=(t,a,size=26,weight=400,color='#2a2140',align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(t,a,y,max)};
+ const text=(t,a,size=26,weight=400,color='#2a2140',align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(tr(t),a,y,max)};
  const rule=(c='#d9d0f5')=>{x.fillStyle=c;x.fillRect(80,y+14,W-160,2)};
  let header=null;
  const page=()=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);pages.push(cv);y=100;if(header){header();y+=52}};
@@ -932,7 +1191,7 @@ function statementPages(name){
   text(p.interest?rs(p.interest):'-',920,24,400,'#2a2140','right',160);
   text((p.kind?'+':'')+rs(p.principal+p.interest),W-80,26,600,'#2a2140','right',220);rule();y+=52}
  if(!all.length){header=null;text('No entries recorded yet.',80,26,400,'#706891')}
- pages.forEach((cv,i)=>{x=cv.getContext('2d');y=H-50;text('Page '+(i+1)+' of '+pages.length,W-80,22,400,'#706891','right');text('Based on entries recorded in My Loans.',80,22,400,'#706891')});
+ pages.forEach((cv,i)=>{x=cv.getContext('2d');y=H-50;text('Page '+(i+1)+' of '+pages.length,W-80,22,400,'#706891','right');text('Based on entries recorded in PayWise.',80,22,400,'#706891')});
  return pages;
 }
 function makePdf(pages){
@@ -967,11 +1226,11 @@ function reminders(){
  for(const l of loans){
   if(l.balance<=0)continue;const who=l.lender||l.name||'Loan';
   if(typeOf(l)==='month'&&l.day)add(l.id+'-emi',next(l.day),monthly(l.day),'EMI '+rs(l.emi)+' due: '+who,'-PT15H');
-  if(typeOf(l)==='week'){const d=new Date(today);d.setDate(d.getDate()+(7-d.getDay())%7);add(l.id+'-emi',d,'FREQ=WEEKLY','Weekly EMI '+rs(l.emi)+' due: '+who,'-PT15H')}
+  if(typeOf(l)==='week'){const d=nextWday(l,today);add(l.id+'-emi',d,'FREQ=WEEKLY','Weekly EMI '+rs(l.emi)+' due: '+who,'-PT15H')}
   const from=l.taken||l.start;
-  if(comp(l)&&l.rate&&from){const d=due(from,(periods(from,l)+1)*gap(l));add(l.id+'-int',d,l.per==='year'?'FREQ=YEARLY':monthly(+from.slice(8,10)),'Interest added: '+who+' (open My Loans)','PT9H')}
+  if(comp(l)&&l.rate&&from){const d=due(from,(periods(from,l)+1)*gap(l));add(l.id+'-int',d,l.per==='year'?'FREQ=YEARLY':monthly(+from.slice(8,10)),'Interest added: '+who+' (open PayWise)','PT9H')}
  }
- return events.length?['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My Loans//EN',...events,'END:VCALENDAR',''].join('\r\n'):'';
+ return events.length?['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PayWise//EN',...events,'END:VCALENDAR',''].join('\r\n'):'';
 }
 $('ics').onclick=async()=>{const say=t=>$('icsmsg').textContent=t;if(!ready)return;
  const data=reminders();if(!data)return say('No dates to remind yet. Add an EMI day or turn on monthly interest.');
@@ -1006,9 +1265,9 @@ if(window.nativeBar){
  document.documentElement.classList.add('nativebar');
  let sent='',queued=false;
  const send=()=>{queued=false;
-  const state={tab:!$('hist').hidden?1:!$('prof').hidden?2:0,hidden:!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark'),accent:tone('--acc')};
+  const state={tab:!$('hist').hidden?1:!$('prof').hidden?2:0,hidden:!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark'),accent:tone('--acc'),titles:['Dashboard','History','Profile'].map(tr)};
   const text=JSON.stringify(state);if(text===sent)return;sent=text;window.webkit.messageHandlers.bar.postMessage(state)};
- new MutationObserver(()=>{if(!queued){queued=true;setTimeout(send)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','open','class','data-pal']});
+ new MutationObserver(()=>{if(!queued){queued=true;setTimeout(send)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','open','class','data-pal','data-color','data-lang']});
  window.nativeTab=i=>{sent='';$(['tdash','thist','tprof'][i]).click();send()};
  send();
 }
@@ -1031,7 +1290,10 @@ $('aback').onclick=()=>tab('dash');
  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)}
 $('tprof').onclick=()=>tab('prof');
 $('pf').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;const ok=await savePrefs({name:$('pname').value.trim(),income:+$('income').value||0});$('pmsg').textContent=ok?'Saved ✓':'Could not save. Please try again.'};
-for(const b of document.querySelectorAll('#look button'))b.onclick=()=>{if(busy||!db)return;const c={[b.dataset.k]:b.dataset.v};prefs={...prefs,...c};applyLook();savePrefs(c)};
+const setLook=c=>{if(busy||!db)return;prefs={...prefs,...c};applyLook();savePrefs(c)};
+for(const b of document.querySelectorAll('#look button'))b.onclick=()=>setLook(b.dataset.c?{pal:'custom',color:b.dataset.c}:{[b.dataset.k]:b.dataset.v});
+$('pcolor').oninput=()=>{paintColor($('pcolor').value);document.documentElement.dataset.pal='custom'};
+$('pcolor').onchange=()=>setLook({pal:'custom',color:$('pcolor').value});
 $('sdark').onchange=()=>{document.documentElement.classList.toggle('dark',$('sdark').checked);savePrefs({dark:$('sdark').checked})};
 $('sglass').oninput=()=>setGlass(+$('sglass').value);
 $('sglass').onchange=()=>savePrefs({glass:+$('sglass').value});
@@ -1059,13 +1321,14 @@ $('dlg').onclose=reset;
 $('add').onclick=()=>{reset();$('dlg').showModal()};
 $('f').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;
  const old=loans.find(l=>l.id===editing),balance=+$('balance').value;
- const d={lender:$('lender').value.trim(),taken:$('taken').value,name:$('name').value.trim(),balance,type:$('type').value,comp:$('comp').checked,emi:['month','week'].includes($('type').value)?+$('emi').value:0,rate:draft().rate,per:perSel,day:+$('day').value||0,
+ const d={lender:$('lender').value.trim(),taken:$('taken').value,name:$('name').value.trim(),balance,type:$('type').value,comp:$('comp').checked,emi:['month','week'].includes($('type').value)?+$('emi').value:0,rate:draft().rate,per:perSel,wday:+$('wday').value,day:+$('day').value||0,
   original:Math.max(old?old.original:0,balance),paid:old?old.paid||[]:[],created:old?old.created:Date.now()};
  if(d.comp){d.start=d.taken||ymd(new Date());d.n=old&&comp(old)&&old.start===d.start?(per(old)===d.per?old.n||0:periods(d.start,d)):0;applied.clear()}
  const N=doneCount();
  if(N){const p=prepaid(d,N,$('dnsub').checked);if(p.low){$('ferr').textContent='EMI is less than the interest. Check the EMI or interest rate.';return}
   d.paid=p.paid;d.balance=p.balance;d.original=p.original;if(d.comp)d.n=p.n}
- if(await put(editing||'l'+Date.now().toString(36),d)){$('dlg').close();accrue()}else $('ferr').textContent='Could not save. Please try again.'};
+ $('dlg').close();
+ if(await put(editing||'l'+Date.now().toString(36),d))accrue();else{$('dlg').showModal();$('ferr').textContent='Could not save. Please try again.'}};
 (async()=>{
  const fail=()=>{showLock('open');$('msg').textContent='Data store unavailable. Sign in to Claude and reopen the page.'};
  try{
@@ -1075,7 +1338,7 @@ $('f').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;
   db.collection(path).onSnapshot(s=>{prefs=s.docs.find(x=>x.id==='settings')?.data()||{};loans=s.docs.filter(x=>x.id!=='settings').map(x=>({id:x.id,...x.data()})).sort((a,b)=>a.created-b.created);$('msg').textContent='';render();if(!s.metadata?.fromCache||prefs.lock)ready=true;lockUI();if(!entered&&loans.length){entered=true;enter($('dash'))}if(!s.metadata?.fromCache)accrue()},fail);
  }catch(e){fail()}
 })();
-fields();render();measure();
+fields();render();measure();setTimeout(()=>$('slow').hidden=false,8000);
 </script>
 
 </body>

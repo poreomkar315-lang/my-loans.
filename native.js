@@ -18,8 +18,15 @@ function change(fn){
  const run=queue.then(async()=>{await load();const next={...docs};fn(next);await P().Preferences.set({key:KEY,value:JSON.stringify(next)});docs=next;setTimeout(emit)});
  queue=run.catch(()=>{});return run;
 }
+// receipt photos are files of their own, so the loan data stays small
+const file=id=>({path:'receipts/'+id+'.txt',directory:'DATA',encoding:'utf8'});
+const photo=id=>({
+ set:d=>P().Filesystem.writeFile({...file(id),data:d.data,recursive:true}),
+ get:()=>P().Filesystem.readFile(file(id)).then(r=>({exists:true,data:()=>({data:r.data})}),()=>({exists:false,data:()=>undefined})),
+ delete:()=>P().Filesystem.deleteFile(file(id)).catch(()=>{})
+});
 const db={
- doc:p=>{const id=p.split('/').pop();return {set:d=>change(x=>{x[id]=JSON.parse(JSON.stringify(d))}),delete:()=>change(x=>{delete x[id]})}},
+ doc:p=>{const id=p.split('/').pop();if(p.includes('/lists/receipts/'))return photo(id);return {set:d=>change(x=>{x[id]=JSON.parse(JSON.stringify(d))}),delete:()=>change(x=>{delete x[id]})}},
  collection:()=>({onSnapshot:(ok,fail)=>{listener=ok;load().then(emit,fail)}})
 };
 
@@ -41,7 +48,7 @@ async function schedule(){
  if(perm.display!=='granted')return;
  const now=new Date(),out=[];
  const at=(d,h)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),h);
- const add=(when,title,body)=>{if(when>now)out.push({when,title,body})};
+ const add=(when,title,body)=>{if(when>now)out.push({when,title:tr(title),body:tr(body)})};
  const paid=(l,d)=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(typeOf(l)==='week'?p.week===weekOf(d):p.month===d.getFullYear()+'-'+(d.getMonth()+1)));
  const weekOf=d=>{const w=new Date(d);w.setDate(w.getDate()-(w.getDay()+6)%7);return ymd(w)};
  const emi=(l,d,who)=>{
@@ -56,10 +63,10 @@ async function schedule(){
    const last=new Date(now.getFullYear(),now.getMonth()+i+1,0).getDate();
    emi(l,new Date(now.getFullYear(),now.getMonth()+i,Math.min(l.day,last)),who);
   }
-  if(typeOf(l)==='week')for(let i=0;i<12;i++){const d=new Date(now);d.setDate(d.getDate()+(7-d.getDay())%7+i*7);emi(l,d,who)}
+  if(typeOf(l)==='week')for(let i=0;i<12;i++){const d=new Date(now);d.setDate(d.getDate()+((l.wday||0)-d.getDay()+7)%7+i*7);emi(l,d,who)}
   const from=l.taken||l.start;
   const s=l.per==='year'?12:1;
-  if(comp(l)&&l.rate&&from)for(let i=1,n=Math.floor(elapsed(from)/s);i<=(s===12?2:12);i++)add(at(due(from,(n+i)*s),9),'Interest added today',who+': open My Loans to see the new balance');
+  if(comp(l)&&l.rate&&from)for(let i=1,n=Math.floor(elapsed(from)/s);i<=(s===12?2:12);i++)add(at(due(from,(n+i)*s),9),'Interest added today',who+': open PayWise to see the new balance');
  }
  const old=await N.getPending();
  if(old.notifications.length)await N.cancel({notifications:old.notifications.map(x=>({id:x.id}))});
@@ -77,7 +84,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  let asked=false,asking=false;
  async function verify(){
   if(asking)return;asking=true;asked=true;
-  try{await B.verifyIdentity({reason:'Unlock My Loans'});if(mode==='enter'){wrong=0;unlocked=true;mode='';showLock('open')}}catch{}
+  try{await B.verifyIdentity({reason:'Unlock PayWise'});if(mode==='enter'){wrong=0;unlocked=true;mode='';showLock('open')}}catch{}
   asking=false;
  }
  const auto=()=>{if(!asked&&!document.hidden&&!$('lock').hidden&&mode==='enter')verify()};

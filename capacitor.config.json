@@ -1,6 +1,6 @@
 {
   "appId": "com.omkar.myloans",
-  "appName": "My Loans",
+  "appName": "PayWise",
   "webDir": "www",
   "plugins": {
     "LocalNotifications": {}

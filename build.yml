@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +17,13 @@ jobs:
           npm install
           npx cap add ios
           cp icon.png "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
-          /usr/libexec/PlistBuddy -c "Add :NSFaceIDUsageDescription string 'Unlock My Loans'" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSFaceIDUsageDescription string 'Unlock PayWise'" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Take a photo of a payment receipt'" ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Attach a payment receipt'" ios/App/App/Info.plist
+          # the phone's own Liquid Glass tab bar
+          cat NativeBar.swift >> ios/App/App/AppDelegate.swift
+          sed -i '' 's/customClass="CAPBridgeViewController" customModule="Capacitor"/customClass="MainViewController" customModule="App" customModuleProvider="target"/' ios/App/App/Base.lproj/Main.storyboard
+          grep -q MainViewController ios/App/App/Base.lproj/Main.storyboard
           npx cap sync ios
       - name: Build without signing
         run: |
