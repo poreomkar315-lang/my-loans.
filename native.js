@@ -52,7 +52,7 @@ async function schedule(){
  const paid=(l,d)=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(typeOf(l)==='week'?p.week===weekOf(d):p.month===d.getFullYear()+'-'+(d.getMonth()+1)));
  const weekOf=d=>{const w=new Date(d);w.setDate(w.getDate()-(w.getDay()+6)%7);return ymd(w)};
  const emi=(l,d,who)=>{
-  if(paid(l,d))return;
+  if(paid(l,d)||(l.taken&&ymd(d)<=l.taken))return;
   const before=new Date(d);before.setDate(d.getDate()-1);
   add(at(before,9),'EMI due tomorrow',who+': '+rs(l.emi));
   add(at(d,9),'EMI due today',who+': '+rs(l.emi));

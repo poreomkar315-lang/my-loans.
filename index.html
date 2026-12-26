@@ -126,10 +126,10 @@ body{padding-bottom:200px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);width:100%;background:#ffffff26;border-radius:16px;padding:8px 0}
 .stats b{display:block;font:800 1.4rem var(--disp)}.stats span{font-size:.8rem}
 #settings{gap:0;row-gap:0}#settings h2{margin-bottom:8px}.grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer;list-style:none}.grp summary::-webkit-details-marker{display:none}
-.grp summary::after{content:"›";color:var(--mute);font-size:1.3rem;transition:transform .2s}.grp[open] summary::after{transform:rotate(90deg)}
+.grp summary::after{content:"›";color:var(--mute);font-size:1.3rem;transition:transform .2s}
 .grp .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem}.grp .tx{flex:1;min-width:0;font-weight:600}.grp summary small{display:block;font-weight:400;font-size:.82rem;color:var(--mute)}
 .gb{display:grid;gap:10px;padding:2px 0 14px}.gb form{display:grid;gap:10px}
-@media (pointer:coarse){#back,#aback{display:none}}
+@media (pointer:coarse){#back,#aback,#sback{display:none}}
 .set{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);padding:10px 0 0;position:relative;cursor:pointer;flex:none}
 .set .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.2rem}
 .set .tx{flex:1;min-width:0;font-weight:600}.set small{display:block;font-weight:400;font-size:.82rem;color:var(--mute)}
@@ -209,18 +209,19 @@ input[type=date]::-webkit-date-and-time-value{margin:0;min-height:1.5em;text-ali
 #ptr.spin span{animation:turn .7s linear infinite!important}
 #ptr span{display:block}
 @keyframes turn{to{transform:rotate(360deg)}}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{font-size:1.6rem}
-#talert{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 4px 14px #3d2a8a26}
-#talert span{display:grid}#talert svg{width:24px;height:24px;fill:currentColor}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{margin-right:auto}
+#dash>#q{grid-column:1/-1}.top h2{font-size:1.6rem}
+#talert,#qbtn{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 4px 14px #3d2a8a26}
+#talert span,#qbtn span{display:grid}#talert svg,#qbtn svg{width:24px;height:24px}#talert svg{fill:currentColor}
 #talert #badge{top:-4px;right:-4px}
 /* clear glass like iOS: little tint, bright rim, content shows through */
-.glass,#talert,#cbtn,.dark .glass{background:linear-gradient(180deg,#ffffff42,#ffffff0f 45%,#ffffff24),color-mix(in srgb,var(--card) calc((1 - var(--g)) * 60%),transparent);border:1px solid #ffffff8c;box-shadow:inset 1.5px 1.5px 1px #ffffffd9,inset -1.5px -1.5px 1px #ffffffa6,inset 0 0 14px #ffffff59,0 0 0 .5px #2a21401f,0 10px 28px #2a21402e}
-.dark .glass,.dark #talert,.dark #cbtn{background:linear-gradient(180deg,#ffffff1a,#ffffff05 45%,#ffffff0d),color-mix(in srgb,#141414 calc((1 - var(--g)) * 90%),transparent);border-color:#ffffff2e;box-shadow:inset 1px 1px 1px #ffffff59,inset -1px -1px 1px #ffffff38,inset 0 0 12px #ffffff14,0 10px 28px #000a}
+.glass,#talert,#qbtn,#cbtn,.dark .glass{background:linear-gradient(180deg,#ffffff42,#ffffff0f 45%,#ffffff24),color-mix(in srgb,var(--card) calc((1 - var(--g)) * 60%),transparent);border:1px solid #ffffff8c;box-shadow:inset 1.5px 1.5px 1px #ffffffd9,inset -1.5px -1.5px 1px #ffffffa6,inset 0 0 14px #ffffff59,0 0 0 .5px #2a21401f,0 10px 28px #2a21402e}
+.dark .glass,.dark #talert,.dark #qbtn,.dark #cbtn{background:linear-gradient(180deg,#ffffff1a,#ffffff05 45%,#ffffff0d),color-mix(in srgb,#141414 calc((1 - var(--g)) * 90%),transparent);border-color:#ffffff2e;box-shadow:inset 1px 1px 1px #ffffff59,inset -1px -1px 1px #ffffff38,inset 0 0 12px #ffffff14,0 10px 28px #000a}
 #lens::before{background:#2a214014;box-shadow:inset 0 0 0 .5px #ffffff99}.dark #lens::before{background:#ffffff1f;box-shadow:inset 0 0 0 .5px #ffffff30}
 /* iPhone app on iOS 26: the phone draws the bar and + button itself */
 .nativebar .glass,.nativebar #add{display:none}
-.nativebar #cbtn{bottom:calc(env(safe-area-inset-bottom,0px) + 95px);right:28px;left:auto}
-.nativebar #msg{bottom:calc(env(safe-area-inset-bottom,0px) + 95px)}
+.nativebar #cbtn{bottom:calc(env(safe-area-inset-bottom,0px) + 61px);right:28px;left:auto}
+.nativebar #msg{bottom:calc(env(safe-area-inset-bottom,0px) + 61px)}
 /* soft pastel: lavender to peach, frosted top card */
 body{background:linear-gradient(160deg,#ece6ff,#ffe9ee 55%,#fff3df) fixed;background-color:#f5f2ff}
 html.dark body{background:linear-gradient(160deg,#171233,#1f1228 55%,#1d1520) fixed;background-color:#110e22}
@@ -296,9 +297,7 @@ main{overflow-x:clip}main>*,#dash>*,#dcol>*,#person>*,#prof>*{min-width:0}
  #hlist,#ulist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px!important}
 }
 
-/* salary */
 .meter{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);border-radius:9px}
-#salary b.left{font:800 1.5rem var(--disp)}#salary button{flex:none}
 /* charts */
 :root{--c1:#2a78d6;--c2:#eb6834}:root.dark{--c1:#3987e5;--c2:#d95926}
 #charts{display:grid;gap:10px}
@@ -330,12 +329,11 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <div id="ptr" aria-hidden="true"><span>↻</span></div>
 <main inert>
 <div id="dash" style="display:grid;gap:16px">
-<div class="top"><h2>PayWise</h2><button type="button" id="talert" aria-label="Notifications"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5c0 5-2 7-2.5 7.8-.3.6.1 1.2.8 1.2h16.4c.7 0 1.1-.6.8-1.2-.5-.8-2.5-2.8-2.5-7.8A6.5 6.5 0 0 0 12 2zM9.3 19a2.8 2.8 0 0 0 5.4 0z"/></svg></span><b id="badge" hidden></b></button></div>
+<div class="top"><h2>PayWise</h2><button type="button" id="qbtn" aria-label="Search loans" aria-expanded="false" hidden><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span></button><button type="button" id="talert" aria-label="Notifications"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5c0 5-2 7-2.5 7.8-.3.6.1 1.2.8 1.2h16.4c.7 0 1.1-.6.8-1.2-.5-.8-2.5-2.8-2.5-7.8A6.5 6.5 0 0 0 12 2zM9.3 19a2.8 2.8 0 0 0 5.4 0z"/></svg></span><b id="badge" hidden></b></button></div>
+<input type="search" id="q" class="srch" placeholder="🔍 Search loans (name, purpose)" aria-label="Search loans" hidden>
 <header><p id="hello" hidden></p><h1>Total loan balance</h1><div class="big" id="total" role="button" tabindex="0" aria-label="Show or hide total balance">₹••••</div><p style="font-size:.85rem">Tap the amount to see it</p><div class="track"><i id="bar"></i></div><p id="pct"></p><p class="due" id="sum"></p></header>
 
 <div id="dcol"><div id="noloans"></div>
-<section class="card" id="salary" hidden></section>
-<input type="search" id="q" class="srch" placeholder="🔍 Search loans (name, purpose)" aria-label="Search loans" hidden>
 <div class="empty" id="qnone" role="status" hidden><span class="ei" aria-hidden="true">🔍</span><b>No loan found</b><p class="mute">Check the spelling, or search by the lender's name.</p><button type="button" data-clear="q">Clear search</button></div>
 <section id="whoBox" style="display:grid;gap:10px" hidden><h2>Borrowed from</h2><p class="mute">Tap a name to see all details.</p><div id="who" style="display:grid;gap:8px"></div></section>
 <h2 id="lhead" style="display:none"></h2>
@@ -356,7 +354,7 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <div class="row"><button class="pri" id="psave">Save</button></div>
 <p id="pmsg" role="status" class="mute"></p></form>
 </div></details>
-<details class="grp" name="st" id="look"><summary><span class="ic" aria-hidden="true">🎨</span><span class="tx">Look<small>Theme, colors, language</small></span></summary><div class="gb">
+<details class="grp" name="st"><summary><span class="ic" aria-hidden="true">🎨</span><span class="tx">Look<small>Theme, colors, language</small></span></summary><div class="gb" id="look">
 <label class="set"><span class="ic" aria-hidden="true">🌙</span><span class="tx">Dark theme<small>Easier on the eyes at night</small></span><input id="sdark" type="checkbox" role="switch"></label>
 <label class="set"><span class="ic" aria-hidden="true">✨</span><span class="tx">Animation<small>Turn motion on or off</small></span><input id="sanim" type="checkbox" role="switch" checked></label>
 <span class="mute">Language / भाषा</span><div class="opts" role="group" aria-label="Language"><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="mr">मराठी</button></div>
@@ -382,6 +380,10 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <p id="bmsg" role="status" class="mute"></p>
 </div></details>
 </section>
+</div>
+<div id="sub" style="display:grid;gap:14px" hidden>
+<div class="phead"><button type="button" id="sback" aria-label="Back">‹ Back</button><h2 id="subt"></h2></div>
+<section class="card" id="subbody"></section>
 </div>
 <div id="person" style="display:grid;gap:14px" hidden>
 <div class="phead"><button type="button" id="back" aria-label="Back">‹ Back</button><h2 id="pname_"></h2></div>
@@ -459,7 +461,7 @@ const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const HIDE='₹••••';let totalOpen=false;
 function flip(e){
  const t=e.target.closest('#total');if(!t)return;e.preventDefault();
- totalOpen=!totalOpen;t.textContent=totalOpen?rs(shown):HIDE;salary();
+ totalOpen=!totalOpen;t.textContent=totalOpen?rs(shown):HIDE;
 }
 const month=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -541,6 +543,7 @@ function pay(l){
 }
 function payAmt(l,v){
  const principal=Math.min(l.balance,+v);if(!(principal>0)){$('msg').textContent='Enter the amount you paid.';return}
+ if(+v>l.balance){$('msg').textContent='This is more than the balance of '+rs(l.balance)+'.';return}
  const {id,...d}=l;put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest:0}].slice(-600)});party();
 }
 function undo(l){const {id,...d}=l,p=[...l.paid],last=p.splice(p.map(x=>!x.kind).lastIndexOf(true),1)[0];put(id,{...d,balance:l.balance+(last.nobal?0:last.principal),paid:p})}
@@ -635,7 +638,7 @@ function upcoming(){
 }
 let payId=null;
 function payFields(){const l=loans.find(x=>x.id===payId);if(!l)return;const x=$('pykind').value==='extra';
- $('pyiL').hidden=x;$('pyamt').value=x?'':l.emi||'';$('pyint').value=x?0:intOf(l)||0}
+ $('pyiL').hidden=x;$('pyamt').value=x?'':l.emi?Math.min(l.emi,l.balance+intOf(l)):'';$('pyint').value=x?0:intOf(l)||0}
 function openPay(l){payId=l.id;$('pyf').reset();$('pyl').textContent=(l.lender||l.name)+' · balance '+rs(l.balance);
  $('pykind').value=hasEmi(l)?'emi':'extra';payFields();$('pydate').value=$('pydate').max=ymd(new Date());$('pysub').checked=true;$('pymsg').textContent='';$('pay').showModal()}
 $('pykind').onchange=payFields;
@@ -647,6 +650,7 @@ $('pyf').onsubmit=async e=>{e.preventDefault();const l=loans.find(x=>x.id===payI
  const interest=extra?0:+$('pyint').value||0,principal=amt-interest;
  if(!(amt>0))return say('Enter the amount you paid.');
  if(!date||date>ymd(new Date()))return say('Pick today or an earlier date.');
+ if(l.taken&&date<l.taken)return say('The date is before the loan was taken.');
  if(interest<0||principal<0)return say('Interest cannot be more than the amount.');
  if(sub&&principal>l.balance)return say('This is more than the balance of '+rs(l.balance)+'.');
  const d=new Date(date+'T12:00'),wk=new Date(d);wk.setDate(wk.getDate()-(wk.getDay()+6)%7);
@@ -654,16 +658,8 @@ $('pyf').onsubmit=async e=>{e.preventDefault();const l=loans.find(x=>x.id===payI
  $('pay').close();if(sub)party();
  if(!await put(id,{...rest,balance:sub?l.balance-principal:l.balance,paid:[...(l.paid||[]),entry].slice(-600)})){$('pay').showModal();say('Could not save. Please try again.')}
 };
-// what comes in against what the EMIs take each month
-const emiMonth=()=>loans.filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+l.emi*(typeOf(l)==='week'?52/12:1),0);
-function salary(){
- const box=$('salary'),pay=+prefs.income||0,emi=Math.round(emiMonth());box.hidden=!loans.length;if(!loans.length)return;
- if(!pay){box.replaceChildren(el('h2','','Salary and EMIs'),el('p','mute','Add your monthly salary to see how much is left after EMIs.'),btn('Add salary','pri',()=>{tab('prof');const d=$('income').closest('details');d.open=true;d.scrollIntoView();$('income').focus()}));return}
- const m=v=>totalOpen?rs(v):HIDE,left=pay-emi,pc=Math.round(emi/pay*100);
- const line=(k,v,c)=>{const d=el('div','row');d.append(el('span','',k),el('b',c||'',v));return d};
- const bar=el('div','meter'),fill=el('i');fill.style.width=Math.min(100,pc)+'%';bar.append(fill);bar.setAttribute('role','img');bar.setAttribute('aria-label',pc+'% of salary goes to EMIs');
- box.replaceChildren(el('h2','','Salary and EMIs'),line('Monthly salary',m(pay)),line('EMIs per month','− '+m(emi)),line(left<0?'Short by':'Left after EMIs',m(Math.abs(left)),'left'+(left<0?' over':'')),bar,el('p','mute',pc+'% of your salary goes to EMIs.'+(totalOpen?'':' Tap the total balance to see the amounts.')));
-}
+// what the EMIs take each month
+const emiMonth=()=>loans.filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l))*(typeOf(l)==='week'?52/12:1),0);
 // last six months: what was repaid, and what interest cost
 let chartSel=5;
 const short=v=>v>=1e7?+(v/1e7).toFixed(1)+'Cr':v>=1e5?+(v/1e5).toFixed(1)+'L':v>=1e3?+(v/1e3).toFixed(1)+'k':String(Math.round(v));
@@ -726,7 +722,7 @@ const dropPhotos=list=>{for(const p of list||[])if(p.photo)rdoc(p.photo).delete(
 function render(){
  const active=loans.filter(l=>l.balance>0);
  count(loans.reduce((s,l)=>s+l.balance,0));
- const orig=loans.reduce((s,l)=>s+l.original,0),done_=orig?Math.round((orig-loans.reduce((s,l)=>s+l.balance,0))/orig*100):0,pct=Math.max(0,done_);
+ const orig=loans.reduce((s,l)=>s+l.original,0),done_=orig?Math.round((orig-loans.reduce((s,l)=>s+l.balance+(l.closed?l.closedBal||0:0),0))/orig*100):0,pct=Math.max(0,done_);
  $('bar').style.width=pct+'%';$('pct').textContent=pct+'% repaid';
  const sumOf=t=>{const q=active.filter(l=>typeOf(l)===t&&!isDone(l));return rs(q.reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l)),0))+' ('+q.length+' EMI)'};
  $('sum').hidden=!loans.length;$('noloans').replaceChildren(...(loans.length?[]:[blank('🧾','No loans yet','Add a loan to see your balance, EMIs and due dates.','Add your first loan',()=>$('add').click())]));
@@ -739,9 +735,9 @@ function render(){
   const who=l.lender||l.name||'Loan',h=el('div','lh'),av=el('span','av',who.trim().charAt(0).toUpperCase()),tx=el('div','ttl');av.setAttribute('aria-hidden','true');
   tx.append(el('h3','',who));const sub=[l.lender&&l.name,l.taken&&'📅 '+nice(l.taken)].filter(Boolean).join(' · ');if(sub)tx.append(el('p','mute',sub));
   h.append(av,tx,el('span','chip st'+(done&&emi||l.balance<=0?' ok':''),l.closed?'Closed':l.balance<=0?'Paid off':done&&emi?'Paid ✓':'Due'));
-  const pc=Math.round(Math.max(0,l.original-l.balance)/l.original*100);
+  const owed=l.balance+(l.closed?l.closedBal||0:0),pc=Math.round(Math.max(0,l.original-owed)/l.original*100);
   const money=el('div','mny');money.append(el('span','mute','Balance'),el('div','num',rs(l.balance)));
-  const pr=el('progress');pr.max=l.original;pr.value=Math.max(0,l.original-l.balance);pr.setAttribute('aria-label','Amount repaid');
+  const pr=el('progress');pr.max=l.original;pr.value=Math.max(0,l.original-owed);pr.setAttribute('aria-label','Amount repaid');
   const pl=el('div','row mute');pl.append(el('span','',pc+'% repaid'),el('span','','Original '+rs(l.original)));
   const info=el('div','tiles'),tile=(k,v)=>{const d=el('div');d.append(el('span','',k),el('b','',v));info.append(d)};
   if(emi)tile(t==='week'?'Weekly EMI':'Monthly EMI',rs(l.emi));else tile('Type','No EMI');
@@ -784,13 +780,13 @@ function render(){
   return wrap}));
  person(groups.get(openName));
  $('list').replaceChildren();
- $('whoBox').hidden=$('lhead').hidden=$('q').hidden=!loans.length;find_('q','who','qnone');$('lhead').textContent='My loans ('+loans.length+')';history_();applyPrefs();upcoming();salary();
+ $('whoBox').hidden=$('lhead').hidden=$('qbtn').hidden=!loans.length;showSearch(qOpen&&!!loans.length);find_('q','who','qnone');$('lhead').textContent='My loans ('+loans.length+')';history_();applyPrefs();upcoming();
  $('save').disabled=busy||!db;$('add').disabled=!db;
 }
-function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken'])$(k).value=l[k]||'';$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);$('wday').value=l.wday||0;perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
+function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken'])$(k).value=l[k]||'';$('balance').value=l.balance;$('balance').min=l.balance>0?1:0;$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);$('wday').value=l.wday||0;perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
 // open the form with monthly interest switched on, counted from the date borrowed
 function addInterest(l){edit(l);$('comp').checked=true;$('start').value=l.taken||ymd(new Date());fields()}
-function reset(){perSel='month';editing=null;compSet=startSet=false;$('f').reset();$('ft').textContent='Add new loan';$('ferr').textContent='';$('start').value=$('taken').value=ymd(new Date());fields()}
+function reset(){perSel='month';editing=null;compSet=startSet=false;$('f').reset();$('balance').min=1;$('ft').textContent='Add new loan';$('ferr').textContent='';$('start').value=$('taken').value=ymd(new Date());fields()}
 let compSet=false,startSet=false,perSel='month';
 // what the form says right now
 function draft(){const type=$('type').value,e=type==='month'||type==='week';return {taken:$('taken').value,balance:+$('balance').value||0,type,comp:$('comp').checked,per:perSel,emi:e?+$('emi').value||0:0,rate:(+$('rate').value||0)*(perSel==='year'?1:12),day:type==='month'?+$('day').value||0:0}}
@@ -814,10 +810,16 @@ function fields(){const t=$('type').value,e=t==='month'||t==='week';
  $('rateT').textContent='Interest rate (% per '+perSel+')';$('compT').textContent='Add interest every '+perSel;
  $('doneBox').hidden=!!editing||!e;const N=doneCount();$('subL').hidden=!N;$('amtT').textContent=N&&$('dnsub').checked?'Loan amount':'Current balance';
  const c=$('comp').checked;$('startL').hidden=true;$('rate').required=$('taken').required=c;preview()}
-const DEPTH={dash:0,person:.5,alert:.5,hist:1,prof:2};let page='dash';
+const DEPTH={dash:0,person:.5,alert:.5,hist:1,prof:2,sub:2.5};let page='dash';
 function slide(n){const d=Math.sign(DEPTH[n]-DEPTH[page]);page=n;if(d&&!still)$(n).animate([{opacity:0,transform:'translateX('+d*32+'px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})}
-function tab(n){for(const [v,t] of [['dash','tdash'],['hist','thist'],['alert'],['prof','tprof'],['person']]){$(v).hidden=v!==n;if(t)$(t).toggleAttribute('aria-current',v===n||(v==='dash'&&(n==='person'||n==='alert')))}
- $('cbtn').hidden=n==='prof'||n==='alert';if(n==='prof')fillProfile();scrollTo(0,0);slide(n);$('msg').textContent='';moveTo({dash:0,hist:1,alert:0,prof:2,person:0}[n])}
+function tab(n){for(const [v,t] of [['dash','tdash'],['hist','thist'],['alert'],['prof','tprof'],['person'],['sub']]){$(v).hidden=v!==n;if(t)$(t).toggleAttribute('aria-current',v===n||(v==='dash'&&(n==='person'||n==='alert'))||(v==='prof'&&n==='sub'))}
+ if(n!=='sub')closeSub();
+ $('cbtn').hidden=n==='prof'||n==='alert'||n==='sub';if(n==='prof')fillProfile();scrollTo(0,0);slide(n);$('msg').textContent='';moveTo({dash:0,hist:1,alert:0,prof:2,person:0,sub:2}[n])}
+let subHome=null,profY=0;
+function closeSub(){if(subHome){subHome.append($('subbody').firstElementChild);subHome=null}}
+function openSub(d){closeSub();profY=scrollY;subHome=d;$('subt').textContent=d.querySelector('summary').dataset.title;$('subbody').append(d.querySelector('.gb'));tab('sub')}
+for(const d of document.querySelectorAll('#settings details.grp')){const h=d.querySelector('summary');h.dataset.title=h.querySelector('.tx').firstChild.textContent.trim();h.onclick=e=>{e.preventDefault();openSub(d)}}
+$('sback').onclick=()=>{tab('prof');scrollTo(0,profY)};
 function fillProfile(){$('pname').value=prefs.name||'';$('income').value=prefs.income||'';$('pmsg').textContent=''}
 function applyPrefs(){
  still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);
@@ -851,6 +853,9 @@ function themeFrom(hex){
 function paintColor(hex){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex);document.documentElement.dataset.color=hex}
 // ----- Marathi: the screens are written in English and translated as they appear -----
 const MR={
+'Enter who you borrowed from.':'कोणाकडून घेतलं ते टाका.','Date borrowed cannot be in the future.':'घेतल्याची तारीख पुढची असू शकत नाही.','This amount is too large. Check the number.':'ही रक्कम खूप मोठी आहे. आकडा तपासा.',
+'EMI cannot be more than the loan amount. If only the last EMI is left, enter that remaining amount as the EMI.':'EMI कर्जाच्या रकमेपेक्षा जास्त असू शकत नाही. शेवटचाच EMI बाकी असेल तर उरलेली रक्कम EMI म्हणून टाका.',
+'That is more EMIs than this loan needs. Check the number already paid.':'या कर्जाला लागतील त्यापेक्षा जास्त EMI टाकले आहेत. भरलेल्या EMI ची संख्या तपासा.','The date is before the loan was taken.':'ही तारीख कर्ज घेण्याआधीची आहे.',
 'PayWise':'PayWise','Loading your loans':'तुमची कर्जे लोड होत आहेत','Still loading. Check your internet connection.':'अजून लोड होत आहे. इंटरनेट तपासा.','Opening…':'उघडत आहे…',
 '4-digit PIN':'४ अंकी PIN','Secret word (needed if you forget the PIN)':'गुप्त शब्द (PIN विसरल्यास लागेल)','Your secret word':'तुमचा गुप्त शब्द','New 4-digit PIN':'नवीन ४ अंकी PIN','Delete digit':'अंक पुसा','Backspace':'पुसा','Unlock':'अनलॉक','Unlock with Face ID':'Face ID ने उघडा','Forgot PIN?':'PIN विसरलात?','Cancel':'रद्द करा','Set lock':'लॉक लावा','Change PIN':'PIN बदला',
 'Set a PIN to protect the app.':'App सुरक्षित ठेवण्यासाठी PIN ठेवा.','Enter your secret word and a new PIN.':'गुप्त शब्द आणि नवीन PIN टाका.','Enter your PIN.':'तुमचा PIN टाका.','PIN must be 4 digits.':'PIN ४ अंकी हवा.','Wait a moment and try again.':'थोडं थांबून परत प्रयत्न करा.','Too many wrong tries. Wait 30 seconds.':'खूप वेळा चुकलं. ३० सेकंद थांबा.','Wrong PIN.':'PIN चुकीचा आहे.','Enter a secret word.':'गुप्त शब्द टाका.','Secret word does not match.':'गुप्त शब्द जुळत नाही.',
@@ -940,7 +945,7 @@ function applyLook(){language();const root=document.documentElement;
  document.querySelector('.pick').classList.toggle('on',root.dataset.pal==='custom'&&!preset)}
 const tone=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 function setGlass(v){document.documentElement.style.setProperty('--g',v/100);
- const f='blur('+(1+v/100*7)+'px) saturate('+Math.round(100+v*1.4)+'%)';for(const e of document.querySelectorAll('.glass,#talert,#cbtn')){e.style.backdropFilter=f;e.style.webkitBackdropFilter=f}$('sglass').value=v;$('gval').textContent=v+'%'}
+ const f='blur('+(1+v/100*7)+'px) saturate('+Math.round(100+v*1.4)+'%)';for(const e of document.querySelectorAll('.glass,#talert,#qbtn,#cbtn')){e.style.backdropFilter=f;e.style.webkitBackdropFilter=f}$('sglass').value=v;$('gval').textContent=v+'%'}
 const savePrefs=c=>put('settings',{...prefs,...c});
 function history_(){
  $('hshare').hidden=$('hq').hidden=!loans.some(l=>(l.paid||[]).length);
@@ -1157,10 +1162,13 @@ $('ovclose').onclick=()=>$('ovd').close();
 $('ovsave').onclick=async()=>{const say=t=>$('ovmsg').textContent=t;if(!dl||!ovBlob)return say('Cannot save here. Press and hold the picture, or take a screenshot.');
  try{await dl.save({filename:'paywise-'+ovName+'-'+ymd(new Date())+'.png',data:ovBlob});say('Image ready ✓')}catch{say('Not saved. Press and hold the picture, or take a screenshot.')}};
 // hide rows that do not match; the boxes sit outside the lists so typing keeps focus
+let qOpen=false;
+function showSearch(on){$('q').hidden=!on;$('qbtn').setAttribute('aria-expanded',on)}
 function find_(box,list,none){const q=$(box).value.trim().toLowerCase();let n=0;
  for(const e of $(list).children){const hit=!q||(e.dataset.q||e.textContent).toLowerCase().includes(q);e.hidden=!hit;if(hit)n++}
  $(none).hidden=!q||n>0;if(list==='who')$('whoBox').hidden=!loans.length||(!!q&&!n)}
 $('q').oninput=()=>find_('q','who','qnone');
+$('qbtn').onclick=()=>{qOpen=!qOpen;if(!qOpen)$('q').value='';showSearch(qOpen);find_('q','who','qnone');if(qOpen)$('q').focus()};
 document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.clear);i.value='';i.oninput();i.focus()});
 $('hq').oninput=()=>find_('hq','hlist','hnone');
 $('msg').onclick=()=>$('msg').textContent='';
@@ -1265,7 +1273,7 @@ if(window.nativeBar){
  document.documentElement.classList.add('nativebar');
  let sent='',queued=false;
  const send=()=>{queued=false;
-  const state={tab:!$('hist').hidden?1:!$('prof').hidden?2:0,hidden:!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark'),accent:tone('--acc'),titles:['Dashboard','History','Profile'].map(tr)};
+  const state={tab:!$('hist').hidden?1:!$('prof').hidden||!$('sub').hidden?2:0,hidden:!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark'),accent:tone('--acc'),titles:['Dashboard','History','Profile'].map(tr)};
   const text=JSON.stringify(state);if(text===sent)return;sent=text;window.webkit.messageHandlers.bar.postMessage(state)};
  new MutationObserver(()=>{if(!queued){queued=true;setTimeout(send)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','open','class','data-pal','data-color','data-lang']});
  window.nativeTab=i=>{sent='';$(['tdash','thist','tprof'][i]).click();send()};
@@ -1279,14 +1287,14 @@ $('aback').onclick=()=>tab('dash');
 {let x0=null,y0=0,dx=0,view=null,drag=false,t0=0;
  const move=(v,x)=>{v.style.transform=x?'translateX('+x+'px)':'';v.style.opacity=x?1-Math.min(.5,x/innerWidth*.6):''};
  document.addEventListener('touchstart',e=>{view=null;if(e.touches.length!==1||e.touches[0].clientX>32||document.querySelector('dialog[open]')||!$('lock').hidden)return;
-  view=['person','alert'].map($).find(v=>!v.hidden)||null;if(!view)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;drag=false;t0=Date.now();view.style.transition=''},{passive:true});
+  view=['person','alert','sub'].map($).find(v=>!v.hidden)||null;if(!view)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;drag=false;t0=Date.now();view.style.transition=''},{passive:true});
  document.addEventListener('touchmove',e=>{if(!view)return;const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;
   if(!drag){if(Math.abs(y)>10&&Math.abs(y)>x){view=null;return}if(x<10)return;drag=true}
   e.preventDefault();dx=Math.max(0,x);move(view,dx)},{passive:false});
  const end=e=>{const v=view;view=null;if(!v||!drag)return;
   const go=e.type==='touchend'&&(dx>innerWidth*.33||(dx>40&&Date.now()-t0<300));
   v.style.transition='transform .2s ease-out,opacity .2s';move(v,go?innerWidth:0);
-  setTimeout(()=>{v.style.transition='';move(v,0);if(go&&!v.hidden)$(v.id==='person'?'back':'aback').click()},200)};
+  setTimeout(()=>{v.style.transition='';move(v,0);if(go&&!v.hidden)$({person:'back',alert:'aback',sub:'sback'}[v.id]).click()},200)};
  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)}
 $('tprof').onclick=()=>tab('prof');
 $('pf').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;const ok=await savePrefs({name:$('pname').value.trim(),income:+$('income').value||0});$('pmsg').textContent=ok?'Saved ✓':'Could not save. Please try again.'};
@@ -1323,9 +1331,17 @@ $('f').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;
  const old=loans.find(l=>l.id===editing),balance=+$('balance').value;
  const d={lender:$('lender').value.trim(),taken:$('taken').value,name:$('name').value.trim(),balance,type:$('type').value,comp:$('comp').checked,emi:['month','week'].includes($('type').value)?+$('emi').value:0,rate:draft().rate,per:perSel,wday:+$('wday').value,day:+$('day').value||0,
   original:Math.max(old?old.original:0,balance),paid:old?old.paid||[]:[],created:old?old.created:Date.now()};
+ const no=t=>{$('ferr').textContent=t},has=d.type==='month'||d.type==='week';
+ if(!d.lender)return no('Enter who you borrowed from.');
+ if(d.taken>ymd(new Date()))return no('Date borrowed cannot be in the future.');
+ if(balance>1e10||d.emi>1e10)return no('This amount is too large. Check the number.');
+ // one EMI can at most clear the whole loan with that period's interest
+ if(has&&(!old||old.emi!==d.emi)&&d.emi>balance+Math.round(balance*(d.rate||0)/(d.type==='week'?5200:1200)))return no('EMI cannot be more than the loan amount. If only the last EMI is left, enter that remaining amount as the EMI.');
+ if(d.type==='month'&&!d.day&&d.taken)d.day=+d.taken.slice(8,10);
  if(d.comp){d.start=d.taken||ymd(new Date());d.n=old&&comp(old)&&old.start===d.start?(per(old)===d.per?old.n||0:periods(d.start,d)):0;applied.clear()}
  const N=doneCount();
  if(N){const p=prepaid(d,N,$('dnsub').checked);if(p.low){$('ferr').textContent='EMI is less than the interest. Check the EMI or interest rate.';return}
+  if($('dnsub').checked&&p.paid.filter(x=>!x.kind).length<N)return no('That is more EMIs than this loan needs. Check the number already paid.');
   d.paid=p.paid;d.balance=p.balance;d.original=p.original;if(d.comp)d.n=p.n}
  $('dlg').close();
  if(await put(editing||'l'+Date.now().toString(36),d))accrue();else{$('dlg').showModal();$('ferr').textContent='Could not save. Please try again.'}};
