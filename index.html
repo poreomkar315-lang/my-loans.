@@ -110,6 +110,21 @@ button.dots{flex:none;width:36px;height:36px;padding:0;background:transparent;fo
 .dark .glass button.on{color:color-mix(in srgb,var(--hot) 60%,#fff)}
 .dark #lens::before{background:color-mix(in srgb,var(--hot) 20%,transparent)}
 .dark #lens::after{background:linear-gradient(165deg,#ffffff59,#ffffff14 45%,#ffffff0d 65%,#ffffff40);border-color:#ffffff66}
+#intro{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:22px;background:#141022;color:#fff;animation:iout .4s ease-in 1.8s forwards}
+#intro[hidden]{display:none}
+.ilogo{width:132px;height:132px;filter:drop-shadow(0 18px 40px #6c4fe080);animation:ipop .7s cubic-bezier(.2,1.5,.4,1) both}
+.ilogo svg{width:100%;height:100%;display:block}
+.irs{fill:none;stroke:#fff;stroke-width:14;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:idraw .75s ease-in-out .3s forwards}
+.irf{fill:#fff;opacity:0;animation:ifill .35s ease-out .9s forwards}
+.ish{opacity:.28;transform:skewX(-18deg);animation:ishine .6s ease-in-out 1.2s forwards}
+.iname{font:800 2.3rem var(--disp);letter-spacing:.01em;display:flex}
+.iname span{animation:iup .45s cubic-bezier(.2,1.4,.4,1) calc(.75s + var(--i)*.06s) both}
+@keyframes ipop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+@keyframes idraw{to{stroke-dashoffset:0}}
+@keyframes ifill{to{opacity:1}}
+@keyframes ishine{to{transform:skewX(-18deg) translateX(1700px)}}
+@keyframes iup{from{transform:translateY(18px);opacity:0}}
+@keyframes iout{to{opacity:0;visibility:hidden}}
 #lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 #lock form{width:min(100%,340px);box-sizing:border-box;text-align:center}
 #pin{text-align:center;font-size:1.8rem;letter-spacing:.5em}
@@ -318,6 +333,10 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <body>
 <script src="native.js"></script>
 
+<div id="intro" role="img" aria-label="PayWise"><div class="ilogo"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6afd"/><stop offset="1" stop-color="#5434c9"/></linearGradient><clipPath id="ic"><rect width="1024" height="1024" rx="232"/></clipPath></defs><g clip-path="url(#ic)"><rect width="1024" height="1024" fill="url(#ig)"/><path class="irs" d="M354 275H697L671 334H576Q586 352 589 373H697L671 433H587C578 473 548 501 504 515C537 524 560 548 585 597L648 727H524L465 607C445 569 428 556 390 556H344V475H408C444 475 461 461 470 433H327L354 373H469C460 346 440 334 406 334H327Z" pathLength="1"/><path class="irf" d="M354 275H697L671 334H576Q586 352 589 373H697L671 433H587C578 473 548 501 504 515C537 524 560 548 585 597L648 727H524L465 607C445 569 428 556 390 556H344V475H408C444 475 461 461 470 433H327L354 373H469C460 346 440 334 406 334H327Z"/><rect class="ish" x="-420" y="-200" width="220" height="1500" fill="#fff"/></g></svg></div>
+<div class="iname" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">a</span><span style="--i:2">y</span><span style="--i:3">W</span><span style="--i:4">i</span><span style="--i:5">s</span><span style="--i:6">e</span></div></div>
+<script>(()=>{const i=document.getElementById('intro');let still=false;try{still=localStorage.getItem('still')==='1'}catch{}
+ const done=()=>{i.hidden=true};if(still||matchMedia('(prefers-reduced-motion: reduce)').matches)return done();i.onclick=done;setTimeout(done,2200)})()</script>
 <div id="lock" class="boot"><div id="skel" role="status" aria-label="Loading your loans"><i class="sk t"></i><i class="sk hero"></i><i class="sk bar"></i><i class="sk h"></i><i class="sk row_"></i><i class="sk row_"></i><i class="sk row_"></i><p class="mute" id="slow" hidden>Still loading. Check your internet connection.</p><i class="sk nav_"></i></div><form id="lf" novalidate>
 <div class="lockic" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></div>
 <h2 id="lt">PayWise</h2><p class="mute" id="lh" role="status">Opening…</p>
@@ -867,7 +886,7 @@ for(const d of document.querySelectorAll('#settings details.grp')){const h=d.que
 $('sback').onclick=()=>{tab('prof');scrollTo(0,profY)};
 function fillProfile(){$('pname').value=(view?prefs.name2:prefs.name)||'';$('income').value=me().income||'';$('pmsg').textContent=''}
 function applyPrefs(){
- still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);
+ still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);try{localStorage.setItem('still',prefs.anim===false?'1':'')}catch{}
  $('sanim').checked=prefs.anim!==false;
  setGlass(prefs.glass??60);
  const who=me();$('hello').hidden=!who.name;$('hello').textContent='Hello, '+who.name;
@@ -905,6 +924,7 @@ function themeFrom(hex,hex2){
 function paintColor(hex,hex2){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex,hex2);document.documentElement.dataset.color=hex}
 // ----- Marathi: the screens are written in English and translated as they appear -----
 const MR={
+'Unlock with fingerprint':'फिंगरप्रिंटने उघडा',
 'Enter your current PIN.':'सध्याचा PIN टाका.','Backup password (optional)':'बॅकअप पासवर्ड (ऐच्छिक)','Leave empty for no password':'पासवर्ड नको असेल तर रिकामं ठेवा','If you set one, write it down. Without it the file cannot be opened.':'पासवर्ड ठेवला तर लिहून ठेवा. त्याशिवाय फाईल उघडणार नाही.',
 'Password of this file':'या फाईलचा पासवर्ड','Open backup':'बॅकअप उघडा','Use at least 4 characters for the password.':'पासवर्ड किमान 4 अक्षरांचा ठेवा.','Could not lock the file. Please try again.':'फाईल लॉक झाली नाही. पुन्हा प्रयत्न करा.','This backup is protected. Enter its password.':'या बॅकअपला पासवर्ड आहे. तो टाका.','Wrong password.':'चुकीचा पासवर्ड.',
 'Second color':'दुसरा रंग','Remove':'काढा',
@@ -1364,7 +1384,7 @@ if(window.nativeBar){
  document.documentElement.classList.add('nativebar');
  let sent='',queued=false;
  const send=()=>{queued=false;
-  const state={tab:!$('hist').hidden?1:!$('prof').hidden||!$('sub').hidden?2:0,hidden:!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark'),accent:tone('--acc'),titles:['Dashboard','History','Profile'].map(tr)};
+  const state={tab:!$('hist').hidden?1:!$('prof').hidden||!$('sub').hidden?2:0,hidden:!$('intro').hidden||!$('lock').hidden||!!document.querySelector('dialog[open]'),dark:document.documentElement.classList.contains('dark'),accent:tone('--acc'),titles:['Dashboard','History','Profile'].map(tr)};
   const text=JSON.stringify(state);if(text===sent)return;sent=text;window.webkit.messageHandlers.bar.postMessage(state)};
  new MutationObserver(()=>{if(!queued){queued=true;setTimeout(send)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden','open','class','data-pal','data-color','data-lang']});
  window.nativeTab=i=>{sent='';$(['tdash','thist','tprof'][i]).click();send()};

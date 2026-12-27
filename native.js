@@ -75,11 +75,23 @@ async function schedule(){
  if(next.length)await N.schedule({notifications:next.map((x,i)=>({id:i+1,title:x.title,body:x.body,schedule:{at:x.when}}))});
 }
 
+// Android's back button steps out of the screen that is open before leaving the app
+document.addEventListener('DOMContentLoaded',()=>{
+ const A=P().App;if(!A||window.Capacitor.getPlatform?.()!=='android')return;
+ A.addListener('backButton',()=>{
+  const d=document.querySelector('dialog[open]');if(d)return d.close();
+  if(!$('lock').hidden)return !$('lback').hidden?$('lback').click():A.exitApp();
+  for(const [v,b] of [['person','back'],['alert','aback'],['sub','sback']])if(!$(v).hidden)return $(b).click();
+  if($('dash').hidden)return $('tdash').click();
+  A.exitApp();
+ });
+});
+
 // Face ID on the lock screen; the PIN keeps working
 document.addEventListener('DOMContentLoaded',async()=>{
  const B=P().NativeBiometric;
  try{if(!B||!(await B.isAvailable()).isAvailable)return}catch{return}
- const b=document.createElement('button');b.type='button';b.className='link';b.textContent='Unlock with Face ID';b.hidden=true;
+ const b=document.createElement('button');b.type='button';b.className='link';b.textContent=window.Capacitor.getPlatform?.()==='android'?'Unlock with fingerprint':'Unlock with Face ID';b.hidden=true;
  document.querySelector('#lock form').append(b);
  let asked=false,asking=false;
  async function verify(){
@@ -87,7 +99,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   try{await B.verifyIdentity({reason:'Unlock PayWise'});if(mode==='enter'){wrong=0;keepTries();unlocked=true;mode='';showLock('open')}}catch{}
   asking=false;
  }
- const auto=()=>{if(!asked&&!document.hidden&&!$('lock').hidden&&mode==='enter')verify()};
+ const auto=()=>{if($('intro')&&!$('intro').hidden)return void setTimeout(auto,300);if(!asked&&!document.hidden&&!$('lock').hidden&&mode==='enter')verify()};
  b.onclick=verify;
  const original=showLock;
  showLock=m=>{original(m);b.hidden=m!=='enter';if(m==='open')asked=false;else setTimeout(auto,300)};
