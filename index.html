@@ -210,7 +210,8 @@ input[type=date]::-webkit-date-and-time-value{margin:0;min-height:1.5em;text-ali
 #ptr span{display:block}
 @keyframes turn{to{transform:rotate(360deg)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{margin-right:auto}
-#dash>#q{grid-column:1/-1}.top h2{font-size:1.6rem}
+#dash>#q{grid-column:1/-1}
+.chip.late{color:var(--bad)}.top h2{font-size:1.6rem}
 #talert,#qbtn{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:0 4px 14px #3d2a8a26}
 #talert span,#qbtn span{display:grid}#talert svg,#qbtn svg{width:24px;height:24px}#talert svg{fill:currentColor}
 #talert #badge{top:-4px;right:-4px}
@@ -346,6 +347,10 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <section class="card who5"><div id="ava" aria-hidden="true">🙂</div><h2 id="pshow">Your profile</h2>
 <div class="stats"><div><b id="s1">0</b><span>Active loans</span></div><div><b id="s2">0</b><span>Paid / closed</span></div><div><b id="s3">0</b><span>Payments</span></div></div></section>
 <section class="card" id="settings"><h2>Settings</h2>
+<details class="grp" name="st"><summary><span class="ic" aria-hidden="true">👥</span><span class="tx">Profiles<small>Two separate sets of loans</small></span></summary><div class="gb">
+<div id="profiles" style="display:grid;gap:8px"></div>
+<p class="mute">Each profile has its own loans, history and salary. To change a name, open My details while that profile is selected.</p>
+</div></details>
 <details class="grp" name="st"><summary><span class="ic" aria-hidden="true">👤</span><span class="tx">My details<small>Name and income</small></span></summary><div class="gb">
 <form id="pf">
 <label>Your name<input id="pname" maxlength="30" placeholder="e.g. Sagar"></label>
@@ -360,6 +365,7 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <span class="mute">Language / भाषा</span><div class="opts" role="group" aria-label="Language"><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="mr">मराठी</button></div>
 <span class="mute">Color</span><div class="pals" role="group" aria-label="Color theme"><button type="button" data-k="pal" data-v="pastel" aria-label="Soft Pastel" title="Soft Pastel" style="--sw:linear-gradient(135deg,#8b6cff,#ff7a9c)"></button><button type="button" data-k="pal" data-v="orange" aria-label="Orange" title="Orange" style="--sw:linear-gradient(135deg,#f47b20,#c2500a)"></button><button type="button" data-k="pal" data-v="emerald" aria-label="Emerald" title="Emerald" style="--sw:linear-gradient(135deg,#2fbf87,#07503a)"></button><button type="button" data-k="pal" data-v="ocean" aria-label="Ocean Blue" title="Ocean Blue" style="--sw:linear-gradient(135deg,#35c3d9,#0f4fb0)"></button><button type="button" data-k="pal" data-v="gold" aria-label="Black Gold" title="Black Gold" style="--sw:linear-gradient(135deg,#d9ae45,#181612)"></button><button type="button" data-c="#e8467c" aria-label="Pink" title="Pink" style="--sw:#e8467c"></button><button type="button" data-c="#d93636" aria-label="Red" title="Red" style="--sw:#d93636"></button><button type="button" data-c="#9b3fd4" aria-label="Purple" title="Purple" style="--sw:#9b3fd4"></button><button type="button" data-c="#4453d6" aria-label="Indigo" title="Indigo" style="--sw:#4453d6"></button><button type="button" data-c="#0d9488" aria-label="Teal" title="Teal" style="--sw:#0d9488"></button><button type="button" data-c="#8a5a3b" aria-label="Brown" title="Brown" style="--sw:#8a5a3b"></button><button type="button" data-c="#64748b" aria-label="Grey" title="Grey" style="--sw:#64748b"></button><label class="pick" title="Any color"><input id="pcolor" type="color" value="#e8467c" aria-label="Pick any color"></label></div>
 <span class="mute">Style</span><div class="opts" role="group" aria-label="Style"><button type="button" data-k="fill" data-v="solid">Solid</button><button type="button" data-k="fill" data-v="grad">Gradient</button></div>
+<div id="grad2" hidden style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><label class="pick" id="pick2" title="Second color"><input id="pcolor2" type="color" value="#ff7a9c" aria-label="Pick the second color"></label><span class="mute" style="flex:1;min-width:0">Second color</span><button type="button" id="g2off" hidden>Remove</button></div>
 <span class="mute">Top card</span><div class="opts" role="group" aria-label="Top card"><button type="button" data-k="hero" data-v="glass">Glass</button><button type="button" data-k="hero" data-v="color">Color</button><button type="button" data-k="hero" data-v="plain">Simple</button></div>
 <span class="mute">Lender list</span><div class="opts" role="group" aria-label="Lender list"><button type="button" data-k="list" data-v="cards">Cards</button><button type="button" data-k="list" data-v="group">Grouped</button><button type="button" data-k="list" data-v="grid">Tiles</button></div>
 <label class="rng"><span class="row"><span>Intensity</span><b id="gval">60%</b></span><input id="sglass" type="range" min="0" max="100" step="5" value="60"><span class="row mute"><span>Solid</span><span>Glassy</span></span></label>
@@ -374,8 +380,11 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <button type="button" class="set" id="ov"><span class="ic" aria-hidden="true">🖼️</span><span class="tx">Create overview image<small>One picture of all loans</small></span><span aria-hidden="true">›</span></button>
 </div></details>
 <details class="grp" name="st"><summary><span class="ic" aria-hidden="true">☁️</span><span class="tx">Backup<small>Save or restore your data</small></span></summary><div class="gb">
+<label>Backup password (optional)<input id="bpass" type="password" autocomplete="new-password" maxlength="64" placeholder="Leave empty for no password"></label>
+<p class="mute">If you set one, write it down. Without it the file cannot be opened.</p>
 <button type="button" class="set" id="bsave" disabled><span class="ic" aria-hidden="true">☁️</span><span class="tx">Create backup file<small>Save it to Google Drive</small></span><span aria-hidden="true">›</span></button>
 <label class="set"><span class="ic" aria-hidden="true">📂</span><span class="tx">Restore backup<small>Choose an old backup file</small></span><span aria-hidden="true">›</span><input id="bfile" type="file" accept=".json,application/json" class="vh"></label>
+<div id="rpassL" hidden style="display:grid;gap:8px"><label>Password of this file<input id="rpass" type="password" autocomplete="off" maxlength="64"></label><button type="button" class="pri" id="ropen">Open backup</button></div>
 <div class="row"><button type="button" class="pri" id="brest" hidden>Restore</button></div>
 <p id="bmsg" role="status" class="mute"></p>
 </div></details>
@@ -472,7 +481,24 @@ const comp=l=>l.comp??l.type==='add';
 const WDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const nextWday=(l,from)=>{const d=new Date(from);d.setDate(d.getDate()+((l.wday||0)-d.getDay()+7)%7);return d};
 const hasEmi=l=>typeOf(l)==='month'||typeOf(l)==='week';
-const isDone=l=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(typeOf(l)==='week'?p.week===week():p.month===month()));
+// the month (or week) a date belongs to, and which of them already have an EMI
+const keyOf=(l,d)=>{if(typeOf(l)!=='week')return d.getFullYear()+'-'+(d.getMonth()+1);const w=new Date(d);w.setDate(w.getDate()-(w.getDay()+6)%7);return ymd(w)};
+const paidFor=l=>new Set((l.paid||[]).filter(p=>!p.kind&&!p.extra).map(p=>p.for||(typeOf(l)==='week'?p.week:p.month)));
+const isDone=l=>paidFor(l).has(keyOf(l,new Date()));
+// EMI dates that went by unpaid since the loan was added here, oldest first
+function lateEmis(l){
+ const t=typeOf(l),out=[];if(l.balance<=0||l.closed||!(t==='week'||(t==='month'&&l.day)))return out;
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),added=new Date(Math.max(l.created||Date.now(),l.since||0));added.setHours(0,0,0,0);
+ const taken=l.taken?new Date(l.taken+'T00:00'):new Date(0),done=paidFor(l),first=taken>added?taken:added;
+ const day=m=>new Date(first.getFullYear(),m,Math.min(l.day,new Date(first.getFullYear(),m+1,0).getDate()));
+ let d=t==='week'?nextWday(l,first):day(first.getMonth());
+ for(let i=1;d<today&&i<=520;i++){
+  if(d>taken&&d>=added&&!(l.skip&&+d>=l.skip[0]&&+d<l.skip[1])&&!done.has(keyOf(l,d)))out.push({d,key:keyOf(l,d)});
+  if(t==='week'){d=new Date(d);d.setDate(d.getDate()+7)}else d=day(first.getMonth()+i);
+ }
+ return out;
+}
+const monthName=(l,d)=>d.toLocaleDateString(dloc(),typeOf(l)==='week'?{day:'numeric',month:'short'}:{month:'short'});
 const intOf=l=>comp(l)?0:Math.round(l.balance*(l.rate||0)/(typeOf(l)==='week'?5200:1200));
 function due(start,n){const [y,m,d]=start.split('-').map(Number);return new Date(y,m-1+n,Math.min(d,new Date(y,m+n,0).getDate()))}
 function elapsed(start){let n=0;while(n<600&&due(start,n+1)<=new Date())n++;return n}
@@ -538,8 +564,8 @@ function pay(l){
  const interest=intOf(l);
  if(l.emi<=interest){$('msg').textContent=(l.lender||l.name)+': EMI is less than the interest. Check the EMI or interest rate.';return}
  const principal=Math.min(l.balance,l.emi-interest);
- const {id,...d}=l;
- put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest}].slice(-600)});party();
+ const {id,...d}=l,late=lateEmis(l)[0];
+ put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest,...(late?{for:late.key}:{})}].slice(-600)});party();
 }
 function payAmt(l,v){
  const principal=Math.min(l.balance,+v);if(!(principal>0)){$('msg').textContent='Enter the amount you paid.';return}
@@ -614,9 +640,10 @@ function payoff(l){
 }
 // overdue this month, or due within 7 days
 function upcoming(){
- const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),rows=[];
- for(const l of loans){
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),rows=[],mine=seen();
+ for(const l of mine){
   if(l.balance<=0||!hasEmi(l))continue;let d;
+  const late=lateEmis(l);if(late.length)rows.push({l,d:late[0].d,days:Math.round((late[0].d-today)/864e5),n:late.length});
   if(typeOf(l)==='week'){if(isDone(l))continue;d=new Date(today);d.setDate(d.getDate()-(d.getDay()+6)%7+((l.wday||0)+6)%7);
    const added=new Date(l.created||0);added.setHours(0,0,0,0);const taken=l.taken?new Date(l.taken+'T00:00'):0;if(d<=taken||(d<today&&d<added))d.setDate(d.getDate()+7)}
   else{if(!l.day)continue;
@@ -624,17 +651,17 @@ function upcoming(){
    const added=new Date(l.created||0);added.setHours(0,0,0,0);
    d=on(today.getMonth());const taken=l.taken?new Date(l.taken+'T00:00'):0;
    if(isDone(l)||d<=taken||(d<today&&d<added))d=on(today.getMonth()+1)}
-  const days=Math.round((d-today)/864e5);if(days<=7)rows.push({l,d,days});
+  const days=Math.round((d-today)/864e5);if(days>=0&&days<=7)rows.push({l,d,days});
  }
  rows.sort((a,b)=>a.days-b.days);
- const added=loans.filter(l=>l.balance>0).flatMap(l=>(l.paid||[]).filter(p=>p.kind&&Date.now()-p.at<7*864e5).map(p=>({l,p})));
- const soon=loans.filter(l=>l.balance>0&&comp(l)&&l.rate&&(l.taken||l.start)).map(l=>{const from=l.taken||l.start;return {l,d:due(from,(periods(from,l)+1)*gap(l))}}).filter(x=>x.d-today<=45*864e5).sort((a,b)=>a.d-b.d);
- const count=rows.length+added.length;$('badge').hidden=!count;$('badge').textContent=count;
+ const added=mine.filter(l=>l.balance>0).flatMap(l=>(l.paid||[]).filter(p=>p.kind&&Date.now()-p.at<7*864e5).map(p=>({l,p})));
+ const soon=mine.filter(l=>l.balance>0&&comp(l)&&l.rate&&(l.taken||l.start)).map(l=>{const from=l.taken||l.start;return {l,d:due(from,(periods(from,l)+1)*gap(l))}}).filter(x=>x.d-today<=45*864e5).sort((a,b)=>a.d-b.d);
+ const count=rows.length+added.length,who=l=>l.lender||l.name||'Loan';$('badge').hidden=!count;$('badge').textContent=count;
  $('unone').hidden=!!(count+soon.length);
- $('ulist').replaceChildren(...rows.map(({l,d,days})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');
-  const when=days<0?'Overdue by '+(-days)+(days===-1?' day':' days'):days===0?'Due today':days===1?'Due tomorrow':'Due in '+days+' days';
+ $('ulist').replaceChildren(...rows.map(({l,d,days,n})=>{const e=el('div','who'),t=el('span','nm',who(l));
+  const when=n?n+' EMI overdue':days<0?'Overdue by '+(-days)+(days===-1?' day':' days'):days===0?'Due today':days===1?'Due tomorrow':'Due in '+days+' days';
   t.append(el('div',days<0?'over':'mute',when+(' · '+d.toLocaleDateString(dloc(),{day:'numeric',month:'short'}))));
-  e.append(t,el('b',days<0?'over':'',rs(Math.min(l.emi,l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}),...soon.map(({l,d})=>{const e=el('div','who'),t=el('span','nm',l.lender||l.name||'Loan');t.append(el('div','mute','Next interest · '+day_(d)));e.append(t,el('b','','+'+rs(charge(l.balance,l))));return e}));
+  e.append(t,el('b',days<0?'over':'',rs(Math.min(l.emi*(n||1),l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',who(l));t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}),...soon.map(({l,d})=>{const e=el('div','who'),t=el('span','nm',who(l));t.append(el('div','mute','Next interest · '+day_(d)));e.append(t,el('b','','+'+rs(charge(l.balance,l))));return e}));
 }
 let payId=null;
 function payFields(){const l=loans.find(x=>x.id===payId);if(!l)return;const x=$('pykind').value==='extra';
@@ -655,16 +682,18 @@ $('pyf').onsubmit=async e=>{e.preventDefault();const l=loans.find(x=>x.id===payI
  if(sub&&principal>l.balance)return say('This is more than the balance of '+rs(l.balance)+'.');
  const d=new Date(date+'T12:00'),wk=new Date(d);wk.setDate(wk.getDate()-(wk.getDay()+6)%7);
  const {id,...rest}=l,entry={month:d.getFullYear()+'-'+(d.getMonth()+1),week:ymd(wk),at:d.getTime(),principal,interest,...(extra?{extra:true}:{}),...(sub?{}:{nobal:true})};
+ // a late EMI settles the oldest one still open, unless its own month is open
+ if(!extra){const open=lateEmis(l),own=keyOf(l,d),late=open.some(x=>x.key===own)?null:open.find(x=>ymd(x.d)<=date);if(late)entry.for=late.key}
  $('pay').close();if(sub)party();
  if(!await put(id,{...rest,balance:sub?l.balance-principal:l.balance,paid:[...(l.paid||[]),entry].slice(-600)})){$('pay').showModal();say('Could not save. Please try again.')}
 };
 // what the EMIs take each month
-const emiMonth=()=>loans.filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l))*(typeOf(l)==='week'?52/12:1),0);
+const emiMonth=()=>seen().filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l))*(typeOf(l)==='week'?52/12:1),0);
 // last six months: what was repaid, and what interest cost
 let chartSel=5;
 const short=v=>v>=1e7?+(v/1e7).toFixed(1)+'Cr':v>=1e5?+(v/1e5).toFixed(1)+'L':v>=1e3?+(v/1e3).toFixed(1)+'k':String(Math.round(v));
 function charts(){
- const box=$('charts'),all=loans.flatMap(l=>l.paid||[]),now=new Date();
+ const box=$('charts'),all=seen().flatMap(l=>l.paid||[]),now=new Date();
  const months=[...Array(6)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+i,1),key=d.getFullYear()+'-'+(d.getMonth()+1),mine=all.filter(p=>p.month===key);
   const sum=f=>mine.reduce((n,p)=>n+f(p),0);
   return {d,principal:sum(p=>p.kind?0:p.principal),paid:sum(p=>p.kind?0:p.interest),added:sum(p=>p.kind?p.interest:0)}});
@@ -719,22 +748,36 @@ $('rcsave').onclick=async()=>{if(!dl){$('rcmsg').textContent='Saving is not avai
   await dl.save({filename:'paywise-receipt-'+ymd(new Date(rc.at||Date.now()))+'.jpg',data:new Blob([u],{type:'image/jpeg'})})}catch{$('rcmsg').textContent='Photo was not saved. Please try again.'}};
 $('rcclose').onclick=()=>$('rcd').close();
 const dropPhotos=list=>{for(const p of list||[])if(p.photo)rdoc(p.photo).delete().catch(()=>{})};
+// two separate profiles: '' is the first one, 'Mummy' marks the loans of the second
+let view='';try{view=localStorage.getItem('view')?'Mummy':''}catch{}
+const seen=()=>loans.filter(l=>!!l.owner===!!view);
+const nameOf=v=>(v?prefs.name2:prefs.name)||tr(v?'Mummy':'Me');
+const me=()=>view?{name:prefs.name2||tr('Mummy'),income:+prefs.income2||0}:{name:prefs.name||'',income:+prefs.income||0};
+function useProfile(v){view=v;try{localStorage.setItem('view',v)}catch{}menu=confirming=openName=null;totalOpen=false;$('q').value=$('hq').value='';qOpen=false;render();fillProfile();tab('dash')}
+function profiles(){
+ $('profiles').replaceChildren(...['','Mummy'].map(v=>{const n=nameOf(v),count=loans.filter(l=>!!l.owner===!!v).length;
+  const b=el('button','set');b.type='button';b.setAttribute('aria-pressed',v===view);
+  const ic=el('span','ic',n.charAt(0).toUpperCase()),tx=el('span','tx',n);ic.setAttribute('aria-hidden','true');tx.append(el('small','',count+(count===1?' loan':' loans')));
+  b.append(ic,tx,el('span','',v===view?'✓':'›'));b.onclick=()=>useProfile(v);return b}));
+}
 function render(){
- const active=loans.filter(l=>l.balance>0);
- count(loans.reduce((s,l)=>s+l.balance,0));
- const orig=loans.reduce((s,l)=>s+l.original,0),done_=orig?Math.round((orig-loans.reduce((s,l)=>s+l.balance+(l.closed?l.closedBal||0:0),0))/orig*100):0,pct=Math.max(0,done_);
+ profiles();
+ const list=seen(),active=list.filter(l=>l.balance>0);
+ count(list.reduce((s,l)=>s+l.balance,0));
+ const orig=list.reduce((s,l)=>s+l.original,0),done_=orig?Math.round((orig-list.reduce((s,l)=>s+l.balance+(l.closed?l.closedBal||0:0),0))/orig*100):0,pct=Math.max(0,done_);
  $('bar').style.width=pct+'%';$('pct').textContent=pct+'% repaid';
- const sumOf=t=>{const q=active.filter(l=>typeOf(l)===t&&!isDone(l));return rs(q.reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l)),0))+' ('+q.length+' EMI)'};
- $('sum').hidden=!loans.length;$('noloans').replaceChildren(...(loans.length?[]:[blank('🧾','No loans yet','Add a loan to see your balance, EMIs and due dates.','Add your first loan',()=>$('add').click())]));
- $('sum').textContent=loans.length?'Due this month: '+sumOf('month')+(active.some(l=>typeOf(l)==='week')?' · Due this week: '+sumOf('week'):''):'No loans yet. Tap + at the bottom right to add your first one.';
- $('list').replaceChildren(...loans.map(l=>{
-  const c=el('section','card'),paid=l.paid||[],done=isDone(l),last=paid.filter(p=>!p.kind).pop(),t=typeOf(l),emi=hasEmi(l);
+ const sumOf=t=>{const q=active.filter(l=>typeOf(l)===t&&!isDone(l)&&!lateEmis(l).some(x=>x.key===keyOf(l,new Date())));return rs(q.reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l)),0))+' ('+q.length+' EMI)'};
+ $('sum').hidden=!list.length;$('noloans').replaceChildren(...(list.length?[]:[loans.length?blank('🧾','No loans here yet','Add a loan to this profile.','Add loan',()=>$('add').click()):blank('🧾','No loans yet','Add a loan to see your balance, EMIs and due dates.','Add your first loan',()=>$('add').click())]));
+ let lateAmt=0,lateN=0;for(const l of active){const n=lateEmis(l).length;if(n){lateN+=n;lateAmt+=Math.min(l.emi*n,l.balance+intOf(l))}}
+ $('sum').textContent=loans.length?(lateN?'Overdue: '+rs(lateAmt)+' ('+lateN+' EMI) · ':'')+'Due this month: '+sumOf('month')+(active.some(l=>typeOf(l)==='week')?' · Due this week: '+sumOf('week'):''):'No loans yet. Tap + at the bottom right to add your first one.';
+ $('list').replaceChildren(...list.map(l=>{
+  const c=el('section','card'),paid=l.paid||[],late=lateEmis(l),done=isDone(l)&&!late.length,last=paid.filter(p=>!p.kind).pop(),t=typeOf(l),emi=hasEmi(l);
   c.dataset.q=[l.lender,l.name,l.taken].filter(Boolean).join(' ');
   c.className='card loan'+(l.balance<=0?' fin':'');
   const nice=v=>new Date(v+'T00:00').toLocaleDateString(dloc(),{day:'numeric',month:'short',year:'numeric'});
   const who=l.lender||l.name||'Loan',h=el('div','lh'),av=el('span','av',who.trim().charAt(0).toUpperCase()),tx=el('div','ttl');av.setAttribute('aria-hidden','true');
   tx.append(el('h3','',who));const sub=[l.lender&&l.name,l.taken&&'📅 '+nice(l.taken)].filter(Boolean).join(' · ');if(sub)tx.append(el('p','mute',sub));
-  h.append(av,tx,el('span','chip st'+(done&&emi||l.balance<=0?' ok':''),l.closed?'Closed':l.balance<=0?'Paid off':done&&emi?'Paid ✓':'Due'));
+  h.append(av,tx,el('span','chip st'+(done&&emi||l.balance<=0?' ok':late.length?' late':''),l.closed?'Closed':l.balance<=0?'Paid off':late.length?'Overdue':done&&emi?'Paid ✓':'Due'));
   const owed=l.balance+(l.closed?l.closedBal||0:0),pc=Math.round(Math.max(0,l.original-owed)/l.original*100);
   const money=el('div','mny');money.append(el('span','mute','Balance'),el('div','num',rs(l.balance)));
   const pr=el('progress');pr.max=l.original;pr.value=Math.max(0,l.original-owed);pr.setAttribute('aria-label','Amount repaid');
@@ -745,12 +788,13 @@ function render(){
   if(t==='week')tile('EMI day',WDAYS[l.wday||0]);
   if(l.rate)tile('Interest / '+per(l),rateNum(l)+'%');
   c.append(h,money,pr,pl,info);
+  if(late.length)c.append(el('p','over',late.length+' EMI overdue: '+late.slice(0,6).map(x=>monthName(l,x.d)).join(', ')+(late.length>6?' …':'')));
   if(comp(l))c.append(el('p','mute','↻ Interest is added every '+per(l)));
   if(last)c.append(el('p','mute','Last payment: principal '+rs(last.principal)+', interest '+rs(last.interest)),receiptBtn(l,last));
   if(l.rate&&!comp(l)&&l.balance>0){c.append(el('p','over','Interest is not being added to this balance.'),btn('Add interest to balance','',()=>addInterest(l)))}
   const eta=payoff(l);if(eta)c.append(el('p',eta.never?'over':'mute',eta.never?'⚠️ This EMI does not cover the interest, so the loan will not finish.':'🏁 Finishes around '+eta.when+(eta.interest?' · about '+rs(eta.interest)+' more interest':'')));
   const r=el('div','row');
-  const p=btn(l.closed?'Loan closed ✓':l.balance<=0?'Loan fully paid':done?(t==='week'?"This week's":"This month's")+' EMI paid ✓':'Mark EMI paid','pri',()=>pay(l));p.disabled=busy||done||l.balance<=0;
+  const p=btn(l.closed?'Loan closed ✓':l.balance<=0?'Loan fully paid':done?(t==='week'?"This week's":"This month's")+' EMI paid ✓':late.length?'Pay overdue EMI ('+monthName(l,late[0].d)+')':'Mark EMI paid','pri',()=>pay(l));p.disabled=busy||done||l.balance<=0;
   if(emi||l.balance<=0)r.append(p);else{const i=el('input');i.type='number';i.min=1;i.id='a'+l.id;i.placeholder='Amount paid (₹)';i.setAttribute('aria-label','Amount paid');r.append(i,btn('Record payment','pri',()=>payAmt(l,i.value)))}
   if(!l.closed&&last&&(done||!emi))r.append(btn('Undo','',()=>undo(l)));
   
@@ -762,14 +806,15 @@ function render(){
    if(!l.closed)m.append(btn('Add payment ＋','',()=>{menu=null;render();openPay(l)}));
    if(!l.closed&&paid.some(p=>!p.kind))m.append(btn('Undo last payment','',()=>{menu=null;undo(l)}));
    if(!l.closed)m.append(btn('Edit','',()=>{menu=null;render();edit(l)}));
-   if(l.closed)m.append(btn('Reopen loan','',()=>{menu=null;const {closed,closedBal,...rest}=d;put(id,{...rest,balance:closedBal})}));
-   else if(l.balance>0)m.append(btn('Close loan','',()=>{menu=null;put(id,{...d,closed:true,closedBal:l.balance,balance:0})}));
+   if(l.closed)m.append(btn('Reopen loan','',()=>{menu=null;const {closed,closedBal,closedAt,...rest}=d;put(id,{...rest,balance:closedBal,...(closedAt?{skip:[new Date(closedAt).setHours(0,0,0,0),new Date().setHours(0,0,0,0)]}:{})})}));
+   else if(l.balance>0)m.append(btn('Close loan','',()=>{menu=null;put(id,{...d,closed:true,closedBal:l.balance,closedAt:Date.now(),balance:0})}));
+   m.append(btn('Move to '+nameOf(view?'':'Mummy'),'',()=>{menu=null;const {owner,...rest}=d;put(id,view?rest:{...rest,owner:'Mummy'})}));
    m.append(confirming===id?btn('Delete for sure? Tap again','del',()=>{confirming=menu=null;if(editing===id)reset();put(id)}):btn('Delete','del',()=>{confirming=id;render()}));
    h.after(m)}
   return c}));
  // one row per name; its loan cards sit inside and show when the name is tapped
  const cards=[...$('list').children],groups=new Map();
- loans.forEach((l,i)=>{let k=(l.lender||l.name||'Loan').trim();k=[...groups.keys()].find(x=>x.toLowerCase()===k.toLowerCase())||k;if(!groups.has(k))groups.set(k,[]);groups.get(k).push([l,cards[i]])});
+ list.forEach((l,i)=>{let k=(l.lender||l.name||'Loan').trim();k=[...groups.keys()].find(x=>x.toLowerCase()===k.toLowerCase())||k;if(!groups.has(k))groups.set(k,[]);groups.get(k).push([l,cards[i]])});
  const sum=g=>g.reduce((n,[l])=>n+l.balance,0);
  $('who').replaceChildren(...[...groups].sort((a,b)=>sum(b[1])-sum(a[1])).map(([k,g])=>{
   const wrap=el('div','grp'),row=btn('','who',()=>{openName=k;menu=confirming=null;render();tab('person')});
@@ -780,7 +825,7 @@ function render(){
   return wrap}));
  person(groups.get(openName));
  $('list').replaceChildren();
- $('whoBox').hidden=$('lhead').hidden=$('qbtn').hidden=!loans.length;showSearch(qOpen&&!!loans.length);find_('q','who','qnone');$('lhead').textContent='My loans ('+loans.length+')';history_();applyPrefs();upcoming();
+ $('whoBox').hidden=$('lhead').hidden=$('qbtn').hidden=!list.length;showSearch(qOpen&&!!list.length);find_('q','who','qnone');$('lhead').textContent='My loans ('+list.length+')';history_();applyPrefs();upcoming();
  $('save').disabled=busy||!db;$('add').disabled=!db;
 }
 function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken'])$(k).value=l[k]||'';$('balance').value=l.balance;$('balance').min=l.balance>0?1:0;$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);$('wday').value=l.wday||0;perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
@@ -820,16 +865,16 @@ function closeSub(){if(subHome){subHome.append($('subbody').firstElementChild);s
 function openSub(d){closeSub();profY=scrollY;subHome=d;$('subt').textContent=d.querySelector('summary').dataset.title;$('subbody').append(d.querySelector('.gb'));tab('sub')}
 for(const d of document.querySelectorAll('#settings details.grp')){const h=d.querySelector('summary');h.dataset.title=h.querySelector('.tx').firstChild.textContent.trim();h.onclick=e=>{e.preventDefault();openSub(d)}}
 $('sback').onclick=()=>{tab('prof');scrollTo(0,profY)};
-function fillProfile(){$('pname').value=prefs.name||'';$('income').value=prefs.income||'';$('pmsg').textContent=''}
+function fillProfile(){$('pname').value=(view?prefs.name2:prefs.name)||'';$('income').value=me().income||'';$('pmsg').textContent=''}
 function applyPrefs(){
  still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);
  $('sanim').checked=prefs.anim!==false;
  setGlass(prefs.glass??60);
- $('hello').hidden=!prefs.name;$('hello').textContent='Hello, '+(prefs.name||'');
+ const who=me();$('hello').hidden=!who.name;$('hello').textContent='Hello, '+who.name;
  const emi=emiMonth();
- $('ratio').textContent=prefs.income?'About '+Math.round(emi/prefs.income*100)+'% of your income goes to EMIs each month.':'';
- $('ava').textContent=(prefs.name||'').trim().charAt(0).toUpperCase()||'🙂';$('pshow').textContent=prefs.name||'Your profile';
- const open_=loans.filter(l=>l.balance>0).length;$('s1').textContent=open_;$('s2').textContent=loans.length-open_;$('s3').textContent=loans.reduce((n,l)=>n+(l.paid||[]).filter(p=>!p.kind).length,0);
+ $('ratio').textContent=who.income?'About '+Math.round(emi/who.income*100)+'% of your income goes to EMIs each month.':'';
+ $('ava').textContent=who.name.trim().charAt(0).toUpperCase()||'🙂';$('pshow').textContent=who.name||'Your profile';
+ const mine=seen(),open_=mine.filter(l=>l.balance>0).length;$('s1').textContent=open_;$('s2').textContent=mine.length-open_;$('s3').textContent=mine.reduce((n,l)=>n+(l.paid||[]).filter(p=>!p.kind).length,0);
  $('slock').checked=lockOn();
  $('repin').hidden=!lockOn();
  $('sglass').disabled=$('psave').disabled=$('sdark').disabled=$('sanim').disabled=busy||!db;
@@ -837,22 +882,35 @@ function applyPrefs(){
 const LOOK={pal:['pastel','orange','emerald','ocean','gold','custom'],hero:['glass','color','plain'],list:['cards','group','grid'],fill:['solid','grad'],lang:['en','mr']};
 // any colour: the whole theme is worked out from one hex value
 const HEX=/^#[0-9a-f]{6}$/i;
-function themeFrom(hex){
+function hsl(hex){
  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255),hi=Math.max(r,g,b),lo=Math.min(r,g,b),d=hi-lo,l=(hi+lo)/2;
- const h=!d?0:60*(hi===r?((g-b)/d+6)%6:hi===g?(b-r)/d+2:(r-g)/d+4),s=d?d/(1-Math.abs(2*l-1))*100:0;
+ return [!d?0:60*(hi===r?((g-b)/d+6)%6:hi===g?(b-r)/d+2:(r-g)/d+4),d?d/(1-Math.abs(2*l-1))*100:0,l];
+}
+// hex2 is the optional end colour of the gradient
+function themeFrom(hex,hex2){
+ const [h,s,l]=hsl(hex);
  const rgb=(h,s,l)=>{h=(h+360)%360;s/=100;l/=100;const a=s*Math.min(l,1-l);return [0,8,4].map(n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))})};
  const c=(h,s,l)=>'#'+rgb(h,s,l).map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');
  // darken until white text is readable on it
  const deep=(h,s,l,min=4.6)=>{const lum=l=>rgb(h,s,l).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);while(l>5&&1.05/(lum(l)+.05)<min)l--;return c(h,s,l)};
  const L=Math.round(l*100),m=v=>Math.min(s,v),acc=deep(h,s,Math.min(L,55)),hot=c(h,s,Math.max(45,Math.min(68,L+8)));
- const h1=deep(h,s,Math.min(L,45),6),h2=acc,h3=deep(h+25,s,62,3);
+ let h1=deep(h,s,Math.min(L,45),6),h2=acc,h3=deep(h+25,s,62,3),hot2=hot,hb=h+60,sb=s;
+ if(hex2){const [h_,s_,l_]=hsl(hex2);h1=acc;h3=deep(h_,s_,Math.min(Math.round(l_*100),60),3);hot2=h3;hb=h_;sb=s_;
+  h2='#'+[1,3,5].map(i=>Math.round((parseInt(h1.slice(i,i+2),16)+parseInt(h3.slice(i,i+2),16))/2).toString(16).padStart(2,'0')).join('')}
+ const two=hex2?':root[data-pal="custom"][data-fill="grad"] :is(.av,#who .grp .av,.lockic,.who5,#pstats .wide,.sh,.fab.float,.pri),:root[data-pal="custom"][data-fill="grad"][data-hero="color"] header{background:linear-gradient(140deg,'+h1+','+h3+')}':'';
  const vars=o=>Object.entries(o).map(([k,v])=>'--'+k+':'+v).join(';');
- return ':root[data-pal="custom"]{'+vars({bg:c(h,m(60),97),card:c(h,m(60),99.4),fg:c(h,m(35),13),mute:c(h,m(14),42),line:c(h,m(45),90),soft:c(h,m(70),93.5),acc,hot,g1:c(h,m(75),93.5),g2:c(h+30,m(75),95),g3:c(h+60,m(70),95),h1,h2,h3})+'}'
-  +':root.dark[data-pal="custom"]{'+vars({bg:c(h,m(30),6.5),card:c(h,m(28),11.5),fg:c(h,m(40),94),mute:c(h,m(18),66),line:c(h,m(26),21),soft:c(h,m(30),17),acc,hot,g1:c(h,m(30),6.5),g2:c(h+20,m(35),9),g3:c(h+40,m(30),8),h1,h2,h3})+'}';
+ return ':root[data-pal="custom"]{'+vars({bg:c(h,m(60),97),card:c(h,m(60),99.4),fg:c(h,m(35),13),mute:c(h,m(14),42),line:c(h,m(45),90),soft:c(h,m(70),93.5),acc,hot:hot2,g1:c(h,m(75),93.5),g2:c(h+30,m(75),95),g3:c(hb,Math.min(sb,70),93),h1,h2,h3})+'}'
+  +':root.dark[data-pal="custom"]{'+vars({bg:c(h,m(30),6.5),card:c(h,m(28),11.5),fg:c(h,m(40),94),mute:c(h,m(18),66),line:c(h,m(26),21),soft:c(h,m(30),17),acc,hot:hot2,g1:c(h,m(30),6.5),g2:c(h+20,m(35),9),g3:c(hex2?hb:h+40,m(30),9),h1,h2,h3})+'}'+two;
 }
-function paintColor(hex){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex);document.documentElement.dataset.color=hex}
+function paintColor(hex,hex2){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex,hex2);document.documentElement.dataset.color=hex}
 // ----- Marathi: the screens are written in English and translated as they appear -----
 const MR={
+'Enter your current PIN.':'सध्याचा PIN टाका.','Backup password (optional)':'बॅकअप पासवर्ड (ऐच्छिक)','Leave empty for no password':'पासवर्ड नको असेल तर रिकामं ठेवा','If you set one, write it down. Without it the file cannot be opened.':'पासवर्ड ठेवला तर लिहून ठेवा. त्याशिवाय फाईल उघडणार नाही.',
+'Password of this file':'या फाईलचा पासवर्ड','Open backup':'बॅकअप उघडा','Use at least 4 characters for the password.':'पासवर्ड किमान 4 अक्षरांचा ठेवा.','Could not lock the file. Please try again.':'फाईल लॉक झाली नाही. पुन्हा प्रयत्न करा.','This backup is protected. Enter its password.':'या बॅकअपला पासवर्ड आहे. तो टाका.','Wrong password.':'चुकीचा पासवर्ड.',
+'Second color':'दुसरा रंग','Remove':'काढा',
+'Profiles':'प्रोफाइल्स','Two separate sets of loans':'दोन वेगळ्या कर्ज याद्या','Each profile has its own loans, history and salary. To change a name, open My details while that profile is selected.':'प्रत्येक प्रोफाइलची कर्जे, इतिहास आणि पगार वेगळे आहेत. नाव बदलायला ते प्रोफाइल निवडून माझी माहिती उघडा.',
+'Me':'मी','Mummy':'मम्मी','All':'सगळे','Whose loan is this?':'हे कर्ज कोणाचं आहे?','+ New person…':'+ नवीन व्यक्ती…',"Person's name":'व्यक्तीचं नाव',"Enter the person's name.":'व्यक्तीचं नाव टाका.',
+'No loans here yet':'इथे अजून कर्ज नाही','Add a loan to this profile.':'या प्रोफाइलमध्ये कर्ज जोडा.','Add loan':'कर्ज जोडा','Overdue':'थकलेलं',
 'Enter who you borrowed from.':'कोणाकडून घेतलं ते टाका.','Date borrowed cannot be in the future.':'घेतल्याची तारीख पुढची असू शकत नाही.','This amount is too large. Check the number.':'ही रक्कम खूप मोठी आहे. आकडा तपासा.',
 'EMI cannot be more than the loan amount. If only the last EMI is left, enter that remaining amount as the EMI.':'EMI कर्जाच्या रकमेपेक्षा जास्त असू शकत नाही. शेवटचाच EMI बाकी असेल तर उरलेली रक्कम EMI म्हणून टाका.',
 'That is more EMIs than this loan needs. Check the number already paid.':'या कर्जाला लागतील त्यापेक्षा जास्त EMI टाकले आहेत. भरलेल्या EMI ची संख्या तपासा.','The date is before the loan was taken.':'ही तारीख कर्ज घेण्याआधीची आहे.',
@@ -889,6 +947,8 @@ const MR={
 };
 const U=w=>w==='year'?'वर्ष':w==='week'?'आठवडा':'महिना';
 const MRX=[
+[/^Move to (.*)$/,'$1 कडे हलवा'],
+[/^Overdue: (.*) \((\d+) EMI\)$/,'थकलेले: $1 ($2 EMI)'],[/^(\d+) EMI overdue: (.*)$/,'$1 EMI थकले: $2'],[/^(\d+) EMI overdue$/,'$1 EMI थकले'],[/^Pay overdue EMI \((.*)\)$/,'थकलेला EMI भरा ($1)'],
 [/^Due this month: (.*)$/,(m,a)=>'या महिन्यात देय: '+tr(a)],[/^Due this week: (.*)$/,(m,a)=>'या आठवड्यात देय: '+tr(a)],
 [/^(\d+)% repaid$/,'$1% फेडलं'],[/^Due in (\d+) days?$/,'$1 दिवसांत देय'],[/^Overdue by (\d+) days?$/,'$1 दिवस उशीर'],
 [/^(\d+)% of (?:your )?salary goes to EMIs\.?( Tap the total balance to see the amounts\.)?$/,(m,a,b)=>'पगाराचा '+a+'% भाग EMI मध्ये जातो.'+(b?' रकमा पाहण्यासाठी एकूण बाकीवर क्लिक करा.':'')],
@@ -938,7 +998,8 @@ function language(){
  setTimeout(render);
 }
 function applyLook(){language();const root=document.documentElement;
- const custom=HEX.test(prefs.color||'')?prefs.color.toLowerCase():'';if(custom){paintColor(custom);$('pcolor').value=custom}
+ const custom=HEX.test(prefs.color||'')?prefs.color.toLowerCase():'';const second=prefs.fill==='grad'&&HEX.test(prefs.color2||'')?prefs.color2.toLowerCase():'';if(custom){paintColor(custom,second);$('pcolor').value=custom}
+ $('grad2').hidden=prefs.fill!=='grad';$('g2off').hidden=!second;if(second)$('pcolor2').value=second;$('pick2').classList.toggle('on',!!second);
  for(const k in LOOK){const v=LOOK[k].includes(prefs[k])?prefs[k]:LOOK[k][0];root.dataset[k]=v;
   for(const b of document.querySelectorAll('#look [data-k="'+k+'"]'))b.setAttribute('aria-pressed',b.dataset.v===v)}
  let preset=false;for(const b of document.querySelectorAll('#look [data-c]')){const on=root.dataset.pal==='custom'&&b.dataset.c===custom;preset||=on;b.setAttribute('aria-pressed',on)}
@@ -948,8 +1009,8 @@ function setGlass(v){document.documentElement.style.setProperty('--g',v/100);
  const f='blur('+(1+v/100*7)+'px) saturate('+Math.round(100+v*1.4)+'%)';for(const e of document.querySelectorAll('.glass,#talert,#qbtn,#cbtn')){e.style.backdropFilter=f;e.style.webkitBackdropFilter=f}$('sglass').value=v;$('gval').textContent=v+'%'}
 const savePrefs=c=>put('settings',{...prefs,...c});
 function history_(){
- $('hshare').hidden=$('hq').hidden=!loans.some(l=>(l.paid||[]).length);
- const all=loans.flatMap(l=>(l.paid||[]).map(p=>({...p,ref:p,loan_:l,who:[l.lender,l.name].filter(Boolean).join(' · ')}))).sort((a,b)=>(b.at||0)-(a.at||0));
+ $('hshare').hidden=$('hq').hidden=!seen().some(l=>(l.paid||[]).length);
+ const all=seen().flatMap(l=>(l.paid||[]).map(p=>({...p,ref:p,loan_:l,who:[l.lender,l.name].filter(Boolean).join(' · ')}))).sort((a,b)=>(b.at||0)-(a.at||0));
  $('hlist').replaceChildren(...all.map(p=>{const d=el('div','who'),t=el('span','',p.who);
   const [y,m]=p.month.split('-');if(p.kind)t.append(el('div','mute','Interest added'));if(p.extra)t.append(el('div','mute','Extra payment'));
   t.append(el('div','mute',(p.at?new Date(p.at).toLocaleDateString(dloc(),{day:'numeric',month:'short',year:'numeric'}):m+'/'+y)+(p.interest&&!p.kind?' · interest '+rs(p.interest):'')));
@@ -957,7 +1018,7 @@ function history_(){
   d.append(t,el('b','',(p.kind?'+':'')+rs(p.principal+p.interest)));return d}));
  charts();
  find_('hq','hlist','hnone');
- if(!all.length)$('hlist').append(loans.length?blank('🕘','No payments yet','Mark an EMI as paid and it will be listed here.','Go to my loans',()=>tab('dash')):blank('🕘','No history yet','Add a loan first. Its payments will be listed here.','Add a loan',()=>$('add').click()));
+ if(!all.length)$('hlist').append(seen().length?blank('🕘','No payments yet','Mark an EMI as paid and it will be listed here.','Go to my loans',()=>tab('dash')):blank('🕘','No history yet','Add a loan first. Its payments will be listed here.','Add a loan',()=>$('add').click()));
 }
 const nav=document.querySelector('.glass'),lens=$('lens'),tabs=['tdash','thist','tprof'].map($);
 let goal=0,held=false,loop=0,until=0,last=0,w=0,step=0;
@@ -994,7 +1055,9 @@ nav.addEventListener('pointerup',release);nav.addEventListener('pointercancel',r
 addEventListener('resize',measure);
 setInterval(()=>{if(!document.hidden&&loans.length)accrue()},600000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&loans.length){render();accrue()}});
-let unlocked=false,mode='',wrong=0,waitTill=0,ready=false;
+let unlocked=false,mode='',wrong=0,waitTill=0,ready=false,after=null;
+try{wrong=+localStorage.getItem('wrong')||0;waitTill=+localStorage.getItem('wait')||0}catch{}
+const keepTries=()=>{try{localStorage.setItem('wrong',wrong);localStorage.setItem('wait',waitTill)}catch{}};
 const lockOn=()=>!prefs.lockOff;
 async function hash(salt,v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function showLock(m){
@@ -1002,39 +1065,43 @@ function showLock(m){
  for(const e of [document.querySelector('main'),document.querySelector('.glass'),$('add'),$('cbtn')])e.inert=!open;
  if(open){mode=m;return}
  if(mode===m)return;mode=m;$('lf').reset();
- $('pinL').hidden=$('lgo').hidden=false;$('wordL').hidden=m==='enter';$('forgot').hidden=m!=='enter';$('lback').hidden=!(m==='forgot'||(m==='set'&&prefs.lock));
- $('pad').hidden=false;$('lgo').hidden=m==='enter';paint();
+ $('pinL').hidden=$('lgo').hidden=false;$('wordL').hidden=m==='enter'||m==='check';$('forgot').hidden=m!=='enter';$('lback').hidden=!(m==='forgot'||m==='check'||(m==='set'&&prefs.lock));
+ $('pad').hidden=false;$('lgo').hidden=m==='enter'||m==='check';paint();
  $('wt').textContent=m==='forgot'?'Your secret word':'Secret word (needed if you forget the PIN)';
  $('pinL').firstChild.textContent=m==='forgot'?'New 4-digit PIN':'4-digit PIN';
  $('lgo').textContent=m==='set'?'Set lock':m==='forgot'?'Change PIN':'Unlock';
- $('lh').textContent=m==='set'?'Set a PIN to protect the app.':m==='forgot'?'Enter your secret word and a new PIN.':'Enter your PIN.';
+ $('lh').textContent=m==='set'?'Set a PIN to protect the app.':m==='forgot'?'Enter your secret word and a new PIN.':m==='check'?'Enter your current PIN.':'Enter your PIN.';
 }
-function lockUI(){if(!ready)return;if(unlocked||!lockOn())showLock('open');else if(mode!=='forgot')showLock(prefs.lock?'enter':'set')}
+function lockUI(){if(!ready||mode==='check')return;if(unlocked||!lockOn())showLock('open');else if(mode!=='forgot')showLock(prefs.lock?'enter':'set')}
 $('lf').onsubmit=async e=>{e.preventDefault();if(busy||!db)return;
  const pin=$('pin').value,word=$('word').value.trim().toLowerCase(),say=t=>$('lh').textContent=t;
  if(!/^\d{4}$/.test(pin))return say('PIN must be 4 digits.');
  if(Date.now()<waitTill)return say('Wait a moment and try again.');
- const miss=t=>{$('dots').classList.remove('bad');void $('dots').offsetWidth;$('dots').classList.add('bad');setTimeout(paint,0);if(++wrong>=5){wrong=0;waitTill=Date.now()+30000;say('Too many wrong tries. Wait 30 seconds.')}else say(t);$('pin').value=''};
+ const miss=t=>{$('dots').classList.remove('bad');void $('dots').offsetWidth;$('dots').classList.add('bad');setTimeout(paint,0);if(++wrong>=5){wrong=0;waitTill=Date.now()+30000;say('Too many wrong tries. Wait 30 seconds.')}else say(t);keepTries();$('pin').value=''};
  const L=prefs.lock;
- if(mode==='enter'){if(await hash(L.salt,pin)!==L.pin)return miss('Wrong PIN.')}
+ let next=null;
+ if(mode==='enter'||mode==='check'){if(await hash(L.salt,pin)!==L.pin)return miss('Wrong PIN.');if(mode==='check')next=after}
  else{
   if(!word)return say('Enter a secret word.');
   if(mode==='forgot'&&await hash(L.salt,word)!==L.word)return miss('Secret word does not match.');
   const salt=[...crypto.getRandomValues(new Uint8Array(8))].join('.');
   if(!await savePrefs({lock:{salt,pin:await hash(salt,pin),word:await hash(salt,word)},lockOff:false}))return say('Could not save. Please try again.');
  }
- wrong=0;unlocked=true;mode='';showLock('open');
+ wrong=0;keepTries();after=null;unlocked=true;mode='';showLock('open');if(next)next();
 };
 function paint(){const n=$('pin').value.length;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<n));$('dots').setAttribute('aria-label',n+' of 4 digits entered')}
 function digit(k){const p=$('pin');
- if(k==='del')p.value=p.value.slice(0,-1);else if(p.value.length<4){p.value+=k;if(p.value.length===4&&mode==='enter')$('lf').requestSubmit()}
+ if(k==='del')p.value=p.value.slice(0,-1);else if(p.value.length<4){p.value+=k;if(p.value.length===4&&(mode==='enter'||mode==='check'))$('lf').requestSubmit()}
  paint()}
 document.querySelectorAll('#pad button').forEach(b=>b.onclick=()=>digit(b.dataset.n));
 document.addEventListener('keydown',e=>{if($('lock').hidden||$('pad').hidden||e.target.id==='word')return;if(/^\d$/.test(e.key))digit(e.key);else if(e.key==='Backspace')digit('del')});
 $('forgot').onclick=()=>showLock('forgot');
-$('lback').onclick=()=>{if(mode==='forgot')showLock('enter');else{unlocked=true;showLock('open')}};
-$('slock').onchange=()=>{const on=$('slock').checked;if(on&&!prefs.lock)unlocked=false;else unlocked=true;savePrefs({lockOff:!on})};
-$('repin').onclick=()=>{unlocked=false;showLock('set')};
+$('lback').onclick=()=>{if(mode==='forgot')showLock('enter');else{after=null;unlocked=true;showLock('open')}};
+function askPin(then){after=then;showLock('check')}
+$('slock').onchange=()=>{const on=$('slock').checked;
+ if(!on&&prefs.lock){$('slock').checked=true;return askPin(()=>{$('slock').checked=false;savePrefs({lockOff:true})})}
+ if(on&&!prefs.lock)unlocked=false;else unlocked=true;savePrefs({lockOff:!on})};
+$('repin').onclick=()=>{const change=()=>{unlocked=false;showLock('set')};if(prefs.lock)askPin(change);else change()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&prefs.lock&&lockOn()){unlocked=false;document.querySelectorAll('dialog[open]').forEach(d=>d.close());menu=null;totalOpen=false;render();showLock('enter')}});
 let expr='';
 // own evaluator: × ÷ first, then + −; "%" turns the number before it into hundredths
@@ -1066,10 +1133,21 @@ $('cclose').onclick=()=>$('calc').close();
 let dl=null,pending=[],pendingProfile=null,pendingPhotos=[];
 (async()=>{try{dl=await window.claude?.use('downloads')}catch{}
  if(dl)$('bsave').disabled=false;else $('bmsg').textContent='Downloads are not available here. Open the page in the Claude app.'})();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function fileKey(pass,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(text,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await fileKey(pass,salt),new TextEncoder().encode(text)));
+ return JSON.stringify({app:'maze-karj',enc:1,salt:b64(salt),iv:b64(iv),data:b64(data)})}
+async function unseal(j,pass){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},await fileKey(pass,unb64(j.salt)),unb64(j.data))))}
 $('bsave').onclick=async()=>{const say=t=>$('bmsg').textContent=t;if(!ready||!dl)return;
  const receipts={};
  try{for(const l of loans)for(const p of l.paid||[])if(p.photo){const d=await rdoc(p.photo).get();if(d.exists)receipts[p.photo]=d.data().data}}catch{return say('Could not read the receipt photos. Please try again.')}
- const data=JSON.stringify({app:'maze-karj',receipts,at:new Date().toISOString(),profile:{name:prefs.name||'',income:prefs.income||0,pal:prefs.pal,color:prefs.color,hero:prefs.hero,fill:prefs.fill,lang:prefs.lang,list:prefs.list},loans},null,1);
+ let data=JSON.stringify({app:'maze-karj',receipts,at:new Date().toISOString(),profile:{name:prefs.name||'',income:prefs.income||0,name2:prefs.name2||'',income2:prefs.income2||0,pal:prefs.pal,color:prefs.color,color2:prefs.color2,hero:prefs.hero,fill:prefs.fill,lang:prefs.lang,list:prefs.list},loans},null,1);
+ const pass=$('bpass').value;
+ if(pass&&pass.length<4)return say('Use at least 4 characters for the password.');
+ if(pass)try{data=await seal(data,pass)}catch{return say('Could not lock the file. Please try again.')}
  try{await dl.save({filename:'paywise-backup-'+ymd(new Date())+'.json',data});say('File ready. Save it to Google Drive.')}catch{say('Backup was not saved. Please try again.')}
 };
 // only well-formed loans are taken from a file
@@ -1078,19 +1156,32 @@ function clean(x){
  if(!x||!/^l[a-z0-9]{1,20}$/.test(x.id)||!(+x.original>0))return null;
  const d={lender:t(x.lender),name:t(x.name),taken:t(x.taken),balance:Math.max(0,n(x.balance)),original:n(x.original),emi:Math.max(0,n(x.emi)),rate:Math.max(0,n(x.rate)),day:n(x.day),created:n(x.created),
   type:['month','week','free','add'].includes(x.type)?x.type:x.emi>0?'month':'free',
-  paid:(Array.isArray(x.paid)?x.paid:[]).slice(-600).map(p=>({month:t(p.month),week:t(p.week),at:n(p.at),principal:n(p.principal),interest:n(p.interest),...(p.kind?{kind:'int'}:{}),...(p.extra?{extra:true}:{}),...(p.nobal?{nobal:true}:{}),...(/^r[a-z0-9]{4,30}$/.test(p.photo)?{photo:p.photo}:{})}))};
+  paid:(Array.isArray(x.paid)?x.paid:[]).slice(-600).map(p=>({month:t(p.month),week:t(p.week),at:n(p.at),principal:n(p.principal),interest:n(p.interest),...(p.kind?{kind:'int'}:{}),...(p.for?{for:t(p.for)}:{}),...(p.extra?{extra:true}:{}),...(p.nobal?{nobal:true}:{}),...(/^r[a-z0-9]{4,30}$/.test(p.photo)?{photo:p.photo}:{})}))};
  if(x.comp!==undefined)d.comp=!!x.comp;
  if(x.per==='year')d.per='year';
+ if(x.owner)d.owner=t(x.owner).slice(0,20);
+ if(n(x.since))d.since=n(x.since);
+ if(n(x.closedAt))d.closedAt=n(x.closedAt);
+ if(Array.isArray(x.skip))d.skip=[n(x.skip[0]),n(x.skip[1])];
  if(Number.isInteger(x.wday)&&x.wday>=0&&x.wday<=6)d.wday=x.wday;
  if(x.start){d.start=t(x.start);d.n=n(x.n)}
  if(x.closed){d.closed=true;d.closedBal=n(x.closedBal)}
  return [x.id,d];
 }
-$('bfile').onchange=async()=>{pending=[];pendingProfile=null;$('brest').hidden=true;const f=$('bfile').files[0];if(!f)return;
- try{const j=JSON.parse(await f.text());if(j.app!=='maze-karj')throw 0;pending=j.loans.map(clean).filter(Boolean);pendingPhotos=Object.entries(j.receipts||{}).filter(([k,v])=>/^r[a-z0-9]{4,30}$/.test(k)&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<200000);const p=j.profile||{};const look=Object.fromEntries(Object.keys(LOOK).filter(k=>LOOK[k].includes(p[k])).map(k=>[k,p[k]]));if(HEX.test(p.color||''))look.color=p.color;if(p.name||+p.income>0||Object.keys(look).length)pendingProfile={name:String(p.name||'').slice(0,30),income:Math.max(0,+p.income||0),...look}}catch{}
+let sealed=null;
+function readBackup(j){
+ pending=[];pendingProfile=null;
+ try{if(j.app!=='maze-karj')throw 0;pending=j.loans.map(clean).filter(Boolean);pendingPhotos=Object.entries(j.receipts||{}).filter(([k,v])=>/^r[a-z0-9]{4,30}$/.test(k)&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<200000);const p=j.profile||{};const look=Object.fromEntries(Object.keys(LOOK).filter(k=>LOOK[k].includes(p[k])).map(k=>[k,p[k]]));if(HEX.test(p.color||''))look.color=p.color;if(HEX.test(p.color2||''))look.color2=p.color2;if(p.name||+p.income>0||p.name2||+p.income2>0||Object.keys(look).length)pendingProfile={name:String(p.name||'').slice(0,30),income:Math.max(0,+p.income||0),name2:String(p.name2||'').slice(0,30),income2:Math.max(0,+p.income2||0),...look}}catch{}
  $('bmsg').textContent=pending.length?pending.length+' loans found. Restoring will overwrite those loans with the file.':'This is not a PayWise backup file.';
  $('brest').hidden=!pending.length;
+}
+$('bfile').onchange=async()=>{sealed=null;pending=[];pendingProfile=null;$('brest').hidden=$('rpassL').hidden=true;$('rpass').value='';const f=$('bfile').files[0];if(!f)return;
+ let j=null;try{j=JSON.parse(await f.text())}catch{}
+ if(j&&j.app==='maze-karj'&&j.enc){sealed=j;$('rpassL').hidden=false;$('bmsg').textContent='This backup is protected. Enter its password.';return}
+ readBackup(j);
 };
+$('ropen').onclick=async()=>{if(!sealed)return;let j;try{j=await unseal(sealed,$('rpass').value)}catch{return $('bmsg').textContent='Wrong password.'}
+ $('rpassL').hidden=true;$('rpass').value='';sealed=null;readBackup(j)};
 $('brest').onclick=async()=>{if(!db||!pending.length)return;
  const ok=await write(async()=>{for(const [r,data] of pendingPhotos)await rdoc(r).set({data});for(const [id,d] of pending)await db.doc(path+'/'+id).set(d);if(pendingProfile)await db.doc(path+'/settings').set({...prefs,...pendingProfile})});
  $('bmsg').textContent=ok?'Restored ✓':'Restore did not finish. Please try again.';
@@ -1124,7 +1215,7 @@ function shareLoan(l){
  share(['*'+title(l)+'*',l.taken&&'Borrowed: '+day_(l.taken+'T00:00'),'Original amount: '+rs(l.original),l.closed?'Status: Closed':'Balance: '+rs(l.balance),hasEmi(l)&&(typeOf(l)==='week'?'Weekly':'Monthly')+' EMI: '+rs(l.emi),l.rate&&'Interest: '+perMonth(l.rate)+'% per month',paid.length&&'\nRecent entries:',...paid.map(entry)].filter(Boolean).join('\n'),loanCard(l));
 }
 function shareHistory(){
- const all=loans.flatMap(l=>(l.paid||[]).map(p=>({...p,who:title(l)}))).sort((a,b)=>(b.at||0)-(a.at||0));
+ const all=seen().flatMap(l=>(l.paid||[]).map(p=>({...p,who:title(l)}))).sort((a,b)=>(b.at||0)-(a.at||0));
  share(['*Payment history*',...all.slice(0,30).map(p=>entry(p)+' ('+p.who+')'),all.length>30&&'(latest 30 entries)'].filter(Boolean).join('\n'),{title:'Payment history',sub:all.length+' entries · '+day_(Date.now()),rows:all.slice(0,30).map(p=>entryRow(p,p.who)),note:all.length>30?'Latest 30 entries':''});
 }
 $('hshare').onclick=shareHistory;
@@ -1132,13 +1223,13 @@ $('shclose').onclick=()=>$('share').close();
 $('shcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shtext').value);$('shmsg').textContent='Copied ✓'}catch{$('shtext').select();$('shmsg').textContent='Text selected. Now tap Copy.'}};
 let ovBlob=null;
 function overview(){
- const list=loans.filter(l=>l.balance>0),shown_=list.slice(0,12),cv=document.createElement('canvas'),x=cv.getContext('2d');
+ const list=seen().filter(l=>l.balance>0),shown_=list.slice(0,12),cv=document.createElement('canvas'),x=cv.getContext('2d');
  cv.width=1080;cv.height=700+shown_.length*150+(list.length>12?70:0);
  const box=(a,b,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
  const text=(t,a,b,size,color,weight=600,align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(tr(t),a,b,max)};
- const total=loans.reduce((n,l)=>n+l.balance,0),orig=loans.reduce((n,l)=>n+l.original,0),pc=orig?Math.max(0,Math.round((orig-total)/orig*100)):0;
+ const total=seen().reduce((n,l)=>n+l.balance,0),orig=seen().reduce((n,l)=>n+l.original,0),pc=orig?Math.max(0,Math.round((orig-total)/orig*100)):0;
  box(0,0,cv.width,cv.height,0,'#f5f2ff');
- text('PayWise',60,100,56,'#2a2140',800);text(day_(Date.now())+(prefs.name?' · '+prefs.name:''),60,155,34,'#706891',400);
+ text('PayWise',60,100,56,'#2a2140',800);text(day_(Date.now())+(me().name?' · '+me().name:''),60,155,34,'#706891',400);
  box(60,200,960,330,44,tone('--h1'));
  text('Total loan balance',110,275,38,'#fff');text(rs(total),110,385,100,'#fff',800,'left',860);
  box(110,425,860,22,11,'#a996f5');if(pc)box(110,425,Math.max(22,860*pc/100),22,11,'#e8e0ff');
@@ -1166,7 +1257,7 @@ let qOpen=false;
 function showSearch(on){$('q').hidden=!on;$('qbtn').setAttribute('aria-expanded',on)}
 function find_(box,list,none){const q=$(box).value.trim().toLowerCase();let n=0;
  for(const e of $(list).children){const hit=!q||(e.dataset.q||e.textContent).toLowerCase().includes(q);e.hidden=!hit;if(hit)n++}
- $(none).hidden=!q||n>0;if(list==='who')$('whoBox').hidden=!loans.length||(!!q&&!n)}
+ $(none).hidden=!q||n>0;if(list==='who')$('whoBox').hidden=!seen().length||(!!q&&!n)}
 $('q').oninput=()=>find_('q','who','qnone');
 $('qbtn').onclick=()=>{qOpen=!qOpen;if(!qOpen)$('q').value='';showSearch(qOpen);find_('q','who','qnone');if(qOpen)$('q').focus()};
 document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.clear);i.value='';i.oninput();i.focus()});
@@ -1175,7 +1266,7 @@ $('msg').onclick=()=>$('msg').textContent='';
 $('back').onclick=()=>{openName=null;menu=confirming=null;tab('dash');render()};
 // pages are drawn on canvas (so ₹ and any script print correctly), then wrapped as JPEGs in a small PDF
 function statementPages(name){
- const mine=loans.filter(l=>(l.lender||l.name||'Loan').trim().toLowerCase()===name.toLowerCase());
+ const mine=seen().filter(l=>(l.lender||l.name||'Loan').trim().toLowerCase()===name.toLowerCase());
  const all=mine.flatMap(l=>(l.paid||[]).map(p=>({...p,loan:l.name}))).sort((a,b)=>(a.at||0)-(b.at||0));
  const add=(a,f)=>a.reduce((n,v)=>n+f(v),0),W=1240,H=1754,pages=[];let x,y;
  const text=(t,a,size=26,weight=400,color='#2a2140',align='left',max=900)=>{x.font=weight+' '+size+'px Mukta, system-ui, sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(tr(t),a,y,max)};
@@ -1185,7 +1276,7 @@ function statementPages(name){
  const need=h=>{if(y+h>H-110)page()};
  page();
  text('Loan statement',80,52,800,tone('--h1'));y+=56;text(name,80,36,600,'#2a2140','left',1080);y+=44;
- text('Date: '+day_(Date.now())+(prefs.name?'   ·   Prepared by: '+prefs.name:''),80,26,400,'#706891','left',1080);y+=64;
+ text('Date: '+day_(Date.now())+(me().name?'   ·   Prepared by: '+me().name:''),80,26,400,'#706891','left',1080);y+=64;
  for(const [k,v] of [['Current balance',rs(add(mine,l=>l.balance))],['Total paid',rs(add(all.filter(p=>!p.kind),p=>p.principal+p.interest))],['Interest recorded',rs(add(all,p=>p.interest))]]){text(k,80,30);text(v,W-80,32,800,'#2a2140','right',500);rule();y+=56}
  y+=30;need(120);text('Loans',80,34,800);y+=56;
  for(const l of mine){need(110);text([l.name||'Loan',l.taken&&'borrowed '+day_(l.taken+'T00:00')].filter(Boolean).join(' · '),80,28,600,'#2a2140','left',760);text(l.closed?'Closed':rs(l.balance),W-80,30,800,'#2a2140','right',300);y+=38;
@@ -1232,7 +1323,7 @@ function reminders(){
  const next=day=>{const d=onDay(today.getFullYear(),today.getMonth(),day);return d<today?onDay(today.getFullYear(),today.getMonth()+1,day):d};
  const add=(uid,date,rule,title,trigger)=>events.push('BEGIN:VEVENT','UID:'+uid+'@myloans','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+stamp(date),'RRULE:'+rule,'SUMMARY:'+esc(title),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'TRIGGER:'+trigger,'END:VALARM','END:VEVENT');
  for(const l of loans){
-  if(l.balance<=0)continue;const who=l.lender||l.name||'Loan';
+  if(l.balance<=0)continue;const who=(l.owner?nameOf(l.owner)+' · ':'')+(l.lender||l.name||'Loan');
   if(typeOf(l)==='month'&&l.day)add(l.id+'-emi',next(l.day),monthly(l.day),'EMI '+rs(l.emi)+' due: '+who,'-PT15H');
   if(typeOf(l)==='week'){const d=nextWday(l,today);add(l.id+'-emi',d,'FREQ=WEEKLY','Weekly EMI '+rs(l.emi)+' due: '+who,'-PT15H')}
   const from=l.taken||l.start;
@@ -1297,10 +1388,15 @@ $('aback').onclick=()=>tab('dash');
   setTimeout(()=>{v.style.transition='';move(v,0);if(go&&!v.hidden)$({person:'back',alert:'aback',sub:'sback'}[v.id]).click()},200)};
  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)}
 $('tprof').onclick=()=>tab('prof');
-$('pf').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;const ok=await savePrefs({name:$('pname').value.trim(),income:+$('income').value||0});$('pmsg').textContent=ok?'Saved ✓':'Could not save. Please try again.'};
+$('pf').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;const ok=await savePrefs(view?{name2:$('pname').value.trim(),income2:+$('income').value||0}:{name:$('pname').value.trim(),income:+$('income').value||0});$('pmsg').textContent=ok?'Saved ✓':'Could not save. Please try again.'};
 const setLook=c=>{if(busy||!db)return;prefs={...prefs,...c};applyLook();savePrefs(c)};
 for(const b of document.querySelectorAll('#look button'))b.onclick=()=>setLook(b.dataset.c?{pal:'custom',color:b.dataset.c}:{[b.dataset.k]:b.dataset.v});
-$('pcolor').oninput=()=>{paintColor($('pcolor').value);document.documentElement.dataset.pal='custom'};
+// the second colour keeps whatever first colour is on screen
+const firstColor=()=>document.documentElement.dataset.pal==='custom'&&HEX.test(prefs.color||'')?prefs.color:tone('--acc');
+$('pcolor2').oninput=()=>{paintColor(firstColor(),$('pcolor2').value);document.documentElement.dataset.pal='custom'};
+$('pcolor2').onchange=()=>setLook({pal:'custom',color:firstColor(),color2:$('pcolor2').value});
+$('g2off').onclick=()=>setLook({color2:''});
+$('pcolor').oninput=()=>{paintColor($('pcolor').value,prefs.fill==='grad'&&HEX.test(prefs.color2||'')?prefs.color2:'');document.documentElement.dataset.pal='custom'};
 $('pcolor').onchange=()=>setLook({pal:'custom',color:$('pcolor').value});
 $('sdark').onchange=()=>{document.documentElement.classList.toggle('dark',$('sdark').checked);savePrefs({dark:$('sdark').checked})};
 $('sglass').oninput=()=>setGlass(+$('sglass').value);
@@ -1332,6 +1428,9 @@ $('f').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;
  const d={lender:$('lender').value.trim(),taken:$('taken').value,name:$('name').value.trim(),balance,type:$('type').value,comp:$('comp').checked,emi:['month','week'].includes($('type').value)?+$('emi').value:0,rate:draft().rate,per:perSel,wday:+$('wday').value,day:+$('day').value||0,
   original:Math.max(old?old.original:0,balance),paid:old?old.paid||[]:[],created:old?old.created:Date.now()};
  const no=t=>{$('ferr').textContent=t},has=d.type==='month'||d.type==='week';
+ const owner=old?old.owner:view;if(owner)d.owner=owner;
+ if(old){if(old.skip)d.skip=old.skip;if(old.since)d.since=old.since;
+  if(typeOf(old)!==d.type||((d.day!==(old.day||0)||d.wday!==(old.wday||0))&&!lateEmis(old).length))d.since=Date.now()}
  if(!d.lender)return no('Enter who you borrowed from.');
  if(d.taken>ymd(new Date()))return no('Date borrowed cannot be in the future.');
  if(balance>1e10||d.emi>1e10)return no('This amount is too large. Check the number.');

@@ -49,7 +49,7 @@ async function schedule(){
  const now=new Date(),out=[];
  const at=(d,h)=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),h);
  const add=(when,title,body)=>{if(when>now)out.push({when,title:tr(title),body:tr(body)})};
- const paid=(l,d)=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(typeOf(l)==='week'?p.week===weekOf(d):p.month===d.getFullYear()+'-'+(d.getMonth()+1)));
+ const paid=(l,d)=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(p.for||(typeOf(l)==='week'?p.week:p.month))===(typeOf(l)==='week'?weekOf(d):d.getFullYear()+'-'+(d.getMonth()+1)));
  const weekOf=d=>{const w=new Date(d);w.setDate(w.getDate()-(w.getDay()+6)%7);return ymd(w)};
  const emi=(l,d,who)=>{
   if(paid(l,d)||(l.taken&&ymd(d)<=l.taken))return;
@@ -58,7 +58,7 @@ async function schedule(){
   add(at(d,9),'EMI due today',who+': '+rs(l.emi));
  };
  for(const l of list){
-  const who=l.lender||l.name||'Loan';
+  const who=(l.owner?nameOf(l.owner)+' · ':'')+(l.lender||l.name||'Loan');
   if(typeOf(l)==='month'&&l.day)for(let i=0;i<12;i++){
    const last=new Date(now.getFullYear(),now.getMonth()+i+1,0).getDate();
    emi(l,new Date(now.getFullYear(),now.getMonth()+i,Math.min(l.day,last)),who);
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  let asked=false,asking=false;
  async function verify(){
   if(asking)return;asking=true;asked=true;
-  try{await B.verifyIdentity({reason:'Unlock PayWise'});if(mode==='enter'){wrong=0;unlocked=true;mode='';showLock('open')}}catch{}
+  try{await B.verifyIdentity({reason:'Unlock PayWise'});if(mode==='enter'){wrong=0;keepTries();unlocked=true;mode='';showLock('open')}}catch{}
   asking=false;
  }
  const auto=()=>{if(!asked&&!document.hidden&&!$('lock').hidden&&mode==='enter')verify()};
