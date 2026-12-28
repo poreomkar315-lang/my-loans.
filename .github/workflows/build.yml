@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 jobs:
   ipa:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,6 +17,13 @@ jobs:
           npm install
           npx cap add ios
           cp icon.png "ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          # the other icon colours the app can switch to
+          for f in icon-*.png; do
+            n=${f#icon-}; d=ios/App/App/Assets.xcassets/AppIcon-${n%.png}.appiconset
+            mkdir -p $d
+            cp $f $d/icon.png
+            echo '{"images":[{"idiom":"universal","platform":"ios","size":"1024x1024","filename":"icon.png"}],"info":{"author":"xcode","version":1}}' > $d/Contents.json
+          done
           /usr/libexec/PlistBuddy -c "Add :NSFaceIDUsageDescription string 'Unlock PayWise'" ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Take a photo of a payment receipt'" ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Attach a payment receipt'" ios/App/App/Info.plist
@@ -27,13 +34,13 @@ jobs:
           npx cap sync ios
       - name: Build without signing
         run: |
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS=YES build
       - name: Make IPA
         run: |
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -r MyLoans.ipa Payload
+          zip -r PayWise.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: MyLoans
-          path: MyLoans.ipa
+          name: PayWise
+          path: PayWise.ipa
