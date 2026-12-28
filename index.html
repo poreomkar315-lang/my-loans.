@@ -110,9 +110,9 @@ button.dots{flex:none;width:36px;height:36px;padding:0;background:transparent;fo
 .dark .glass button.on{color:color-mix(in srgb,var(--hot) 60%,#fff)}
 .dark #lens::before{background:color-mix(in srgb,var(--hot) 20%,transparent)}
 .dark #lens::after{background:linear-gradient(165deg,#ffffff59,#ffffff14 45%,#ffffff0d 65%,#ffffff40);border-color:#ffffff66}
-#intro{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:22px;background:#141022;color:#fff;animation:iout .4s ease-in 1.8s forwards}
+#intro{position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:22px;background:#1c1008;color:#fff;animation:iout .4s ease-in 1.8s forwards}
 #intro[hidden]{display:none}
-.ilogo{width:132px;height:132px;filter:drop-shadow(0 18px 40px #6c4fe080);animation:ipop .7s cubic-bezier(.2,1.5,.4,1) both}
+.ilogo{width:132px;height:132px;filter:drop-shadow(0 18px 40px #f9731680);animation:ipop .7s cubic-bezier(.2,1.5,.4,1) both}
 .ilogo svg{width:100%;height:100%;display:block}
 .irs{fill:none;stroke:#fff;stroke-width:14;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:idraw .75s ease-in-out .3s forwards}
 .irf{fill:#fff;opacity:0;animation:ifill .35s ease-out .9s forwards}
@@ -125,6 +125,11 @@ button.dots{flex:none;width:36px;height:36px;padding:0;background:transparent;fo
 @keyframes ishine{to{transform:skewX(-18deg) translateX(1700px)}}
 @keyframes iup{from{transform:translateY(18px);opacity:0}}
 @keyframes iout{to{opacity:0;visibility:hidden}}
+#intro[data-a="flip"] .ilogo{animation-name:iflip}#intro[data-a="drop"] .ilogo{animation-name:idrop}#intro[data-a="zoom"] .ilogo{animation-name:izoom}#intro[data-a="spin"] .ilogo{animation-name:ispin}
+@keyframes iflip{from{transform:perspective(600px) rotateY(-180deg);opacity:0}}
+@keyframes idrop{from{transform:translateY(-70vh)}}
+@keyframes izoom{from{transform:scale(3.4);opacity:0}}
+@keyframes ispin{from{transform:rotate(-360deg) scale(.2);opacity:0}}
 #lock{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
 #lock form{width:min(100%,340px);box-sizing:border-box;text-align:center}
 #pin{text-align:center;font-size:1.8rem;letter-spacing:.5em}
@@ -275,6 +280,7 @@ html.dark body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g
 :root[data-list="grid"] #who button.who{flex-direction:column;align-items:flex-start;height:100%;padding:16px;border-radius:24px}
 :root[data-list="grid"] #who .arr{display:none}:root[data-list="grid"] #who b{font-size:1.3rem}
 .pals{display:flex;gap:12px;flex-wrap:wrap}
+.pals#icons button{background:var(--sw);border-radius:13px}
 .pick{flex:none;width:46px;height:46px;border-radius:50%;position:relative;overflow:hidden;cursor:pointer;border:3px solid var(--card);background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
 .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}.pick.on{box-shadow:0 0 0 3px var(--fg)}.pick::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 1.5rem var(--disp);text-shadow:0 1px 3px #0009;pointer-events:none}
 .pals button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:3px solid var(--card);background:var(--sw)}
@@ -333,10 +339,18 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <body>
 <script src="native.js"></script>
 
-<div id="intro" role="img" aria-label="PayWise"><div class="ilogo"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6afd"/><stop offset="1" stop-color="#5434c9"/></linearGradient><clipPath id="ic"><rect width="1024" height="1024" rx="232"/></clipPath></defs><g clip-path="url(#ic)"><rect width="1024" height="1024" fill="url(#ig)"/><path class="irs" d="M354 275H697L671 334H576Q586 352 589 373H697L671 433H587C578 473 548 501 504 515C537 524 560 548 585 597L648 727H524L465 607C445 569 428 556 390 556H344V475H408C444 475 461 461 470 433H327L354 373H469C460 346 440 334 406 334H327Z" pathLength="1"/><path class="irf" d="M354 275H697L671 334H576Q586 352 589 373H697L671 433H587C578 473 548 501 504 515C537 524 560 548 585 597L648 727H524L465 607C445 569 428 556 390 556H344V475H408C444 475 461 461 470 433H327L354 373H469C460 346 440 334 406 334H327Z"/><rect class="ish" x="-420" y="-200" width="220" height="1500" fill="#fff"/></g></svg></div>
+<div id="intro" role="img" aria-label="PayWise"><div class="ilogo"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3d"/><stop offset="1" stop-color="#e0560a"/></linearGradient><clipPath id="ic"><rect width="1024" height="1024" rx="232"/></clipPath></defs><g clip-path="url(#ic)"><rect width="1024" height="1024" fill="url(#ig)"/><path class="irs" d="M354 275H697L671 334H576Q586 352 589 373H697L671 433H587C578 473 548 501 504 515C537 524 560 548 585 597L648 727H524L465 607C445 569 428 556 390 556H344V475H408C444 475 461 461 470 433H327L354 373H469C460 346 440 334 406 334H327Z" pathLength="1"/><path class="irf" d="M354 275H697L671 334H576Q586 352 589 373H697L671 433H587C578 473 548 501 504 515C537 524 560 548 585 597L648 727H524L465 607C445 569 428 556 390 556H344V475H408C444 475 461 461 470 433H327L354 373H469C460 346 440 334 406 334H327Z"/><rect class="ish" x="-420" y="-200" width="220" height="1500" fill="#fff"/></g></svg></div>
 <div class="iname" aria-hidden="true"><span style="--i:0">P</span><span style="--i:1">a</span><span style="--i:2">y</span><span style="--i:3">W</span><span style="--i:4">i</span><span style="--i:5">s</span><span style="--i:6">e</span></div></div>
-<script>(()=>{const i=document.getElementById('intro');let still=false;try{still=localStorage.getItem('still')==='1'}catch{}
- const done=()=>{i.hidden=true};if(still||matchMedia('(prefers-reduced-motion: reduce)').matches)return done();i.onclick=done;setTimeout(done,2200)})()</script>
+<script>(()=>{const i=document.getElementById('intro');let timer;
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}},done=()=>{clearTimeout(timer);i.hidden=true};
+ // preview: replaying it from Settings, even when Off is chosen for start-up
+ const play=preview=>{done();
+  const c={orange:['#ff9a3d','#e0560a'],purple:['#8b6afd','#5434c9'],green:['#2fbd85','#08533a'],blue:['#38a8ee','#0b4fb0'],pink:['#ff6f9f','#c81e63'],black:['#3b3b42','#09090b']}[get('icon')];
+  if(c){const t=i.querySelectorAll('stop');t[0].setAttribute('stop-color',c[0]);t[1].setAttribute('stop-color',c[1]);i.style.background='color-mix(in srgb,'+c[1]+' 16%,#0b0a10)';i.querySelector('.ilogo').style.filter='drop-shadow(0 18px 40px '+c[0]+'80)'}
+  const style=get('intro');if(get('still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches||(style==='none'&&!preview))return;
+  i.dataset.a=style||'pop';i.hidden=false;const rate={fast:1.7,slow:.6}[get('speed')]||1;
+  for(const a of i.getAnimations({subtree:true}))a.playbackRate=rate;timer=setTimeout(done,2200/rate)};
+ i.onclick=done;window.playIntro=()=>play(true);play(false)})()</script>
 <div id="lock" class="boot"><div id="skel" role="status" aria-label="Loading your loans"><i class="sk t"></i><i class="sk hero"></i><i class="sk bar"></i><i class="sk h"></i><i class="sk row_"></i><i class="sk row_"></i><i class="sk row_"></i><p class="mute" id="slow" hidden>Still loading. Check your internet connection.</p><i class="sk nav_"></i></div><form id="lf" novalidate>
 <div class="lockic" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></div>
 <h2 id="lt">PayWise</h2><p class="mute" id="lh" role="status">Opening…</p>
@@ -381,6 +395,9 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <details class="grp" name="st"><summary><span class="ic" aria-hidden="true">🎨</span><span class="tx">Look<small>Theme, colors, language</small></span></summary><div class="gb" id="look">
 <label class="set"><span class="ic" aria-hidden="true">🌙</span><span class="tx">Dark theme<small>Easier on the eyes at night</small></span><input id="sdark" type="checkbox" role="switch"></label>
 <label class="set"><span class="ic" aria-hidden="true">✨</span><span class="tx">Animation<small>Turn motion on or off</small></span><input id="sanim" type="checkbox" role="switch" checked></label>
+<span class="mute">Icon and intro color</span><div class="pals" id="icons" role="group" aria-label="Icon and intro color"><button type="button" data-k="icon" data-v="orange" aria-label="Orange" title="Orange" style="--sw:linear-gradient(180deg,#ff9a3d,#e0560a)"></button><button type="button" data-k="icon" data-v="purple" aria-label="Purple" title="Purple" style="--sw:linear-gradient(180deg,#8b6afd,#5434c9)"></button><button type="button" data-k="icon" data-v="green" aria-label="Green" title="Green" style="--sw:linear-gradient(180deg,#2fbd85,#08533a)"></button><button type="button" data-k="icon" data-v="blue" aria-label="Blue" title="Blue" style="--sw:linear-gradient(180deg,#38a8ee,#0b4fb0)"></button><button type="button" data-k="icon" data-v="pink" aria-label="Pink" title="Pink" style="--sw:linear-gradient(180deg,#ff6f9f,#c81e63)"></button><button type="button" data-k="icon" data-v="black" aria-label="Black" title="Black" style="--sw:linear-gradient(180deg,#3b3b42,#09090b)"></button></div>
+<span class="mute">Intro animation</span><div class="opts" role="group" aria-label="Intro animation"><button type="button" data-k="intro" data-v="pop">Pop</button><button type="button" data-k="intro" data-v="flip">Flip</button><button type="button" data-k="intro" data-v="drop">Drop</button><button type="button" data-k="intro" data-v="zoom">Zoom</button><button type="button" data-k="intro" data-v="spin">Spin</button><button type="button" data-k="intro" data-v="none">Off</button></div>
+<span class="mute">Animation speed</span><div class="opts" role="group" aria-label="Animation speed"><button type="button" data-k="speed" data-v="normal">Normal</button><button type="button" data-k="speed" data-v="fast">Fast</button><button type="button" data-k="speed" data-v="slow">Slow</button></div>
 <span class="mute">Language / भाषा</span><div class="opts" role="group" aria-label="Language"><button type="button" data-k="lang" data-v="en">English</button><button type="button" data-k="lang" data-v="mr">मराठी</button></div>
 <span class="mute">Color</span><div class="pals" role="group" aria-label="Color theme"><button type="button" data-k="pal" data-v="pastel" aria-label="Soft Pastel" title="Soft Pastel" style="--sw:linear-gradient(135deg,#8b6cff,#ff7a9c)"></button><button type="button" data-k="pal" data-v="orange" aria-label="Orange" title="Orange" style="--sw:linear-gradient(135deg,#f47b20,#c2500a)"></button><button type="button" data-k="pal" data-v="emerald" aria-label="Emerald" title="Emerald" style="--sw:linear-gradient(135deg,#2fbf87,#07503a)"></button><button type="button" data-k="pal" data-v="ocean" aria-label="Ocean Blue" title="Ocean Blue" style="--sw:linear-gradient(135deg,#35c3d9,#0f4fb0)"></button><button type="button" data-k="pal" data-v="gold" aria-label="Black Gold" title="Black Gold" style="--sw:linear-gradient(135deg,#d9ae45,#181612)"></button><button type="button" data-c="#e8467c" aria-label="Pink" title="Pink" style="--sw:#e8467c"></button><button type="button" data-c="#d93636" aria-label="Red" title="Red" style="--sw:#d93636"></button><button type="button" data-c="#9b3fd4" aria-label="Purple" title="Purple" style="--sw:#9b3fd4"></button><button type="button" data-c="#4453d6" aria-label="Indigo" title="Indigo" style="--sw:#4453d6"></button><button type="button" data-c="#0d9488" aria-label="Teal" title="Teal" style="--sw:#0d9488"></button><button type="button" data-c="#8a5a3b" aria-label="Brown" title="Brown" style="--sw:#8a5a3b"></button><button type="button" data-c="#64748b" aria-label="Grey" title="Grey" style="--sw:#64748b"></button><label class="pick" title="Any color"><input id="pcolor" type="color" value="#e8467c" aria-label="Pick any color"></label></div>
 <span class="mute">Style</span><div class="opts" role="group" aria-label="Style"><button type="button" data-k="fill" data-v="solid">Solid</button><button type="button" data-k="fill" data-v="grad">Gradient</button></div>
@@ -886,7 +903,7 @@ for(const d of document.querySelectorAll('#settings details.grp')){const h=d.que
 $('sback').onclick=()=>{tab('prof');scrollTo(0,profY)};
 function fillProfile(){$('pname').value=(view?prefs.name2:prefs.name)||'';$('income').value=me().income||'';$('pmsg').textContent=''}
 function applyPrefs(){
- still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);try{localStorage.setItem('still',prefs.anim===false?'1':'')}catch{}
+ still=reduced||prefs.anim===false;document.documentElement.classList.toggle('dark',!!prefs.dark);$('sdark').checked=!!prefs.dark;applyLook();document.documentElement.classList.toggle('still',still);try{localStorage.setItem('still',prefs.anim===false?'1':'');for(const k of ['intro','speed'])localStorage.setItem(k,LOOK[k].includes(prefs[k])?prefs[k]:LOOK[k][0]);localStorage.setItem('icon',LOOK.icon.includes(prefs.icon)?prefs.icon:'orange')}catch{}
  $('sanim').checked=prefs.anim!==false;
  setGlass(prefs.glass??60);
  const who=me();$('hello').hidden=!who.name;$('hello').textContent='Hello, '+who.name;
@@ -898,7 +915,7 @@ function applyPrefs(){
  $('repin').hidden=!lockOn();
  $('sglass').disabled=$('psave').disabled=$('sdark').disabled=$('sanim').disabled=busy||!db;
 }
-const LOOK={pal:['pastel','orange','emerald','ocean','gold','custom'],hero:['glass','color','plain'],list:['cards','group','grid'],fill:['solid','grad'],lang:['en','mr']};
+const LOOK={pal:['pastel','orange','emerald','ocean','gold','custom'],hero:['glass','color','plain'],list:['cards','group','grid'],fill:['solid','grad'],lang:['en','mr'],icon:['orange','purple','green','blue','pink','black'],intro:['pop','flip','drop','zoom','spin','none'],speed:['normal','fast','slow']};
 // any colour: the whole theme is worked out from one hex value
 const HEX=/^#[0-9a-f]{6}$/i;
 function hsl(hex){
@@ -924,6 +941,8 @@ function themeFrom(hex,hex2){
 function paintColor(hex,hex2){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex,hex2);document.documentElement.dataset.color=hex}
 // ----- Marathi: the screens are written in English and translated as they appear -----
 const MR={
+'Intro animation':'इंट्रो अॅनिमेशन','Animation speed':'अॅनिमेशनचा वेग','Pop':'पॉप','Flip':'फ्लिप','Drop':'ड्रॉप','Zoom':'झूम','Spin':'स्पिन','Off':'बंद','Normal':'साधा','Fast':'जलद','Slow':'हळू',
+'Icon and intro color':'आयकॉन आणि इंट्रोचा रंग',
 'Unlock with fingerprint':'फिंगरप्रिंटने उघडा',
 'Enter your current PIN.':'सध्याचा PIN टाका.','Backup password (optional)':'बॅकअप पासवर्ड (ऐच्छिक)','Leave empty for no password':'पासवर्ड नको असेल तर रिकामं ठेवा','If you set one, write it down. Without it the file cannot be opened.':'पासवर्ड ठेवला तर लिहून ठेवा. त्याशिवाय फाईल उघडणार नाही.',
 'Password of this file':'या फाईलचा पासवर्ड','Open backup':'बॅकअप उघडा','Use at least 4 characters for the password.':'पासवर्ड किमान 4 अक्षरांचा ठेवा.','Could not lock the file. Please try again.':'फाईल लॉक झाली नाही. पुन्हा प्रयत्न करा.','This backup is protected. Enter its password.':'या बॅकअपला पासवर्ड आहे. तो टाका.','Wrong password.':'चुकीचा पासवर्ड.',
@@ -1164,7 +1183,7 @@ async function unseal(j,pass){return JSON.parse(new TextDecoder().decode(await c
 $('bsave').onclick=async()=>{const say=t=>$('bmsg').textContent=t;if(!ready||!dl)return;
  const receipts={};
  try{for(const l of loans)for(const p of l.paid||[])if(p.photo){const d=await rdoc(p.photo).get();if(d.exists)receipts[p.photo]=d.data().data}}catch{return say('Could not read the receipt photos. Please try again.')}
- let data=JSON.stringify({app:'maze-karj',receipts,at:new Date().toISOString(),profile:{name:prefs.name||'',income:prefs.income||0,name2:prefs.name2||'',income2:prefs.income2||0,pal:prefs.pal,color:prefs.color,color2:prefs.color2,hero:prefs.hero,fill:prefs.fill,lang:prefs.lang,list:prefs.list},loans},null,1);
+ let data=JSON.stringify({app:'maze-karj',receipts,at:new Date().toISOString(),profile:{name:prefs.name||'',income:prefs.income||0,name2:prefs.name2||'',income2:prefs.income2||0,pal:prefs.pal,color:prefs.color,color2:prefs.color2,icon:prefs.icon,intro:prefs.intro,speed:prefs.speed,hero:prefs.hero,fill:prefs.fill,lang:prefs.lang,list:prefs.list},loans},null,1);
  const pass=$('bpass').value;
  if(pass&&pass.length<4)return say('Use at least 4 characters for the password.');
  if(pass)try{data=await seal(data,pass)}catch{return say('Could not lock the file. Please try again.')}
@@ -1413,6 +1432,9 @@ const setLook=c=>{if(busy||!db)return;prefs={...prefs,...c};applyLook();savePref
 for(const b of document.querySelectorAll('#look button'))b.onclick=()=>setLook(b.dataset.c?{pal:'custom',color:b.dataset.c}:{[b.dataset.k]:b.dataset.v});
 // the second colour keeps whatever first colour is on screen
 const firstColor=()=>document.documentElement.dataset.pal==='custom'&&HEX.test(prefs.color||'')?prefs.color:tone('--acc');
+// the home screen icon itself can only be changed by the iPhone app
+for(const b of document.querySelectorAll('#icons button')){const pick=b.onclick;b.onclick=e=>{pick?.call(b,e);try{localStorage.setItem('icon',b.dataset.v)}catch{}window.webkit?.messageHandlers?.icon?.postMessage(b.dataset.v==='orange'?'':b.dataset.v)}}
+for(const b of document.querySelectorAll('#look [data-k="intro"],#look [data-k="speed"]')){const pick=b.onclick;b.onclick=e=>{pick?.call(b,e);try{localStorage.setItem(b.dataset.k,b.dataset.v)}catch{}if(b.dataset.v!=='none')playIntro()}}
 $('pcolor2').oninput=()=>{paintColor(firstColor(),$('pcolor2').value);document.documentElement.dataset.pal='custom'};
 $('pcolor2').onchange=()=>setLook({pal:'custom',color:firstColor(),color2:$('pcolor2').value});
 $('g2off').onclick=()=>setLook({color2:''});
