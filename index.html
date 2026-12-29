@@ -55,12 +55,18 @@ dialog{width:min(100%,560px);max-width:100%;max-height:92dvh;margin:auto auto 0;
 .sh button{flex:none;width:36px;height:36px;padding:0;border-radius:50%;background:#ffffff33;color:#fff}
 .sb{display:grid;gap:12px;padding:16px 18px;overflow-y:auto;min-height:0}
 .sf{display:flex;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.amt{justify-items:center}.amt span{display:flex;align-items:center;gap:6px;width:100%;background:var(--soft);border-radius:18px;padding:4px 16px;box-sizing:border-box;font:800 2rem var(--disp)}
+.amt{justify-items:center}.amt>span:last-child{display:flex;align-items:center;gap:6px;width:100%;background:var(--soft);border-radius:18px;padding:4px 16px;box-sizing:border-box;font:800 2rem var(--disp)}#amtT{color:var(--mute);font-size:.9rem;text-align:center}
 .amt input{border:0;background:transparent;font:800 2rem var(--disp);text-align:center;padding:4px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:16px;padding:4px}
 .seg.two_{grid-template-columns:1fr 1fr}#amtT{display:block}.seg button{padding:8px 4px;background:transparent;border-radius:12px}.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
 .two{display:flex;gap:10px}.two label{flex:1;min-width:0;align-content:start}
 .box{display:grid;gap:10px;border:1px solid var(--line);border-radius:16px;padding:12px}
+.fold{border:1px solid var(--line);border-radius:16px;padding:0 12px;min-width:0}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;cursor:pointer;list-style:none;font-weight:600}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary small{display:block;font-weight:400;color:var(--mute)}
+.fold summary::after{content:"+";font-size:1.5rem;color:var(--acc)}.fold[open] summary::after{content:"−"}
+.fold>div{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:12px}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 @keyframes sheet{from{transform:translateY(100%)}}
 @keyframes fall{to{transform:translate(var(--x),75vh) rotate(540deg);opacity:0}}
@@ -446,16 +452,25 @@ label.fileb{position:relative;overflow:hidden;text-align:center;border-radius:14
 <label class="amt"><span id="amtT">Current balance</span><span><b aria-hidden="true">₹</b><input id="balance" type="number" inputmode="decimal" min="1" step="any" required placeholder="0"></span></label>
 <label>Borrowed from<input id="lender" required maxlength="40" placeholder="e.g. SBI bank, Ramesh"></label>
 <label>Date borrowed 📅<input id="taken" type="date"></label>
-<label>Purpose (optional)<input id="name" maxlength="40" placeholder="e.g. Car"></label>
 <div class="seg" role="group" aria-label="Type"><button type="button" data-t="month">Monthly</button><button type="button" data-t="week">Weekly</button><button type="button" data-t="free">No EMI</button></div>
 <select id="type" hidden><option value="month">Monthly</option><option value="week">Weekly</option><option value="free">No EMI</option></select>
 <div class="two"><label id="emiL">EMI (₹)<input id="emi" type="number" inputmode="decimal" min="1" step="any"></label><label id="dayL">EMI day<input id="day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31"></label><label id="wdayL" hidden>EMI day of week<select id="wday"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0" selected>Sunday</option></select></label></div>
+<details class="fold" id="fi"><summary><span>Interest<small>Rate, monthly or yearly</small></span></summary><div>
 <span class="mute">Interest is charged</span><div class="seg two_" role="group" aria-label="Interest is charged"><button type="button" data-p="month">Every month</button><button type="button" data-p="year">Every year</button></div>
 <label><span id="rateT">Interest rate (% per month)</span><input id="rate" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="leave empty if unknown"></label>
-<div class="box" id="doneBox"><label>EMIs already paid<input id="dn" type="number" inputmode="numeric" min="0" max="600" step="1" placeholder="0 if none, e.g. 3"></label>
-<label class="sw" id="subL" hidden>Subtract them from the amount above<input id="dnsub" type="checkbox" role="switch" checked></label></div>
 <div class="box"><label class="sw"><span id="compT">Add interest every month</span><input id="comp" type="checkbox" role="switch"></label>
 <label id="startL">Starting from date<input id="start" type="date"></label></div>
+</div></details>
+<details class="fold" id="fx"><summary><span>Fees and first EMI<small>Processing fee, insurance</small></span></summary><div>
+<div class="two" id="firstR"><label>First EMI, if different (₹)<input id="first" type="number" inputmode="decimal" min="1" step="any" placeholder="leave empty if same"></label><label>EMIs at this amount<input id="firstN" type="number" inputmode="numeric" min="1" max="60" step="1" placeholder="1"></label></div>
+<div class="two"><label>Processing fee (₹)<input id="fee" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label><label>Insurance (₹)<input id="ins" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label></div>
+<span class="mute">Fee and insurance are the amounts cut from the loan before you got the money.</span>
+</div></details>
+<details class="fold" id="fm"><summary><span>More<small>Purpose, EMIs already paid</small></span></summary><div>
+<label>Purpose (optional)<input id="name" maxlength="40" placeholder="e.g. Car"></label>
+<div class="box" id="doneBox"><label>EMIs already paid<input id="dn" type="number" inputmode="numeric" min="0" max="600" step="1" placeholder="0 if none, e.g. 3"></label>
+<label class="sw" id="subL" hidden>Subtract them from the amount above<input id="dnsub" type="checkbox" role="switch" checked></label></div>
+</div></details>
 <p id="preview" class="mute" role="status"></p>
 <p id="ferr" role="status" style="color:var(--bad)"></p>
 </div>
@@ -521,6 +536,11 @@ const hasEmi=l=>typeOf(l)==='month'||typeOf(l)==='week';
 const keyOf=(l,d)=>{if(typeOf(l)!=='week')return d.getFullYear()+'-'+(d.getMonth()+1);const w=new Date(d);w.setDate(w.getDate()-(w.getDay()+6)%7);return ymd(w)};
 const paidFor=l=>new Set((l.paid||[]).filter(p=>!p.kind&&!p.extra).map(p=>p.for||(typeOf(l)==='week'?p.week:p.month)));
 const isDone=l=>paidFor(l).has(keyOf(l,new Date()));
+// some loans ask for a different amount for the first one or few EMIs
+const emiCount=l=>(l.paid||[]).filter(p=>!p.kind&&!p.extra).length;
+const emiAt=(l,ahead=0)=>l.first>0&&emiCount(l)+ahead<(l.firstN||1)?l.first:l.emi;
+const emiSum=(l,n)=>{let t=0;for(let i=0;i<n;i++)t+=emiAt(l,i);return t};
+const charges=l=>(l.fee||0)+(l.ins||0);
 // EMI dates that went by unpaid since the loan was added here, oldest first
 function lateEmis(l){
  const t=typeOf(l),out=[];if(l.balance<=0||l.closed||!(t==='week'||(t==='month'&&l.day)))return out;
@@ -554,8 +574,9 @@ function prepaid(d,N,sub){
  const interestUpTo=t=>{while(sub&&d.comp&&d.rate&&n<600&&due(base,(n+1)*s)<=t){n++;const at=due(base,n*s),i=charge(bal,d);bal+=i;out.push({kind:'int',month:mk(at),at:at.getTime(),principal:0,interest:i})}};
  for(let k=1;k<=N&&bal>0;k++){
   const at=when(k);interestUpTo(at);
-  const i=d.comp?0:Math.round(bal*(d.rate||0)/(wk?5200:1200));if(d.emi<=i){low=true;break}
-  const principal=Math.min(bal,d.emi-i);paidOff+=principal;if(sub)bal-=principal;
+  const i=d.comp?0:Math.round(bal*(d.rate||0)/(wk?5200:1200));
+  const amt=d.first>0&&k<=(d.firstN||1)?d.first:d.emi;if(amt<=i){low=true;break}
+  const principal=Math.min(bal,amt-i);paidOff+=principal;if(sub)bal-=principal;
   out.push({month:mk(at),week:wkOf(at),at:at.getTime(),principal,interest:i,...(sub?{}:{nobal:true})});
  }
  interestUpTo(today);
@@ -598,8 +619,9 @@ function put(id,d){
 }
 function pay(l){
  const interest=intOf(l);
- if(l.emi<=interest){$('msg').textContent=(l.lender||l.name)+': EMI is less than the interest. Check the EMI or interest rate.';return}
- const principal=Math.min(l.balance,l.emi-interest);
+ const emi=emiAt(l);
+ if(emi<=interest){$('msg').textContent=(l.lender||l.name)+': EMI is less than the interest. Check the EMI or interest rate.';return}
+ const principal=Math.min(l.balance,emi-interest);
  const {id,...d}=l,late=lateEmis(l)[0];
  put(id,{...d,balance:l.balance-principal,paid:[...(l.paid||[]),{month:month(),week:week(),at:Date.now(),principal,interest,...(late?{for:late.key}:{})}].slice(-600)});party();
 }
@@ -654,6 +676,7 @@ function person(g){
  $('pstats').replaceChildren(
   tile('Balance',rs(g.reduce((n,[l])=>n+l.balance,0)),'wide'),
   tile('Interest so far',rs(interest)),
+  ...(g.some(([l])=>charges(l))?[tile('Fees and insurance',rs(g.reduce((n,[l])=>n+charges(l),0)))]:[]),
   tile('EMIs / payments made',pays.length+' times'),
   tile('Total paid',rs(add(pays,p=>p.principal+p.interest))),
   tile('Principal in that',rs(add(pays,p=>p.principal))));
@@ -669,7 +692,7 @@ function payoff(l){
  if(!hasEmi(l)||l.balance<=0||!(l.emi>0))return null;
  const wk=typeOf(l)==='week',r=(l.rate||0)/(wk?5200:1200);let bal=l.balance,n=0,interest=0;
  const yr=comp(l)&&l.per==='year';if(yr&&l.emi*(wk?52:12)<=charge(bal,l))return {never:true};
- while(bal>0&&n<2600){const i=yr?(n%(wk?52:12)===(wk?51:11)?charge(bal,l):0):Math.round(bal*r);if(!yr&&l.emi<=i)return {never:true};interest+=i;bal-=l.emi-i;n++}
+ while(bal>0&&n<2600){const i=yr?(n%(wk?52:12)===(wk?51:11)?charge(bal,l):0):Math.round(bal*r);const e=emiAt(l,n);if(!yr&&e<=i)return {never:true};interest+=i;bal-=e-i;n++}
  if(bal>0)return {never:true};
  const d=new Date(),k=n-(isDone(l)?0:1);if(wk)d.setDate(d.getDate()+k*7);else{d.setDate(1);d.setMonth(d.getMonth()+k)}
  return {when:d.toLocaleDateString(dloc(),{month:'short',year:'numeric'}),interest};
@@ -697,11 +720,11 @@ function upcoming(){
  $('ulist').replaceChildren(...rows.map(({l,d,days,n})=>{const e=el('div','who'),t=el('span','nm',who(l));
   const when=n?n+' EMI overdue':days<0?'Overdue by '+(-days)+(days===-1?' day':' days'):days===0?'Due today':days===1?'Due tomorrow':'Due in '+days+' days';
   t.append(el('div',days<0?'over':'mute',when+(' · '+d.toLocaleDateString(dloc(),{day:'numeric',month:'short'}))));
-  e.append(t,el('b',days<0?'over':'',rs(Math.min(l.emi*(n||1),l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',who(l));t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}),...soon.map(({l,d})=>{const e=el('div','who'),t=el('span','nm',who(l));t.append(el('div','mute','Next interest · '+day_(d)));e.append(t,el('b','','+'+rs(charge(l.balance,l))));return e}));
+  e.append(t,el('b',days<0?'over':'',rs(Math.min(emiSum(l,n||1),l.balance+intOf(l)))));return e}),...added.map(({l,p})=>{const e=el('div','who'),t=el('span','nm',who(l));t.append(el('div','mute','Interest added · '+day_(p.at)));e.append(t,el('b','','+'+rs(p.interest)));return e}),...soon.map(({l,d})=>{const e=el('div','who'),t=el('span','nm',who(l));t.append(el('div','mute','Next interest · '+day_(d)));e.append(t,el('b','','+'+rs(charge(l.balance,l))));return e}));
 }
 let payId=null;
 function payFields(){const l=loans.find(x=>x.id===payId);if(!l)return;const x=$('pykind').value==='extra';
- $('pyiL').hidden=x;$('pyamt').value=x?'':l.emi?Math.min(l.emi,l.balance+intOf(l)):'';$('pyint').value=x?0:intOf(l)||0}
+ $('pyiL').hidden=x;$('pyamt').value=x?'':l.emi?Math.min(emiAt(l),l.balance+intOf(l)):'';$('pyint').value=x?0:intOf(l)||0}
 function openPay(l){payId=l.id;$('pyf').reset();$('pyl').textContent=(l.lender||l.name)+' · balance '+rs(l.balance);
  $('pykind').value=hasEmi(l)?'emi':'extra';payFields();$('pydate').value=$('pydate').max=ymd(new Date());$('pysub').checked=true;$('pymsg').textContent='';$('pay').showModal()}
 $('pykind').onchange=payFields;
@@ -724,7 +747,7 @@ $('pyf').onsubmit=async e=>{e.preventDefault();const l=loans.find(x=>x.id===payI
  if(!await put(id,{...rest,balance:sub?l.balance-principal:l.balance,paid:[...(l.paid||[]),entry].slice(-600)})){$('pay').showModal();say('Could not save. Please try again.')}
 };
 // what the EMIs take each month
-const emiMonth=()=>seen().filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l))*(typeOf(l)==='week'?52/12:1),0);
+const emiMonth=()=>seen().filter(l=>l.balance>0&&hasEmi(l)).reduce((s,l)=>s+Math.min(emiAt(l),l.balance+intOf(l))*(typeOf(l)==='week'?52/12:1),0);
 // last six months: what was repaid, and what interest cost
 let chartSel=5;
 const short=v=>v>=1e7?+(v/1e7).toFixed(1)+'Cr':v>=1e5?+(v/1e5).toFixed(1)+'L':v>=1e3?+(v/1e3).toFixed(1)+'k':String(Math.round(v));
@@ -802,9 +825,9 @@ function render(){
  count(list.reduce((s,l)=>s+l.balance,0));
  const orig=list.reduce((s,l)=>s+l.original,0),done_=orig?Math.round((orig-list.reduce((s,l)=>s+l.balance+(l.closed?l.closedBal||0:0),0))/orig*100):0,pct=Math.max(0,done_);
  $('bar').style.width=pct+'%';$('pct').textContent=pct+'% repaid';
- const sumOf=t=>{const q=active.filter(l=>typeOf(l)===t&&!isDone(l)&&!lateEmis(l).some(x=>x.key===keyOf(l,new Date())));return rs(q.reduce((s,l)=>s+Math.min(l.emi,l.balance+intOf(l)),0))+' ('+q.length+' EMI)'};
+ const sumOf=t=>{const q=active.filter(l=>typeOf(l)===t&&!isDone(l)&&!lateEmis(l).some(x=>x.key===keyOf(l,new Date())));return rs(q.reduce((s,l)=>s+Math.min(emiAt(l),l.balance+intOf(l)),0))+' ('+q.length+' EMI)'};
  $('sum').hidden=!list.length;$('noloans').replaceChildren(...(list.length?[]:[loans.length?blank('🧾','No loans here yet','Add a loan to this profile.','Add loan',()=>$('add').click()):blank('🧾','No loans yet','Add a loan to see your balance, EMIs and due dates.','Add your first loan',()=>$('add').click())]));
- let lateAmt=0,lateN=0;for(const l of active){const n=lateEmis(l).length;if(n){lateN+=n;lateAmt+=Math.min(l.emi*n,l.balance+intOf(l))}}
+ let lateAmt=0,lateN=0;for(const l of active){const n=lateEmis(l).length;if(n){lateN+=n;lateAmt+=Math.min(emiSum(l,n),l.balance+intOf(l))}}
  $('sum').textContent=loans.length?(lateN?'Overdue: '+rs(lateAmt)+' ('+lateN+' EMI) · ':'')+'Due this month: '+sumOf('month')+(active.some(l=>typeOf(l)==='week')?' · Due this week: '+sumOf('week'):''):'No loans yet. Tap + at the bottom right to add your first one.';
  $('list').replaceChildren(...list.map(l=>{
   const c=el('section','card'),paid=l.paid||[],late=lateEmis(l),done=isDone(l)&&!late.length,last=paid.filter(p=>!p.kind).pop(),t=typeOf(l),emi=hasEmi(l);
@@ -820,6 +843,10 @@ function render(){
   const pl=el('div','row mute');pl.append(el('span','',pc+'% repaid'),el('span','','Original '+rs(l.original)));
   const info=el('div','tiles'),tile=(k,v)=>{const d=el('div');d.append(el('span','',k),el('b','',v));info.append(d)};
   if(emi)tile(t==='week'?'Weekly EMI':'Monthly EMI',rs(l.emi));else tile('Type','No EMI');
+  if(emi&&l.first>0&&emiCount(l)<(l.firstN||1)&&l.balance>0)tile('Next EMI',rs(l.first));
+  if(l.fee)tile('Processing fee',rs(l.fee));
+  if(l.ins)tile('Insurance',rs(l.ins));
+  if(charges(l))tile('Money received',rs(Math.max(0,l.original-charges(l))));
   if(t==='month'&&l.day)tile('EMI day',l.day);
   if(t==='week')tile('EMI day',WDAYS[l.wday||0]);
   if(l.rate)tile('Interest / '+per(l),rateNum(l)+'%');
@@ -864,13 +891,15 @@ function render(){
  $('whoBox').hidden=$('lhead').hidden=$('qbtn').hidden=!list.length;showSearch(qOpen&&!!list.length);find_('q','who','qnone');$('lhead').textContent='My loans ('+list.length+')';history_();applyPrefs();upcoming();
  $('save').disabled=busy||!db;$('add').disabled=!db;
 }
-function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken'])$(k).value=l[k]||'';$('balance').value=l.balance;$('balance').min=l.balance>0?1:0;$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);$('wday').value=l.wday||0;perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
+function edit(l){editing=l.id;compSet=startSet=false;for(const k of ['lender','name','balance','emi','rate','day','taken','first','firstN','fee','ins'])$(k).value=l[k]||'';$('balance').value=l.balance;$('balance').min=l.balance>0?1:0;$('rate').value=l.rate?perMonth(l.rate):'';$('type').value=typeOf(l);$('wday').value=l.wday||0;perSel=per(l);$('rate').value=l.rate?rateNum(l):'';$('comp').checked=comp(l);$('start').value=l.start||ymd(new Date());fields();$('fi').open=!!(l.rate||comp(l));$('fx').open=!!(l.first||l.fee||l.ins);$('fm').open=!!l.name;$('ft').textContent='Edit loan';$('ferr').textContent='';$('dlg').showModal()}
 // open the form with monthly interest switched on, counted from the date borrowed
-function addInterest(l){edit(l);$('comp').checked=true;$('start').value=l.taken||ymd(new Date());fields()}
-function reset(){perSel='month';editing=null;compSet=startSet=false;$('f').reset();$('balance').min=1;$('ft').textContent='Add new loan';$('ferr').textContent='';$('start').value=$('taken').value=ymd(new Date());fields()}
+function addInterest(l){edit(l);$('fi').open=true;$('comp').checked=true;$('start').value=l.taken||ymd(new Date());fields()}
+function reset(){perSel='month';editing=null;compSet=startSet=false;$('f').reset();$('balance').min=1;$('ft').textContent='Add new loan';$('ferr').textContent='';$('start').value=$('taken').value=ymd(new Date());for(const d of document.querySelectorAll('#f .fold'))d.open=false;fields()}
 let compSet=false,startSet=false,perSel='month';
+// a wrong number inside a folded part has to be seen to be fixed
+$('f').addEventListener('invalid',e=>{const d=e.target.closest('.fold');if(d)d.open=true},true);
 // what the form says right now
-function draft(){const type=$('type').value,e=type==='month'||type==='week';return {taken:$('taken').value,balance:+$('balance').value||0,type,comp:$('comp').checked,per:perSel,emi:e?+$('emi').value||0:0,rate:(+$('rate').value||0)*(perSel==='year'?1:12),day:type==='month'?+$('day').value||0:0}}
+function draft(){const type=$('type').value,e=type==='month'||type==='week';return {taken:$('taken').value,balance:+$('balance').value||0,type,comp:$('comp').checked,per:perSel,emi:e?+$('emi').value||0:0,first:e?+$('first').value||0:0,firstN:Math.floor(+$('firstN').value)||1,rate:(+$('rate').value||0)*(perSel==='year'?1:12),day:type==='month'?+$('day').value||0:0}}
 const doneCount=()=>editing||$('type').value==='free'?0:Math.min(600,Math.max(0,Math.floor(+$('dn').value||0)));
 // say before saving what will be added for months already gone
 function preview(){
@@ -884,7 +913,7 @@ function preview(){
  const stays=old&&(old.paid||[]).some(p=>p.kind)&&((old.taken||old.start)!==start||Math.abs((old.rate||0)-d.rate)>1e-3||per(old)!==d.per);
  $('preview').textContent=stays?'Interest already added stays in the balance. If it was wrong, correct the current balance yourself.':!d.comp?'':count?count+' '+per(d)+'(s) have passed, so '+rs(total)+' interest will be added now. Enter the balance without that interest.':'Interest is added each time a full '+per(d)+' passes after the date borrowed.';
 }
-function fields(){const t=$('type').value,e=t==='month'||t==='week';
+function fields(){const t=$('type').value,e=t==='month'||t==='week';$('firstR').hidden=!e;
  $('emiL').hidden=!e;$('emi').required=e;$('dayL').hidden=t!=='month';document.querySelectorAll('.seg [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
  document.querySelectorAll('.seg [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===perSel));
  $('dayL').hidden=t!=='month';$('wdayL').hidden=t!=='week';
@@ -941,6 +970,8 @@ function themeFrom(hex,hex2){
 function paintColor(hex,hex2){let st=$('custom');if(!st){st=el('style');st.id='custom';document.head.append(st)}st.textContent=themeFrom(hex,hex2);document.documentElement.dataset.color=hex}
 // ----- Marathi: the screens are written in English and translated as they appear -----
 const MR={
+'Rate, monthly or yearly':'दर, महिन्याला किंवा वर्षाला','Fees and first EMI':'फी आणि पहिला EMI','Processing fee, insurance':'प्रोसेसिंग फी, विमा','More':'आणखी','Purpose, EMIs already paid':'कारण, आधी भरलेले EMI','Interest':'व्याज',
+'First EMI, if different (₹)':'पहिला EMI वेगळा असेल तर (₹)','EMIs at this amount':'या रकमेचे किती EMI','leave empty if same':'सारखाच असेल तर रिकामे ठेवा','Processing fee (₹)':'प्रोसेसिंग फी (₹)','Insurance (₹)':'विमा (₹)','Fee and insurance are the amounts cut from the loan before you got the money.':'पैसे हातात येण्याआधी कर्जातून कापलेली फी आणि विमा.','Processing fee':'प्रोसेसिंग फी','Insurance':'विमा','Money received':'हातात आलेली रक्कम','Next EMI':'पुढचा EMI','First EMI':'पहिला EMI','Fees and insurance':'फी आणि विमा','Fee and insurance together must be less than the loan amount.':'फी आणि विमा मिळून कर्जाच्या रकमेपेक्षा कमी हवेत.','First EMI cannot be more than the loan amount.':'पहिला EMI कर्जाच्या रकमेपेक्षा जास्त असू शकत नाही.',
 'Intro animation':'इंट्रो अॅनिमेशन','Animation speed':'अॅनिमेशनचा वेग','Pop':'पॉप','Flip':'फ्लिप','Drop':'ड्रॉप','Zoom':'झूम','Spin':'स्पिन','Off':'बंद','Normal':'साधा','Fast':'जलद','Slow':'हळू',
 'Icon and intro color':'आयकॉन आणि इंट्रोचा रंग',
 'Unlock with fingerprint':'फिंगरप्रिंटने उघडा',
@@ -1199,6 +1230,7 @@ function clean(x){
  if(x.comp!==undefined)d.comp=!!x.comp;
  if(x.per==='year')d.per='year';
  if(x.owner)d.owner=t(x.owner).slice(0,20);
+ for(const k of ['first','firstN','fee','ins'])if(n(x[k])>0)d[k]=n(x[k]);
  if(n(x.since))d.since=n(x.since);
  if(n(x.closedAt))d.closedAt=n(x.closedAt);
  if(Array.isArray(x.skip))d.skip=[n(x.skip[0]),n(x.skip[1])];
@@ -1246,12 +1278,12 @@ function draw_(c){
 }
 const entryRow=(p,who)=>{const [y,m]=p.month.split('-');return [who||(p.kind?'Interest added':p.extra?'Extra payment':'Payment'),(p.at?day_(p.at):m+'/'+y)+(who&&p.kind?' · interest added':''),(p.kind?'+':'')+rs(p.principal+p.interest)]};
 function loanCard(l){
- const rows=[['Original amount','',rs(l.original)],l.taken&&['Date borrowed','',day_(l.taken+'T00:00')],hasEmi(l)&&[(typeOf(l)==='week'?'Weekly':'Monthly')+' EMI','',rs(l.emi)],l.rate&&['Interest / '+per(l),'',rateNum(l)+'%'],...(l.paid||[]).slice(-10).reverse().map(p=>entryRow(p))].filter(Boolean);
+ const rows=[['Original amount','',rs(l.original)],l.taken&&['Date borrowed','',day_(l.taken+'T00:00')],hasEmi(l)&&[(typeOf(l)==='week'?'Weekly':'Monthly')+' EMI','',rs(l.emi)],l.first>0&&['First EMI','',rs(l.first)],l.fee&&['Processing fee','',rs(l.fee)],l.ins&&['Insurance','',rs(l.ins)],l.rate&&['Interest / '+per(l),'',rateNum(l)+'%'],...(l.paid||[]).slice(-10).reverse().map(p=>entryRow(p))].filter(Boolean);
  return {title:title(l)||'Loan',big:l.closed?'Closed':rs(l.balance),sub:(l.closed?'Loan closed':'Balance')+' · '+day_(Date.now()),rows};
 }
 function shareLoan(l){
  const paid=(l.paid||[]).slice(-10).reverse();
- share(['*'+title(l)+'*',l.taken&&'Borrowed: '+day_(l.taken+'T00:00'),'Original amount: '+rs(l.original),l.closed?'Status: Closed':'Balance: '+rs(l.balance),hasEmi(l)&&(typeOf(l)==='week'?'Weekly':'Monthly')+' EMI: '+rs(l.emi),l.rate&&'Interest: '+perMonth(l.rate)+'% per month',paid.length&&'\nRecent entries:',...paid.map(entry)].filter(Boolean).join('\n'),loanCard(l));
+ share(['*'+title(l)+'*',l.taken&&'Borrowed: '+day_(l.taken+'T00:00'),'Original amount: '+rs(l.original),l.closed?'Status: Closed':'Balance: '+rs(l.balance),hasEmi(l)&&(typeOf(l)==='week'?'Weekly':'Monthly')+' EMI: '+rs(l.emi),l.first>0&&'First EMI: '+rs(l.first),charges(l)&&'Fees and insurance: '+rs(charges(l)),l.rate&&'Interest: '+perMonth(l.rate)+'% per month',paid.length&&'\nRecent entries:',...paid.map(entry)].filter(Boolean).join('\n'),loanCard(l));
 }
 function shareHistory(){
  const all=seen().flatMap(l=>(l.paid||[]).map(p=>({...p,who:title(l)}))).sort((a,b)=>(b.at||0)-(a.at||0));
@@ -1470,6 +1502,10 @@ $('f').onsubmit=async e=>{e.preventDefault();if(!db||busy)return;
  const d={lender:$('lender').value.trim(),taken:$('taken').value,name:$('name').value.trim(),balance,type:$('type').value,comp:$('comp').checked,emi:['month','week'].includes($('type').value)?+$('emi').value:0,rate:draft().rate,per:perSel,wday:+$('wday').value,day:+$('day').value||0,
   original:Math.max(old?old.original:0,balance),paid:old?old.paid||[]:[],created:old?old.created:Date.now()};
  const no=t=>{$('ferr').textContent=t},has=d.type==='month'||d.type==='week';
+ const {first,firstN}=draft();if(has&&first>0){d.first=first;d.firstN=firstN}
+ for(const k of ['fee','ins'])if(+$(k).value>0)d[k]=+$(k).value;
+ if((d.fee||0)+(d.ins||0)>=Math.max(balance,old?old.original:0))return no('Fee and insurance together must be less than the loan amount.');
+ if(d.first>balance+Math.round(balance*(d.rate||0)/(d.type==='week'?5200:1200))&&(!old||old.first!==d.first))return no('First EMI cannot be more than the loan amount.');
  const owner=old?old.owner:view;if(owner)d.owner=owner;
  if(old){if(old.skip)d.skip=old.skip;if(old.since)d.since=old.since;
   if(typeOf(old)!==d.type||((d.day!==(old.day||0)||d.wday!==(old.wday||0))&&!lateEmis(old).length))d.since=Date.now()}
