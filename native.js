@@ -51,11 +51,15 @@ async function schedule(){
  const add=(when,title,body)=>{if(when>now)out.push({when,title:tr(title),body:tr(body)})};
  const paid=(l,d)=>(l.paid||[]).some(p=>!p.kind&&!p.extra&&(p.for||(typeOf(l)==='week'?p.week:p.month))===(typeOf(l)==='week'?weekOf(d):d.getFullYear()+'-'+(d.getMonth()+1)));
  const weekOf=d=>{const w=new Date(d);w.setDate(w.getDate()-(w.getDay()+6)%7);return ymd(w)};
+ const ahead=new Map();
  const emi=(l,d,who)=>{
   if(paid(l,d)||(l.taken&&ymd(d)<=l.taken))return;
+  // the first one or few EMIs can be a different amount
+  const k=ahead.get(l)||0;ahead.set(l,k+1);
+  const amt=l.first>0&&(l.paid||[]).filter(p=>!p.kind&&!p.extra).length+k<(l.firstN||1)?l.first:l.emi;
   const before=new Date(d);before.setDate(d.getDate()-1);
-  add(at(before,9),'EMI due tomorrow',who+': '+rs(l.emi));
-  add(at(d,9),'EMI due today',who+': '+rs(l.emi));
+  add(at(before,9),'EMI due tomorrow',who+': '+rs(amt));
+  add(at(d,9),'EMI due today',who+': '+rs(amt));
  };
  for(const l of list){
   const who=(l.owner?nameOf(l.owner)+' · ':'')+(l.lender||l.name||'Loan');
